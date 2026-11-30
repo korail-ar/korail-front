@@ -4,22 +4,41 @@ import { START_POINTS, STATION } from './data';
 import { routeFloorPolylines } from './floorCoordinates';
 import { findNavigationRoute } from './navigation';
 import { findRoute } from './route';
+import UNREACHABLE_PLACE_IDS from './knownGaps';
 import { buildSteps } from './steps';
 
 describe('navigation preview and instruction integration', () => {
-  it('uses one final geometry for every QR start and mapped 3F facility', () => {
+  it('uses one final geometry for every QR start and every reachable facility on any floor', () => {
     START_POINTS.forEach((start) => STATION.places.forEach((place) => {
-      if (!place.routeNodeId) return;
-      const route = findRoute(start.nodeId, place.routeNodeId);
+      if (!place.routeNodeId || UNREACHABLE_PLACE_IDS.has(place.id)) return;
+      const route = findRoute(start.nodeId, place.routeNodeId, place.floor);
       expect(route, `${start.id} → ${place.id}`).not.toBeNull();
       const navigation = route!.navigation!;
       expect(navigation.validation.isValid).toBe(true);
-      const walking = navigation.instructions.filter((step) => step.geometry.length > 1);
-      const joined = walking.flatMap((step, index) => step.geometry.slice(index === 0 ? 0 : 1));
-      if (route!.meters > 0) expect(joined).toEqual(route!.points);
+      // Walking instructions, floor by floor, rebuild exactly the drawn path of that floor.
+      const runs: { floor: string; points: (readonly [number, number])[] }[] = [];
+      let startsNewRun = true;
+      navigation.instructions.forEach((step) => {
+        if (step.type.startsWith('ENTER_')) {
+          startsNewRun = true;
+          return;
+        }
+        if (step.geometry.length < 2) return;
+        if (startsNewRun) {
+          runs.push({ floor: step.floor, points: [] });
+          startsNewRun = false;
+        }
+        const current = runs[runs.length - 1];
+        current.points.push(...step.geometry.slice(current.points.length ? 1 : 0));
+      });
+      if (route!.meters > 0) {
+        expect(runs.filter((run) => run.points.length).map((run) => run.points))
+          .toEqual(route!.floorPaths.filter((path) => path.points.length > 1).map((path) => path.points));
+      }
+      // One card per floor change (the engine lists boarding and exiting separately).
       expect(buildSteps(route!, { startName: start.name, destination: place }).length)
-        .toBe(navigation.metrics.instructionCount);
-      const shortest = findNavigationRoute(`3F:${start.nodeId}`, `3F:${place.routeNodeId}`,
+        .toBe(navigation.metrics.instructionCount - navigation.metrics.floorTransferCount);
+      const shortest = findNavigationRoute(`3F:${start.nodeId}`, `${place.floor}:${place.routeNodeId}`,
         { strategy: 'SHORTEST' })!;
       expect(route!.meters).toBeLessThanOrEqual(shortest.metrics.distanceMeters * 1.1 + 0.01);
     }));

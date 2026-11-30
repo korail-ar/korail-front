@@ -11,7 +11,7 @@ import StationMap from '@/components/StationMap/StationMap';
 import StepBar from '@/components/StepBar/StepBar';
 import Tag from '@/components/Tag/Tag';
 import cn from '@/lib/cn';
-import { ROUTE_MAP_CAPTION } from '@/lib/station/data';
+import { FLOOR_LABELS, ROUTE_MAP_CAPTION } from '@/lib/station/data';
 import withJosa from '@/lib/station/josa';
 import useGuideViewModel from '@/view-models/useGuideViewModel';
 
@@ -51,9 +51,54 @@ function StepNarration({ text }: { text: string }) {
   return null;
 }
 
+/** W09 · 경로 중간의 층 이동(계단·에스컬레이터·엘리베이터) */
+function TransferView({ vm }: { vm: ReturnType<typeof useGuideViewModel> }) {
+  const { destinationLabel, stepIndex, steps } = vm.journey;
+  const { step } = vm;
+  const { transfer } = step;
+  if (!transfer) return null;
+  const from = FLOOR_LABELS[transfer.from];
+  const to = FLOOR_LABELS[transfer.to];
+
+  return (
+    <>
+      <AppBar
+        title={`${destinationLabel}까지 · ${stepIndex + 1} / ${steps.length}`}
+        backHref={vm.backHref}
+      />
+      <StationMap
+        fill
+        routeByFloor={vm.mapLayers.routeByFloor}
+        floor={step.floor}
+        start={vm.mapLayers.start}
+        floorPoint={{ point: step.points[0], label: step.text, floor: step.floor }}
+        focus={vm.focus}
+        caption={ROUTE_MAP_CAPTION}
+      />
+      <ScreenBody variant="panel">
+        <Tag label={step.sub} variant="info" className="mt-5 self-start bg-transparent" />
+        <h2 className="mt-4 text-title text-ink">{`${withJosa(to, '으로')} 이동해 주세요`}</h2>
+        <p className="mt-3 text-body text-ink-sub">{step.detail}</p>
+        <StepNarration text={step.detail} />
+        <p className="mt-4 rounded-md border border-line bg-surface px-3 py-3 text-note text-ink-sub">
+          {`${from}에서 타고 ${to}에서 내린 뒤, 지도에서 ${to} 경로를 이어서 확인해요.`}
+        </p>
+        <Link href={vm.next.href} className={cn(buttonClassNames('primary', true), 'mt-6')}>
+          {`${to}에 도착했어요`}
+        </Link>
+        <Link href={vm.backHref} className={cn(buttonClassNames('text', true), 'mt-1')}>
+          이전 지점으로
+        </Link>
+      </ScreenBody>
+    </>
+  );
+}
+
 /** W09 · 층 이동이 필요할 때(승강장 경로의 마지막 단계) */
 function FloorChangeView({ vm }: { vm: ReturnType<typeof useGuideViewModel> }) {
   const { destination, destinationLabel } = vm.journey;
+  const { step } = vm;
+  if (step?.transfer) return <TransferView vm={vm} />;
   const connector = destination?.name ?? '승강장 연결통로';
 
   return (
@@ -61,12 +106,13 @@ function FloorChangeView({ vm }: { vm: ReturnType<typeof useGuideViewModel> }) {
       <AppBar title="층 이동이 필요해요" backHref={vm.floorBackHref} />
       <StationMap
         fill
-        route={vm.mapLayers.route}
+        routeByFloor={vm.mapLayers.routeByFloor}
+        floor={step?.floor}
         start={vm.mapLayers.start}
         floorPoint={
           vm.mapLayers.destination && { point: vm.mapLayers.destination.point, label: connector }
         }
-        focus={vm.focus ?? vm.mapLayers.route}
+        focus={vm.focus}
         caption={ROUTE_MAP_CAPTION}
       />
       <ScreenBody variant="panel">
@@ -118,6 +164,7 @@ export default function GuideScreen() {
       <StationMap
         fill
         {...vm.mapLayers}
+        floor={step.floor}
         stepPoint={vm.stepPoint}
         focus={vm.focus}
         focusInsets={{ top: 110, bottom: 48, left: 24, right: 24 }}

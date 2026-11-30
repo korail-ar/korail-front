@@ -66,6 +66,7 @@ describe('buildSteps', () => {
 describe('buildJourneyMilestones', () => {
   const walk = (landmark?: string): GuideStep => ({
     kind: 'walk',
+    floor: '3F',
     icon: 'arrow-up',
     text: '',
     sub: '',

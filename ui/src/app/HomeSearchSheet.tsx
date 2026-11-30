@@ -8,7 +8,7 @@ import Icon from '@/components/Icon/Icon';
 import ResultItem from '@/components/ResultItem/ResultItem';
 import SearchField from '@/components/SearchField/SearchField';
 import StateMessage from '@/components/StateMessage/StateMessage';
-import { CATEGORY_INFO, QUICK_FILTERS, ROUTE_FLOOR_LABEL, STATION } from '@/lib/station/data';
+import { CATEGORY_INFO, FLOOR_LABELS, QUICK_FILTERS, STATION } from '@/lib/station/data';
 import { findRoute } from '@/lib/station/route';
 import { searchPlaces } from '@/lib/station/search';
 import useJourney from '@/lib/station/useJourney';
@@ -131,14 +131,14 @@ export default function HomeSearchSheet({ view, onToggleView }: HomeSearchSheetP
               <ul>
                 {results.map((place) => {
                   const route = place.routeNodeId
-                    ? findRoute(start.nodeId, place.routeNodeId)
+                    ? findRoute(start.nodeId, place.routeNodeId, place.floor)
                     : null;
                   return (
                     <li key={place.id}>
                       <ResultItem
                         icon={CATEGORY_INFO[place.category].icon}
                         name={place.name}
-                        meta={`${ROUTE_FLOOR_LABEL} · ${route ? `약 ${route.minutes}분` : '위치 확인 필요'}`}
+                        meta={`${FLOOR_LABELS[place.floor]} · ${route ? `약 ${route.minutes}분` : '위치 확인 필요'}`}
                         onClick={() => window.location.assign(href('/route', { to: place.id }))}
                       />
                     </li>

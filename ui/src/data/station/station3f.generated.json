@@ -1303,7 +1303,8 @@
       "x": 1097.3,
       "y": 186.0,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 2,
@@ -1319,7 +1320,8 @@
       "x": 975.7,
       "y": 323.4,
       "routeNodeId": "3F_LINK_3F-P40",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 3,
@@ -1335,7 +1337,8 @@
       "x": 1036.4,
       "y": 285.8,
       "routeNodeId": "3F_SK_N035",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 4,
@@ -1350,7 +1353,8 @@
       "x": 782.1,
       "y": 344.7,
       "routeNodeId": "3F_EDIT_N_mx1ikxhn_lcsg5",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 5,
@@ -1366,7 +1370,8 @@
       "x": 524.1,
       "y": 355.3,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 6,
@@ -1382,7 +1387,8 @@
       "x": 656.9,
       "y": 354.6,
       "routeNodeId": "3F_EDIT_N_mx1im4d2_4wjql",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 7,
@@ -1397,7 +1403,8 @@
       "x": 334.8,
       "y": 522.7,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 8,
@@ -1412,7 +1419,8 @@
       "x": 57.7,
       "y": 535.3,
       "routeNodeId": "3F_SK_N030",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 9,
@@ -1429,7 +1437,8 @@
       "x": 522.2,
       "y": 621.5,
       "routeNodeId": "3F_EDIT_N_mx1in1qj_sro9v",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 10,
@@ -1445,7 +1454,8 @@
       "x": 1138.0,
       "y": 543.6,
       "routeNodeId": "3F_EDIT_N_mx1irde6_yqtgp",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 11,
@@ -1458,7 +1468,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 12,
@@ -1473,7 +1484,8 @@
       "x": 1148.2,
       "y": 792.7,
       "routeNodeId": "3F_SK_N041",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 13,
@@ -1488,7 +1500,8 @@
       "x": 613.0,
       "y": 747.9,
       "routeNodeId": "3F_EDIT_N_mx1ivpz5_2twf7",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 14,
@@ -1504,7 +1517,8 @@
       "x": 1139.9,
       "y": 857.7,
       "routeNodeId": "3F_EDIT_N_mx1iqzeh_hp3af",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 15,
@@ -1519,7 +1533,8 @@
       "x": 371.5,
       "y": 767.4,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 16,
@@ -1535,7 +1550,8 @@
       "x": 1522.5,
       "y": 1062.7,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 17,
@@ -1551,7 +1567,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 18,
@@ -1566,7 +1583,8 @@
       "x": 111.7,
       "y": 782.4,
       "routeNodeId": "3F_SK_N031",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 19,
@@ -1579,7 +1597,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 20,
@@ -1595,7 +1614,8 @@
       "x": 1139.9,
       "y": 955.0,
       "routeNodeId": "3F_EDIT_N_mx1iqymq_e21wb",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 21,
@@ -1611,7 +1631,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 22,
@@ -1628,7 +1649,8 @@
       "x": 693.7,
       "y": 947.2,
       "routeNodeId": "3F_SK_N043",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 23,
@@ -1643,7 +1665,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 24,
@@ -1658,7 +1681,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 25,
@@ -1673,7 +1697,8 @@
       "x": 679.7,
       "y": 1089.3,
       "routeNodeId": "3F_SK_N044",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 26,
@@ -1688,7 +1713,8 @@
       "x": 524.1,
       "y": 1110.6,
       "routeNodeId": "3F_EDIT_N_mx1iprnz_30riu",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 27,
@@ -1703,7 +1729,8 @@
       "x": 381.5,
       "y": 1059.3,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 28,
@@ -1718,7 +1745,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 29,
@@ -1733,7 +1761,8 @@
       "x": 118.7,
       "y": 1073.5,
       "routeNodeId": "3F_SK_N032",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 30,
@@ -1750,7 +1779,8 @@
       "x": 364.7,
       "y": 1180.3,
       "routeNodeId": "3F_EDIT_N_mx2wy6bh_omesh",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 31,
@@ -1766,7 +1796,8 @@
       "x": 319.1,
       "y": 1221.7,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 32,
@@ -1784,7 +1815,8 @@
       "x": 668.9,
       "y": 1278.6,
       "routeNodeId": "3F_EDIT_N_mx1iuagk_38yus",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 33,
@@ -1799,7 +1831,8 @@
       "x": 1147.5,
       "y": 1036.1,
       "routeNodeId": "3F_SK_N042",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 34,
@@ -1816,7 +1849,8 @@
       "x": 57.0,
       "y": 1235.8,
       "routeNodeId": "3F_SK_N033",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 35,
@@ -1832,7 +1866,8 @@
       "x": 498.4,
       "y": 1327.6,
       "routeNodeId": "3F_EDIT_N_mx1iujdw_93rhn",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 36,
@@ -1848,7 +1883,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 37,
@@ -1863,7 +1899,8 @@
       "x": 331.6,
       "y": 1339.4,
       "routeNodeId": "3F_EDIT_N_mx1iuhw6_pelae",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 38,
@@ -1879,7 +1916,8 @@
       "x": 1126.9,
       "y": 1509.6,
       "routeNodeId": "3F_EDIT_N_mx1iroki_4ufmc",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 39,
@@ -1894,7 +1932,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 40,
@@ -1909,7 +1948,8 @@
       "x": 690.1,
       "y": 1560.9,
       "routeNodeId": "3F_EDIT_N_mx1iu2xp_oi958",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 41,
@@ -1926,7 +1966,8 @@
       "x": 1127.9,
       "y": 1571.5,
       "routeNodeId": "3F_EDIT_N_mx1irqwr_q4irq",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 42,
@@ -1942,7 +1983,8 @@
       "x": 288.1,
       "y": 1395.2,
       "routeNodeId": "3F_SK_N034",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 43,
@@ -1958,7 +2000,8 @@
       "x": 1208.1,
       "y": 1624.0,
       "routeNodeId": "3F_LINK_3F-P16",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 44,
@@ -1975,7 +2018,8 @@
       "x": 15.8,
       "y": 1409.5,
       "routeNodeId": "3F_SK_N034",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 45,
@@ -1990,7 +2034,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 46,
@@ -2006,7 +2051,8 @@
       "x": 590.8,
       "y": 1734.3,
       "routeNodeId": "3F_EDIT_N_mx1isocw_xq5ip",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 47,
@@ -2025,7 +2071,8 @@
       "x": 1012.4,
       "y": 1825.0,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 48,
@@ -2040,7 +2087,8 @@
       "x": 478.2,
       "y": 1734.3,
       "routeNodeId": "3F_EDIT_N_mx1isocw_xq5ip",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 49,
@@ -2053,7 +2101,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 50,
@@ -2066,7 +2115,8 @@
       "x": null,
       "y": null,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 51,
@@ -2082,7 +2132,8 @@
       "x": 1050.4,
       "y": 1761.8,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 52,
@@ -2097,7 +2148,8 @@
       "x": 329.1,
       "y": 1608.4,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 53,
@@ -2112,7 +2164,8 @@
       "x": 41.1,
       "y": 1622.8,
       "routeNodeId": null,
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 54,
@@ -2127,7 +2180,8 @@
       "x": 593.8,
       "y": 1113.6,
       "routeNodeId": "3F_EDIT_N_mx1ipqsi_rgvop",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 55,
@@ -2142,7 +2196,8 @@
       "x": 608.6,
       "y": 616.0,
       "routeNodeId": "3F_EDIT_N_mx1in0sr_fzx95",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 56,
@@ -2157,7 +2212,8 @@
       "x": 899.5,
       "y": 364.6,
       "routeNodeId": "3F_EDIT_N_mx1iko9a_bozth",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 57,
@@ -2172,7 +2228,8 @@
       "x": 1127.3,
       "y": 1460.4,
       "routeNodeId": "3F_EDIT_N_mx1irle5_hz5po",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 58,
@@ -2188,7 +2245,8 @@
       "x": 688.4,
       "y": 1482.4,
       "routeNodeId": "3F_EDIT_N_mx1iu2xp_oi958",
-      "isApproximate": false
+      "isApproximate": false,
+      "floor": "3F"
     },
     {
       "id": 59,
@@ -2203,6 +2261,823 @@
       "x": 917.8,
       "y": 1588.8,
       "routeNodeId": "3F_EDIT_N_mx1ita8f_8kabz",
+      "isApproximate": false,
+      "floor": "3F"
+    },
+    {
+      "id": 1000,
+      "name": "섬섬옥수",
+      "sourceName": "섬섬옥수",
+      "category": "shop",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 567.0,
+      "y": 1840.0,
+      "routeNodeId": "1F_EDIT_N_mx2x4hvz_jr5d3",
+      "isApproximate": false
+    },
+    {
+      "id": 1001,
+      "name": "롯데리아",
+      "sourceName": "롯데리아",
+      "category": "shop",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 681.0,
+      "y": 1589.2,
+      "routeNodeId": "1F_EDIT_N_mx2x3tua_qbvq4",
+      "isApproximate": false
+    },
+    {
+      "id": 1002,
+      "name": "예산국수",
+      "sourceName": "예산국수",
+      "category": "shop",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 836.9,
+      "y": 1589.2,
+      "routeNodeId": "1F_EDIT_N_mx2x3vy5_v05j1",
+      "isApproximate": false
+    },
+    {
+      "id": 1003,
+      "name": "벌꿀분식",
+      "sourceName": "벌꿀분식",
+      "category": "shop",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 926.1,
+      "y": 1692.8,
+      "routeNodeId": "1F_EDIT_N_mx2x46q6_p5p2p",
+      "isApproximate": false
+    },
+    {
+      "id": 1004,
+      "name": "승강기 B (1·3층)",
+      "sourceName": "승강기 B (1·3층)",
+      "category": "elevator",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 1002.4,
+      "y": 1578.2,
+      "routeNodeId": "1F_USER_N_elevatorB_front",
+      "isApproximate": false
+    },
+    {
+      "id": 1005,
+      "name": "승강기 C",
+      "sourceName": "승강기 C",
+      "category": "elevator",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 1140.3,
+      "y": 1628.3,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1006,
+      "name": "계단",
+      "sourceName": "계단",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 874.0,
+      "y": 1696.0,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1007,
+      "name": "에스컬레이터",
+      "sourceName": "에스컬레이터",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 844.7,
+      "y": 1716.0,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1008,
+      "name": "에스컬레이터",
+      "sourceName": "에스컬레이터",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 903.1,
+      "y": 1716.0,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1009,
+      "name": "승강기 A (1·3층)",
+      "sourceName": "승강기 A (1·3층)",
+      "category": "elevator",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 770.0,
+      "y": 277.6,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1010,
+      "name": "에스컬레이터",
+      "sourceName": "계단",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 891.7,
+      "y": 140.2,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1011,
+      "name": "4번 출구 (서광장)",
+      "sourceName": "4번 출구 (서광장)",
+      "category": "entrance",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 870.0,
+      "y": 1883.7,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1012,
+      "name": "1번 출구 (동광장)",
+      "sourceName": "1번 출구 (동광장)",
+      "category": "entrance",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 849.4,
+      "y": 102.8,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1013,
+      "name": "앤티앤스",
+      "sourceName": "앤티앤스",
+      "category": "shop",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 752.2,
+      "y": 1703.2,
+      "routeNodeId": "1F_EDIT_N_mx2x44bj_3onac",
+      "isApproximate": false
+    },
+    {
+      "id": 1014,
+      "name": "아트박스",
+      "sourceName": "아트박스",
+      "category": "shop",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 1013.5,
+      "y": 1762.1,
+      "routeNodeId": "1F_EDIT_N_mx2x4971_3iezd",
+      "isApproximate": false
+    },
+    {
+      "id": 1015,
+      "name": "TMO",
+      "sourceName": "TMO",
+      "category": "facility",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 484.6,
+      "y": 1842.7,
+      "routeNodeId": "1F_EDIT_N_mx2x4svs_lk1o2",
+      "isApproximate": false
+    },
+    {
+      "id": 1016,
+      "name": "여자·남자 화장실",
+      "sourceName": "여자·남자 화장실",
+      "category": "restroom",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 554.6,
+      "y": 1692.6,
+      "routeNodeId": "1F_EDIT_N_mx2x4gni_ri0l1",
+      "isApproximate": false
+    },
+    {
+      "id": 1017,
+      "name": "계단",
+      "sourceName": "계단",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 814.0,
+      "y": 1710.8,
+      "routeNodeId": "1F_LINK_1F-P20",
+      "isApproximate": false
+    },
+    {
+      "id": 1018,
+      "name": "계단 (1·3층)",
+      "sourceName": "계단",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 1099.0,
+      "y": 1713.5,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1019,
+      "name": "에스컬레이터",
+      "sourceName": "에스컬레이터",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 1058.5,
+      "y": 1722.7,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1020,
+      "name": "계단",
+      "sourceName": "에스컬레이터",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 833.7,
+      "y": 140.2,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1021,
+      "name": "계단",
+      "sourceName": "에스컬레이터",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 951.5,
+      "y": 140.2,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1022,
+      "name": "계단 (1·2층)",
+      "sourceName": "계단 (1·2층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 429.9,
+      "y": 1781.0,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1023,
+      "name": "에스컬레이터 (1·2층)",
+      "sourceName": "에스컬레이터 (1·2층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 414.8,
+      "y": 1802.0,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1024,
+      "name": "에스컬레이터",
+      "sourceName": "에스컬레이터",
+      "category": "vertical_transport",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 445.4,
+      "y": 1802.0,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 1025,
+      "name": "서광장 방향 (5번 출구)",
+      "sourceName": "서광장 방향 (5번 출구)",
+      "category": "entrance",
+      "aliases": [
+        "1층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "1F",
+      "onMap": true,
+      "x": 430.2,
+      "y": 1888.0,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 2000,
+      "name": "성심당 대전역점",
+      "sourceName": "성심당 대전역점",
+      "category": "shop",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 297.6,
+      "y": 272.8,
+      "routeNodeId": "2F_SK_N010",
+      "isApproximate": false
+    },
+    {
+      "id": 2001,
+      "name": "디저트39",
+      "sourceName": "디저트39",
+      "category": "shop",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 386.9,
+      "y": 312.3,
+      "routeNodeId": "2F_EDIT_N_mx2x0tsh_s364h",
+      "isApproximate": false
+    },
+    {
+      "id": 2002,
+      "name": "물품보관함",
+      "sourceName": "물품보관함",
+      "category": "facility",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 103.9,
+      "y": 273.8,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 2003,
+      "name": "에스컬레이터 (2·3층)",
+      "sourceName": "에스컬레이터 (2·3층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 114.2,
+      "y": 160.0,
+      "routeNodeId": "2F_EDIT_N_mx2x2e4o_tiexz",
+      "isApproximate": false
+    },
+    {
+      "id": 2004,
+      "name": "에스컬레이터 (2·3층)",
+      "sourceName": "에스컬레이터 (2·3층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 152.9,
+      "y": 160.0,
+      "routeNodeId": "2F_EDIT_N_mx2x2e4o_tiexz",
+      "isApproximate": false
+    },
+    {
+      "id": 2005,
+      "name": "계단 (2·3층)",
+      "sourceName": "계단 (2·3층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 133.8,
+      "y": 140.0,
+      "routeNodeId": "2F_EDIT_N_mx2x2e4o_tiexz",
+      "isApproximate": false
+    },
+    {
+      "id": 2006,
+      "name": "계단 (2·3층)",
+      "sourceName": "계단 (2·3층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 436.9,
+      "y": 176.3,
+      "routeNodeId": "2F_EDIT_N_mx2x22on_ztm18",
+      "isApproximate": false
+    },
+    {
+      "id": 2007,
+      "name": "계단 (1·2층)",
+      "sourceName": "계단 (1·2층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 538.9,
+      "y": 344.1,
+      "routeNodeId": "2F_LINK_2F-P08",
+      "isApproximate": false
+    },
+    {
+      "id": 2008,
+      "name": "계단 (1·2층)",
+      "sourceName": "계단 (1·2층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 154.8,
+      "y": 414.3,
+      "routeNodeId": "2F_SK_N003",
+      "isApproximate": false
+    },
+    {
+      "id": 2009,
+      "name": "에스컬레이터 (1·2층)",
+      "sourceName": "에스컬레이터 (1·2층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 139.6,
+      "y": 435.3,
+      "routeNodeId": "2F_SK_N003",
+      "isApproximate": false
+    },
+    {
+      "id": 2010,
+      "name": "에스컬레이터 (1·2층)",
+      "sourceName": "에스컬레이터 (1·2층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 170.3,
+      "y": 393.3,
+      "routeNodeId": "2F_SK_N003",
+      "isApproximate": false
+    },
+    {
+      "id": 2011,
+      "name": "5번 출구 (서광장)",
+      "sourceName": "5번 출구 (서광장)",
+      "category": "entrance",
+      "aliases": [
+        "2층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "2F",
+      "onMap": true,
+      "x": 142.4,
+      "y": 481.4,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 4000,
+      "name": "여자 화장실",
+      "sourceName": "여자 화장실",
+      "category": "restroom",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 289.1,
+      "y": 225.3,
+      "routeNodeId": "4F_SK_N001",
+      "isApproximate": false
+    },
+    {
+      "id": 4001,
+      "name": "남자 화장실",
+      "sourceName": "남자 화장실",
+      "category": "restroom",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 293.9,
+      "y": 261.7,
+      "routeNodeId": null,
+      "isApproximate": false
+    },
+    {
+      "id": 4002,
+      "name": "수순두부",
+      "sourceName": "수순두부",
+      "category": "shop",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 305.1,
+      "y": 363.4,
+      "routeNodeId": "4F_EDIT_N_mx2wyzic_02epg",
+      "isApproximate": false
+    },
+    {
+      "id": 4003,
+      "name": "탐앤탐스",
+      "sourceName": "탐앤탐스",
+      "category": "shop",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 378.5,
+      "y": 363.4,
+      "routeNodeId": "4F_EDIT_N_mx2wz0sm_qnrhq",
+      "isApproximate": false
+    },
+    {
+      "id": 4004,
+      "name": "육거리 소문난 만두",
+      "sourceName": "육거리 소문난 만두",
+      "category": "shop",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 296.6,
+      "y": 478.7,
+      "routeNodeId": "4F_EDIT_N_mx2wz3ja_0fi6n",
+      "isApproximate": false
+    },
+    {
+      "id": 4005,
+      "name": "미미짬뽕",
+      "sourceName": "미미짬뽕",
+      "category": "shop",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 381.3,
+      "y": 478.7,
+      "routeNodeId": "4F_EDIT_N_mx2wz52d_tbpzq",
+      "isApproximate": false
+    },
+    {
+      "id": 4006,
+      "name": "승강기 D (3·4층)",
+      "sourceName": "승강기 D (3·4층)",
+      "category": "elevator",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 445.7,
+      "y": 564.1,
+      "routeNodeId": "4F_LINK_4F-P07",
+      "isApproximate": false
+    },
+    {
+      "id": 4007,
+      "name": "에스컬레이터 (3·4층)",
+      "sourceName": "에스컬레이터 (3·4층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 341.8,
+      "y": 610.1,
+      "routeNodeId": "4F_LINK_4F-P08",
+      "isApproximate": false
+    },
+    {
+      "id": 4008,
+      "name": "계단 (3·4층)",
+      "sourceName": "계단 (3·4층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 432.1,
+      "y": 649.5,
+      "routeNodeId": "4F_LINK_4F-P09",
+      "isApproximate": false
+    },
+    {
+      "id": 4009,
+      "name": "던킨도넛",
+      "sourceName": "던킨도넛",
+      "category": "shop",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 285.3,
+      "y": 692.0,
+      "routeNodeId": "4F_EDIT_N_mx2wzmbo_x3a1w",
+      "isApproximate": false
+    },
+    {
+      "id": 4010,
+      "name": "정동하나미",
+      "sourceName": "정동하나미",
+      "category": "shop",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 285.3,
+      "y": 747.6,
+      "routeNodeId": "4F_EDIT_N_mx2wzq49_duhbk",
+      "isApproximate": false
+    },
+    {
+      "id": 4011,
+      "name": "틈새라면",
+      "sourceName": "틈새라면",
+      "category": "shop",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 285.3,
+      "y": 809.1,
+      "routeNodeId": "4F_EDIT_N_mx2wzrff_eqcuw",
+      "isApproximate": false
+    },
+    {
+      "id": 4012,
+      "name": "계단 (3·4층)",
+      "sourceName": "계단 (3·4층)",
+      "category": "vertical_transport",
+      "aliases": [
+        "4층"
+      ],
+      "nameStatus": "labeled",
+      "floor": "4F",
+      "onMap": true,
+      "x": 344.0,
+      "y": 255.2,
+      "routeNodeId": "4F_LINK_4F-P13",
       "isApproximate": false
     }
   ]

@@ -3,6 +3,8 @@ import type { NavigationRoute } from './navigation';
 
 export type MapPoint = readonly [x: number, y: number];
 
+export type FloorId = '1F' | '2F' | '3F' | '4F';
+
 export type PlaceCategory =
   | 'shop'
   | 'elevator'
@@ -36,6 +38,8 @@ export interface StationPlace {
   name: string;
   sourceName: string;
   category: PlaceCategory;
+  /** 시설이 있는 층. 좌표(x, y)는 이 층 평면도 기준이다. */
+  floor: FloorId;
   aliases: string[];
   nameStatus: 'labeled' | 'descriptive';
   /** 디자인팀 지도에 같은 시설 마커가 있는지 */
@@ -70,9 +74,19 @@ export interface StartPoint {
   nodeId: string;
 }
 
+export interface FloorPath {
+  floor: FloorId;
+  points: MapPoint[];
+}
+
 export interface Route {
   nodeIds: string[];
+  /** 도착 층의 경로 형상(층을 옮기지 않으면 전체 경로) */
   points: MapPoint[];
+  /** 지나는 층 순서대로 나눈 경로 형상 */
+  floorPaths: FloorPath[];
+  /** 도착 층 */
+  floor: FloorId;
   meters: number;
   minutes: number;
   navigation?: NavigationRoute;
@@ -80,8 +94,18 @@ export interface Route {
 
 export type StepKind = 'walk' | 'floor' | 'arrive';
 
+export interface FloorTransfer {
+  from: FloorId;
+  to: FloorId;
+  connector: 'stairs' | 'escalator' | 'elevator' | 'ramp';
+}
+
 export interface GuideStep {
   kind: StepKind;
+  /** 이 단계가 이뤄지는 층(층 이동 단계는 출발하는 층) */
+  floor: FloorId;
+  /** 층 이동 단계일 때 이동 정보 */
+  transfer?: FloorTransfer;
   icon: IconName;
   /** StepBar·StepItem 한 줄 */
   text: string;

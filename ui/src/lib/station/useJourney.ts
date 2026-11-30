@@ -83,7 +83,7 @@ export default function useJourney(): Journey {
     const destination = findPlace(params.get('to'));
     const platformNumber = findPlatform(params.get('platform'))?.number;
     const route = destination?.routeNodeId
-      ? findRoute(start.nodeId, destination.routeNodeId)
+      ? findRoute(start.nodeId, destination.routeNodeId, destination.floor)
       : null;
     const steps =
       route && destination

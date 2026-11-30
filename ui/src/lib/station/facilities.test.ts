@@ -37,7 +37,7 @@ describe('facility access on the user skeleton', () => {
   it('reports unconfirmed facilities instead of guessing an entrance', () => {
     const unmapped = (graphData.unmappedFacilities as { placeId: number }[]).map((item) => item.placeId);
     unmapped.forEach((id) => expect(findFacility(id)!.entrances).toEqual([]));
-    expect(allFacilities()).toHaveLength(59);
+    expect(allFacilities().filter((facility) => facility.floor === '3F')).toHaveLength(59);
     expect(routeToFacility(start, 26, { mode: 'ACCESSIBLE' })).toBeNull();
   });
 });

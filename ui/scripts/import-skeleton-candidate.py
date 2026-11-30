@@ -74,6 +74,63 @@ START_NODES = {'concourse': 'C01', 'east-gate': 'H01', 'west-gate': 'H13', 'tick
 WEB_TO_PLAN_3F = (-79.4, -6.6)
 
 
+OTHER_FLOOR_PLACE_BASE = {'1F': 1000, '2F': 2000, '4F': 4000}
+
+
+def web_markers(floor):
+    """Names and roles of the same marker ids on the previous web map (labels only)."""
+    text = (ROOT / f'public/maps/web-{floor}-map.svg').read_text(encoding='utf-8')
+    return {m.group(1): {'role': m.group(2), 'name': m.group(3).replace('&amp;', '&')}
+            for m in re.finditer(r'<g id="([^"]+)" class="marker[^"]*" data-role="([^"]*)"'
+                                 r'[^>]*data-name="([^"]*)"', text)}
+
+
+def plan_labels(floor):
+    """Facility name texts of the revised plan, words on one baseline joined."""
+    text = re.sub(r'<metadata>.*?</metadata>', '',
+                  (PLANS / floor / 'original.svg').read_text(encoding='utf-8'), flags=re.S)
+    body = text[text.find('<g id="_시설명"'):text.find('<g id="_범례"')]
+    words = sorted(((float(x), float(y), t) for x, y, t in re.findall(
+        r'translate\(([\d.]+) ([\d.]+)\)"><tspan[^>]*>([^<]*)<', body)), key=lambda w: (round(w[1]), w[0]))
+    lines = []
+    for x, y, t in words:
+        if lines and abs(lines[-1]['y'] - y) < 0.5 and x - lines[-1]['end'] < 30:
+            lines[-1]['text'] += t
+            lines[-1]['end'] = x + len(t) * 8
+        else:
+            lines.append({'x': x, 'y': y, 'text': t, 'end': x + len(t) * 8})
+    return [{**line, 'text': re.sub(r'\s+', ' ', line['text']).strip()} for line in lines]
+
+
+def nearest_label(labels, point):
+    """A label written just right of (or under) a marker names it."""
+    candidates = [(abs(line['y'] - 4 - point[1]) + max(0, line['x'] - point[0] - 12), line['text'])
+                  for line in labels if -20 <= line['x'] - point[0] <= 40 and abs(line['y'] - 4 - point[1]) <= 14]
+    return min(candidates)[1] if candidates else None
+
+
+def place_name(kind, web_name, label):
+    """Stairs/escalators are named by their icon; the floor range comes from the nearby text."""
+    if kind in ('stairs', 'escalator'):
+        span = re.search(r'\(\d·\d층\)', f'{label or ""} {web_name or ""}')
+        return f'{"계단" if kind == "stairs" else "에스컬레이터"}' + (f' {span.group(0)}' if span else '')
+    if web_name and web_name not in ('계단', '에스컬레이터'):
+        return web_name
+    return label or web_name
+
+
+def place_category(role, name, kind):
+    if '화장실' in name:
+        return 'restroom'
+    if kind == 'elevator' or '승강기' in name:
+        return 'elevator'
+    if kind in ('stairs', 'escalator') or role == 'vertical':
+        return 'vertical_transport'
+    if kind == 'exit' or role == 'exit':
+        return 'entrance'
+    return 'shop' if role == 'shop' else 'facility'
+
+
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -544,9 +601,45 @@ def main():
                 'kind': 'SHARED_ENTRANCE' if n in shared else 'APPROACH_POINT_NOT_VERIFIED_ENTRANCE',
             } for i, n in enumerate(nodes)],
         })
-        places.append({**place, 'x': position[0] if position else None,
+        places.append({**place, 'floor': '3F', 'x': position[0] if position else None,
                        'y': position[1] if position else None, 'onMap': marker is not None,
                        'routeNodeId': nodes[0] if nodes else None, 'isApproximate': False})
+
+    # Other floors: every named marker on the revised plan becomes a searchable destination.
+    for floor_name, base_id in OTHER_FLOOR_PLACE_BASE.items():
+        floor = floors[floor_name]
+        web = web_markers(floor_name)
+        labels = plan_labels(floor_name)
+        for index, marker_id in enumerate(sorted(floor.markers)):
+            marker = floor.markers[marker_id]
+            label = nearest_label(labels, marker['point'])
+            web_name = web.get(marker_id, {}).get('name')
+            name = place_name(marker['kind'], web_name, label)
+            if not name or marker_id in INACTIVE:
+                continue
+            nodes, reason = facility_entrance(floor, marker_id)
+            nodes = sorted(nodes, key=lambda n: math.dist(floor.point(n), marker['point']))
+            place_id = base_id + index
+            if not nodes:
+                unmapped.append({'placeId': place_id, 'name': name, 'marker': marker_id,
+                                 'floor': floor_name, 'reason': reason})
+            position = [round(marker['point'][0], 1), round(marker['point'][1], 1)]
+            category = place_category(web.get(marker_id, {}).get('role'), name, marker['kind'])
+            facilities.append({
+                'id': place_id, 'name': name, 'floor': floor_name, 'markerId': marker_id,
+                'displayPosition': position,
+                'entrances': [{
+                    'id': f'{floor_name}:{place_id}:entrance' + (f'-{i + 1}' if i else ''),
+                    'position': list(floor.point(n)), 'connectedNodeId': n, 'accessible': None,
+                    'verificationStatus': 'ESTIMATED', 'kind': 'APPROACH_POINT_NOT_VERIFIED_ENTRANCE',
+                } for i, n in enumerate(nodes)],
+            })
+            places.append({
+                'id': place_id, 'name': name, 'sourceName': web.get(marker_id, {}).get('name') or name,
+                'category': category, 'aliases': [f'{floor_name[0]}층'], 'nameStatus': 'labeled',
+                'floor': floor_name, 'onMap': True, 'x': position[0], 'y': position[1],
+                'routeNodeId': nodes[0] if nodes else None, 'isApproximate': False,
+            })
 
     # QR starts: nearest existing 3F node to the legacy start (no node is added).
     legacy_nodes = {n['id']: n for n in LEGACY['floors']['3F']['nodes']}

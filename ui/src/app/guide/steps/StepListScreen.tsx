@@ -34,6 +34,7 @@ export default function StepListScreen() {
       <StationMap
         fill
         {...vm.mapLayers}
+        floor={vm.step.floor}
         stepPoint={vm.stepPoint}
         focus={vm.focus}
         caption={ROUTE_MAP_CAPTION}
