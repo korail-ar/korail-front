@@ -177,6 +177,21 @@ class Floor:
         self.source_counts = {'nodes': len(self.nodes), 'edges': len(self.edges)}
         self.user_edits = []
         self.edited_in_editor = entry.get('savedAt')
+        # Approved coordinate corrections: same node ids and edges, only the listed points move.
+        for correction in EDITS.get('nodeMoves', []):
+            if correction['floor'] != self.floor:
+                continue
+            for move in correction['moves']:
+                node = self.nodes[move['node']]
+                if [node['x'], node['y']] != move['from']:
+                    raise ValueError(f'{move["node"]} is not at its recorded position {move["from"]}')
+                node['x'], node['y'] = move['to']
+                for edge in self.edges:
+                    if edge['from'] == move['node']:
+                        edge['geometry'] = [list(move['to'])] + edge['geometry'][1:]
+                    if edge['to'] == move['node']:
+                        edge['geometry'] = edge['geometry'][:-1] + [list(move['to'])]
+            self.user_edits.append(correction['request'])
         for edit in EDITS['edits']:
             if edit['floor'] != self.floor or self.edited_in_editor:
                 continue
@@ -564,6 +579,8 @@ def main():
                 'clearanceM': round(clearance * 0.1049, 3) if math.isfinite(clearance) else None,
                 'verificationStatus': 'UNVERIFIED' if offending else 'ESTIMATED',
                 'collision': offending or None,
+                # Same-floor step/slope data is not surveyed yet; user-edits may mark edges.
+                'accessibility': EDITS.get('edgeAccessibility', {}).get(edge['id'], 'UNKNOWN'),
                 **({'splitFrom': edge['splitFrom']} if edge.get('splitFrom') else {}),
             })
         nodes = [{'id': n['id'], 'x': n['x'], 'y': n['y'],

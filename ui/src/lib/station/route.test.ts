@@ -70,10 +70,24 @@ describe('3층 그래프 데이터', () => {
     expect(buildSteps(route, { startName: START_POINTS[0].name, destination }))
       .toHaveLength(route.navigation!.metrics.instructionCount);
   });
-  it('경로가 끊긴 시설은 알려진 목록(4층 남측)뿐이다', () => {
+  it('4층 남측을 포함한 모든 시설로 경로가 연결된다', () => {
     const cut = STATION.places.filter((place) => place.routeNodeId
       && !findRoute(START_POINTS[0].nodeId, place.routeNodeId, place.floor)).map((place) => place.id);
     expect(new Set(cut)).toEqual(UNREACHABLE_PLACE_IDS);
+  });
+
+  it('4층 남측 세 시설에 일반·교통약자 경로가 모두 이어진다', () => {
+    [4009, 4010, 4011].forEach((id) => {
+      const place = findPlace(id)!;
+      expect(findRoute(START_POINTS[0].nodeId, place.routeNodeId!, place.floor), place.name)
+        .not.toBeNull();
+      const accessible = findRoute(START_POINTS[0].nodeId, place.routeNodeId!, place.floor,
+        'ACCESSIBLE');
+      expect(accessible, `${place.name} 교통약자 경로`).not.toBeNull();
+      expect(accessible?.navigation?.floorSegments.filter((segment) => segment.kind === 'transfer')
+        .every((segment) => segment.kind === 'transfer' && segment.connectorType === 'elevator'))
+        .toBe(true);
+    });
   });
 
   it('모든 QR 출발 위치에서 위치를 아는 모든 시설까지 길이 있다', () => {

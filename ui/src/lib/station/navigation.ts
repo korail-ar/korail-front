@@ -18,6 +18,8 @@ interface GraphEdge {
   type: 'SKELETON' | 'ACCESS';
   /** Facility (group id) an ACCESS edge enters at its end. */
   accessTarget: string | null;
+  /** Step-free status for wheelchair/stroller users. UNKNOWN until surveyed. */
+  accessibility?: 'ACCESSIBLE' | 'NOT_ACCESSIBLE' | 'UNKNOWN';
   geometrySvg: MapPoint[];
   routingEnabled: boolean;
   distanceM: number;
@@ -59,6 +61,7 @@ interface Arc {
   seconds: number;
   verificationStatus: VerificationStatus;
   accessTarget?: string | null;
+  accessibility?: 'ACCESSIBLE' | 'NOT_ACCESSIBLE' | 'UNKNOWN';
   connector?: VerticalLink;
 }
 
@@ -184,6 +187,7 @@ Object.entries(graph.floors).forEach(([floor, data]) => data.edges.forEach((edge
     kind: 'floor', floor, points: edge.geometrySvg, meters: edge.distanceM,
     seconds: edge.timeSeconds, verificationStatus: edge.verificationStatus,
     accessTarget: edge.accessTarget,
+    accessibility: edge.accessibility ?? 'UNKNOWN',
   });
 }));
 
@@ -248,8 +252,11 @@ function sourceTree(startId: string, mode: TravelMode,
     const current = heap.pop()!;
     if (best.get(current.key) !== current) continue;
     if (!targetStates.has(current.node)) targetStates.set(current.node, current);
-    const outgoing = (adjacency.get(current.node) ?? []).filter((arc) =>
-      mode !== 'ACCESSIBLE' || arc.kind !== 'transfer' || arc.connector?.kind === 'elevator');
+    // Accessible travel: elevators only between floors, and no same-floor edge known to be
+    // inaccessible. Unverified links are never in the adjacency to begin with.
+    const outgoing = (adjacency.get(current.node) ?? []).filter((arc) => mode !== 'ACCESSIBLE'
+      || (arc.kind === 'transfer' ? arc.connector?.kind === 'elevator'
+        : arc.accessibility !== 'NOT_ACCESSIBLE'));
     outgoing.forEach((arc) => {
       const turns = arcTurns(current.incoming, arc);
       const decision = turns > 0 && outgoing.length > 2 ? 1 : 0;
@@ -357,6 +364,10 @@ function assemble(startId: string, destinationId: string, arcs: Arc[], mode: Tra
       warnings.push(`${segment.kind === 'floor' ? segment.floor : segment.id}: 통행 가능성 확인 필요`);
     }
   });
+  if (mode === 'ACCESSIBLE' && arcs.some((arc) => arc.kind === 'floor'
+    && arc.accessibility !== 'ACCESSIBLE')) {
+    warnings.push('같은 층 통로의 단차·경사로 정보가 아직 확인되지 않았어요.');
+  }
   const distanceMeters = floorSegments.reduce((sum, segment) => sum + segment.distanceMeters, 0);
   const walkingSeconds = floorSegments.filter((segment) => segment.kind === 'floor')
     .reduce((sum, segment) => sum + segment.estimatedSeconds, 0);

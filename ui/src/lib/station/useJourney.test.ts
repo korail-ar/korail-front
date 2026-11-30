@@ -20,6 +20,12 @@ describe('buildHref', () => {
       '/search',
     );
   });
+
+  it('이동 옵션과 현재 단계를 안내 화면까지 유지하고 지도 선택은 버린다', () => {
+    const state = new URLSearchParams('to=4009&mode=accessible&view=3d&step=2');
+    expect(buildHref('/guide', state, {}, ['to', 'mode', 'step']))
+      .toBe('/guide?to=4009&mode=accessible&step=2');
+  });
 });
 
 describe('getStepIndex', () => {

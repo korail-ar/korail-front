@@ -52,7 +52,7 @@ export const ROUTE_FLOOR_LABEL = '3층';
 /** 경로 지도 아래 설명. 경로·위치는 도면에서 추정한 값이라 늘 밝혀 둔다. */
 export const ROUTE_MAP_CAPTION = '개정 평면도 / 경로는 현장 확인 전 추정';
 /** 화면 간 이동에서 경로 정보를 유지할 주소 항목 */
-export const JOURNEY_KEYS = ['start', 'to', 'platform'] as const;
+export const JOURNEY_KEYS = ['start', 'to', 'platform', 'mode'] as const;
 
 export const CATEGORY_INFO: Record<PlaceCategory, CategoryInfo> = {
   shop: { label: '매장', icon: 'shop', description: '역 안 매장' },

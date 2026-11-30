@@ -4,15 +4,17 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 
 import AppBar from '@/components/AppBar/AppBar';
+import StationMap from '@/components/StationMap/StationMap';
+import OptionGroup from '@/components/JourneyOptions/JourneyOptions';
 import { buttonClassNames } from '@/components/Button/Button';
 import RouteError from '@/components/RouteError/RouteError';
 import ScreenBody from '@/components/ScreenBody/ScreenBody';
-import StationMap from '@/components/StationMap/StationMap';
 import StepBar from '@/components/StepBar/StepBar';
 import Tag from '@/components/Tag/Tag';
 import cn from '@/lib/cn';
 import { FLOOR_LABELS, ROUTE_MAP_CAPTION } from '@/lib/station/data';
 import withJosa from '@/lib/station/josa';
+import { modeOptions } from '@/lib/station/journeyOptions';
 import useGuideViewModel from '@/view-models/useGuideViewModel';
 
 function StepNarration({ text }: { text: string }) {
@@ -181,6 +183,8 @@ export default function GuideScreen() {
         }
       />
       <ScreenBody variant="panel" className="rounded-t-xl border-t border-line bg-surface pt-4">
+        <OptionGroup label="이동 옵션" options={modeOptions(vm.journey, '/guide')}
+          value={vm.journey.mode} />
         <p className="text-note text-ink-sub">
           {step.kind === 'arrive' ? '마지막 확인 지점' : '다음 확인 지점'}
         </p>

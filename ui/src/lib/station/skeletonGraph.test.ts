@@ -27,6 +27,10 @@ const graph = graphData as unknown as {
   verticalLinks: Link[];
 };
 const userEdgeIds = new Set(userEdits.edits.flatMap((edit) => edit.addEdges.map((edge) => edge.id)));
+const movedPoints = new Map(userEdits.nodeMoves.flatMap((edit) => edit.moves.map((move) =>
+  [`${edit.floor}:${move.from.join(',')}`, move.to] as const)));
+const expectedPoint = (floor: string, point: MapPoint): MapPoint =>
+  (movedPoints.get(`${floor}:${point.join(',')}`) ?? point) as MapPoint;
 // A floor saved from /navigation-debug/editor replaces that floor of the candidate JSON.
 const editorFile = (floor: string) => path.join(process.cwd(),
   `src/data/navigation/source/floor-edits/${floor}.json`);
@@ -51,13 +55,14 @@ describe('user skeleton is the single source of truth', () => {
       const routed = graph.floors[floor.id];
       const nodes = new Map(routed.nodes.map((node) => [node.id, node]));
       floor.nodes.forEach((node) => {
-        expect(nodes.get(node.id), node.id).toMatchObject({ x: node.x, y: node.y });
+        const [x, y] = expectedPoint(floor.id, [node.x, node.y]);
+        expect(nodes.get(node.id), node.id).toMatchObject({ x, y });
       });
       const edges = new Map(routed.edges.map((edge) => [edge.id, edge]));
       floor.edges.forEach((edge) => {
         const same = edges.get(edge.id);
         if (same) {
-          expect(same.geometrySvg, edge.id).toEqual(edge.geometry);
+          expect(same.geometrySvg, edge.id).toEqual(edge.geometry.map((point) => expectedPoint(floor.id, point)));
           return;
         }
         // An edge split at a connector boarding point keeps its geometry across both parts.

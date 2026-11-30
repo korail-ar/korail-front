@@ -43,7 +43,7 @@ interface Insets {
   left: number;
 }
 
-interface StationMapProps {
+export interface StationMapProps {
   /** 지도 높이 등 바깥 크기 */
   className?: string;
   /** 화면에서 남는 높이를 모두 쓴다(최소 160px). 화면이 낮으면 지도가 먼저 줄어든다. */

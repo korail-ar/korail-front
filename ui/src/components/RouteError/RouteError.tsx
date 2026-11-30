@@ -2,9 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import AppBar from '@/components/AppBar/AppBar';
+import OptionGroup from '@/components/JourneyOptions/JourneyOptions';
 import { buttonClassNames } from '@/components/Button/Button';
 import ScreenBody from '@/components/ScreenBody/ScreenBody';
 import cn from '@/lib/cn';
+import { modeOptions } from '@/lib/station/journeyOptions';
 import type { Journey } from '@/lib/station/useJourney';
 
 interface RouteErrorProps {
@@ -24,8 +26,12 @@ export default function RouteError({ journey, returnPath }: RouteErrorProps) {
     <div className="flex min-h-0 flex-1 flex-col bg-surface">
       <AppBar title="길안내 오류" backHref={href('/search')} />
       <ScreenBody className="items-center text-center">
+        <OptionGroup label="이동 옵션" options={modeOptions(journey, returnPath)}
+          value={journey.mode} className="mt-4 w-full" />
         <h2 role="alert" className="mt-18 text-headline whitespace-pre-line text-ink">
-          {'안내 가능한 경로를\n찾지 못했어요'}
+          {journey.mode === 'accessible'
+            ? '교통약자 경로를\n찾지 못했어요'
+            : '안내 가능한 경로를\n찾지 못했어요'}
         </h2>
         {/* Figma StatusBadge / Warning Triangle(80×72) */}
         <Image

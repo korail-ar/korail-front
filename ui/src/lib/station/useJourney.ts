@@ -8,7 +8,15 @@ import { findRoute } from './route';
 import { buildJourneyMilestones, buildSteps, type Journey3Point } from './steps';
 import type { GuideStep, Route, StartPoint, StationPlace } from './types';
 
-export type JourneyParam = 'start' | 'to' | 'platform' | 'step' | 'q' | 'category' | 'next';
+export type JourneyParam =
+  | 'start' | 'to' | 'platform' | 'step' | 'q' | 'category' | 'next' | 'mode';
+
+/** 화면에 보이는 이동 옵션. 'accessible'은 엘리베이터만 쓰는 교통약자 경로다. */
+export type JourneyMode = 'normal' | 'accessible';
+
+export function journeyMode(value: string | null): JourneyMode {
+  return value === 'accessible' ? 'accessible' : 'normal';
+}
 
 /**
  * 화면 사이를 이동할 때 출발 위치(start)·목적지(to)·타는 곳(platform)을 주소에 담아 넘긴다.
@@ -37,6 +45,8 @@ export function buildHref(
   if (params.get('start') === DEFAULT_START.id) {
     params.delete('start');
   }
+  // 기본 이동 옵션은 주소에 남기지 않는다.
+  if (params.get('mode') === 'normal') params.delete('mode');
   const query = params.toString();
   return query ? `${path}?${query}` : path;
 }
@@ -48,6 +58,8 @@ export interface Journey {
   start: StartPoint;
   destination: StationPlace | undefined;
   platformNumber: number | undefined;
+  /** 이동 옵션. 바꾸면 경로를 다시 찾고, 없으면 다른 옵션으로 바꾸지 않고 경로 없음으로 둔다. */
+  mode: JourneyMode;
   route: Route | null;
   steps: GuideStep[];
   stepIndex: number;
@@ -76,14 +88,16 @@ export default function useJourney(): Journey {
   const searchParams = useSearchParams();
   const queryString = searchParams.toString();
   const params = new URLSearchParams(queryString);
-  const routeKey = [params.get('start'), params.get('to'), params.get('platform')].join('|');
+  const mode = journeyMode(params.get('mode'));
+  const routeKey = [params.get('start'), params.get('to'), params.get('platform'), mode].join('|');
 
   const plan = useMemo(() => {
     const start = findStartPoint(params.get('start'));
     const destination = findPlace(params.get('to'));
     const platformNumber = findPlatform(params.get('platform'))?.number;
     const route = destination?.routeNodeId
-      ? findRoute(start.nodeId, destination.routeNodeId, destination.floor)
+      ? findRoute(start.nodeId, destination.routeNodeId, destination.floor,
+        mode === 'accessible' ? 'ACCESSIBLE' : 'NORMAL')
       : null;
     const steps =
       route && destination
@@ -117,6 +131,7 @@ export default function useJourney(): Journey {
   }, [routeKey]);
   return {
     ...plan,
+    mode,
     params,
     stepIndex: getStepIndex(params.get('step'), plan.steps.length),
     href: (path, overrides, keep) => buildHref(path, params, overrides, keep),

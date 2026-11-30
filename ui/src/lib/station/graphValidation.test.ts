@@ -9,11 +9,11 @@ describe('user skeleton graph validation', () => {
     expect(report.legacyEdgeReuse).toEqual([]);
   });
 
-  it('reports the disabled 4F stair collision and unverified connectors as warnings', () => {
+  it('has no disabled 4F stair edges after the approved node move', () => {
     const report = validateNavigationGraph();
     const disabled = report.issues.filter((issue) => issue.code === 'DISABLED_EDGE')
       .map((issue) => issue.reference);
-    expect(disabled.sort()).toEqual(['4F:4F_EDIT_E_mx2x0ier_xo1yb__S1', '4F:4F_SK_E016']);
+    expect(disabled).toEqual([]);
     expect(report.enabledConnectorCount).toBe(8);
   });
 });
