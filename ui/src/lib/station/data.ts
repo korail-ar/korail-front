@@ -1,21 +1,42 @@
+import graphData from '@/data/navigation/graph.generated.json';
 import rawStationData from '@/data/station/station3f.generated.json';
 
-import type { CategoryInfo, PlaceCategory, StartPoint, StationData, StationPlace } from './types';
+import type {
+  CategoryInfo,
+  MapPoint,
+  PlaceCategory,
+  StartPoint,
+  StationData,
+  StationPlace,
+} from './types';
 
-// scripts/build-station-data.mjs가 만든 3층 그래프(지도 좌표). JSON import는 넓은 타입으로 추론되므로 좁혀 쓴다.
+// scripts/import-skeleton-candidate.py가 만든 3층 그래프(개정 평면도 좌표). JSON import는 넓은 타입으로 추론되므로 좁혀 쓴다.
 export const STATION = rawStationData as unknown as StationData;
 
 export const MAP_FLOORS = ['4F', '3F', '2F', '1F'] as const;
 export type MapFloor = (typeof MAP_FLOORS)[number];
-/**
- * 층별 2D 지도(public/maps/web-xF-map.svg)의 viewBox. 모든 층이 같은 좌표계(격자 1칸 = 190)라
- * 그대로 겹치면 층이 정렬된다(디자인팀 지도 설명).
- */
+export interface FloorPlan {
+  /** 개정 평면도(2026-11-29). 경로·시설 좌표는 이 SVG의 viewBox 좌표다. */
+  src: string;
+  width: number;
+  height: number;
+  /** 층별 좌표에 더하면 3층 좌표와 격자(1칸 = 190)가 겹친다. 3D 보기에서 층을 쌓을 때 쓴다. */
+  offset: MapPoint;
+}
+
+export const FLOOR_PLANS: Record<MapFloor, FloorPlan> = {
+  '4F': { src: '/station-skeleton/4F/original.svg', width: 700, height: 1033, offset: [258.5, 183.4] },
+  '3F': { src: '/station-skeleton/3F/original.svg', width: 1894, height: 1977, offset: [0, 0] },
+  '2F': { src: '/station-skeleton/2F/original.svg', width: 700, height: 589, offset: [480.9, 1412.5] },
+  '1F': { src: '/station-skeleton/1F/original.svg', width: 1270, height: 2039, offset: [205.7, 45.8] },
+};
+
+/** 지도에 보여 줄 범위(층별 평면도 좌표). 평면도의 머리말·범례는 뺐다. */
 export const MAP_VIEWBOXES: Record<MapFloor, readonly [number, number, number, number]> = {
-  '4F': [475, 308, 495, 822],
-  '3F': [126, 125, 1800, 1752],
-  '2F': [616, 1540, 586, 402],
-  '1F': [288, 151, 1098, 1839],
+  '4F': [126, 180, 365, 722],
+  '3F': [0, 128, 1837, 1832],
+  '2F': [61, 76, 637, 436],
+  '1F': [179, 73, 1024, 1845],
 };
 
 export const FLOOR_LABELS: Record<MapFloor, string> = {
@@ -29,7 +50,7 @@ export const FLOOR_LABELS: Record<MapFloor, string> = {
 export const ROUTE_FLOOR: MapFloor = '3F';
 export const ROUTE_FLOOR_LABEL = '3층';
 /** 경로 지도 아래 설명. 경로·위치는 도면에서 추정한 값이라 늘 밝혀 둔다. */
-export const ROUTE_MAP_CAPTION = '3층 · 확정 평면도 / 경로는 현장 확인 전 추정';
+export const ROUTE_MAP_CAPTION = '3층 · 개정 평면도 / 경로는 현장 확인 전 추정';
 /** 화면 간 이동에서 경로 정보를 유지할 주소 항목 */
 export const JOURNEY_KEYS = ['start', 'to', 'platform'] as const;
 
@@ -86,15 +107,22 @@ export function isQuickFilterId(value: string | null): value is QuickFilterId {
   return QUICK_FILTERS.some((filter) => filter.id === value);
 }
 
+/** QR 시작 위치에서 가장 가까운 사용자 Skeleton 노드(scripts/import-skeleton-candidate.py가 고른다). */
+function startNode(id: string): string {
+  const node = (graphData.startPoints as Record<string, { node: string }>)[id]?.node;
+  if (!node) throw new Error(`QR 시작 위치 ${id}의 그래프 노드가 없습니다.`);
+  return node;
+}
+
 /**
  * QR 안내 시작 위치. QR 코드는 `/?start=<id>` 주소를 담는다.
  * 실제 QR 설치 자리가 정해지면 이 목록만 바꾸면 된다(지금은 예시 자리).
  */
 export const START_POINTS: readonly StartPoint[] = [
-  { id: 'concourse', name: '3층 맞이방', nodeId: 'C01' },
-  { id: 'east-gate', name: '동광장 출입구 안쪽', nodeId: 'H01' },
-  { id: 'west-gate', name: '서광장 출입구 안쪽', nodeId: 'H13' },
-  { id: 'ticket-office', name: '매표소 앞', nodeId: 'H08' },
+  { id: 'concourse', name: '3층 맞이방', nodeId: startNode('concourse') },
+  { id: 'east-gate', name: '동광장 출입구 안쪽', nodeId: startNode('east-gate') },
+  { id: 'west-gate', name: '서광장 출입구 안쪽', nodeId: startNode('west-gate') },
+  { id: 'ticket-office', name: '매표소 앞', nodeId: startNode('ticket-office') },
 ];
 
 export const DEFAULT_START = START_POINTS[0];

@@ -21,6 +21,7 @@ import RouteLine from '@/components/RouteLine/RouteLine';
 import cn from '@/lib/cn';
 import {
   FLOOR_LABELS,
+  FLOOR_PLANS,
   MAP_FLOORS,
   MAP_VIEWBOXES,
   ROUTE_FLOOR,
@@ -136,7 +137,7 @@ function fitView(points: readonly MapPoint[], size: Size, insets: Insets): View 
 }
 
 /**
- * 대전역 2D 지도(디자인팀 web-xF-map.svg) 위에 경로선과 표시를 올린다.
+ * 대전역 2D 개정 평면도(station-skeleton/xF/original.svg) 위에 경로선과 표시를 올린다.
  * 끌어서 이동, 두 손가락·휠로 확대, 방향키로 이동할 수 있다. 경로는 3층에만 있다.
  */
 export default function StationMap({
@@ -346,11 +347,11 @@ export default function StationMap({
           <>
             <svg width={size.width} height={size.height} viewBox={viewBox} aria-hidden>
               <image
-                href={`/maps/web-${floor}-map.svg`}
-                x={vbX}
-                y={vbY}
-                width={vbWidth}
-                height={vbHeight}
+                href={FLOOR_PLANS[floor].src}
+                x={0}
+                y={0}
+                width={FLOOR_PLANS[floor].width}
+                height={FLOOR_PLANS[floor].height}
               />
               {isRouteFloor && route && route.length > 1 && (
                 <RouteLine points={route} transfer={isTransferRoute} nonScaling />

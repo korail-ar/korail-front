@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = json.loads((ROOT / 'src/data/daejeon_routes_calculated.json').read_text(encoding='utf-8'))
-MIGRATED = json.loads((ROOT / 'src/data/navigation/graph.generated.json').read_text(encoding='utf-8'))
+MIGRATED = json.loads((ROOT / 'src/data/navigation/legacy/graph.generated.json').read_text(encoding='utf-8'))
 OUTPUT = ROOT / 'reports/navigation-quality.json'
 
 

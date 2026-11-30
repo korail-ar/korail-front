@@ -2,15 +2,18 @@ import { describe, expect, it } from 'vitest';
 
 import { validateNavigationGraph } from './graphValidation';
 
-describe('migrated graph validation', () => {
-  it('has valid endpoint, distance and obstacle geometry', () => {
+describe('user skeleton graph validation', () => {
+  it('has no reference, geometry, diagonal, duplicate or reuse errors', () => {
     const report = validateNavigationGraph();
-    expect(report.nodeCount).toBe(153);
     expect(report.issues.filter((issue) => issue.severity === 'ERROR')).toEqual([]);
-    expect(report.componentSizes[0]).toBe(151);
-    expect(report.issues).toContainEqual(expect.objectContaining({
-      code: 'ZERO_EDGE', reference: '2F:2F-E012', severity: 'WARNING',
-    }));
-    expect(report.issues.some((issue) => issue.code === 'UNKNOWN_SPACE')).toBe(true);
+    expect(report.legacyEdgeReuse).toEqual([]);
+  });
+
+  it('reports the disabled 4F stair collision and unverified connectors as warnings', () => {
+    const report = validateNavigationGraph();
+    const disabled = report.issues.filter((issue) => issue.code === 'DISABLED_EDGE')
+      .map((issue) => issue.reference);
+    expect(disabled.sort()).toEqual(['4F:4F_EDIT_E_mx2x0ier_xo1yb__S1', '4F:4F_SK_E016']);
+    expect(report.enabledConnectorCount).toBe(8);
   });
 });

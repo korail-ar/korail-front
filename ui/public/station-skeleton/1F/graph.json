@@ -1,0 +1,626 @@
+{
+  "floor": 1,
+  "viewBox": [
+    0.0,
+    0.0,
+    1270.0,
+    2039.0
+  ],
+  "coordinateSystem": "native SVG user units",
+  "status": "DRAFT_NOT_FIELD_VERIFIED",
+  "notes": [
+    "Visual centerline candidates; not independently collision checked. Facility access and transfers not mapped."
+  ],
+  "nodes": [
+    {
+      "id": "1F_SK_N001",
+      "floor": 1,
+      "x": 412.75,
+      "y": 1650.498,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N002",
+      "floor": 1,
+      "x": 412.75,
+      "y": 1726.675,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N003",
+      "floor": 1,
+      "x": 482.6,
+      "y": 1650.498,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N004",
+      "floor": 1,
+      "x": 482.6,
+      "y": 1828.244,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N005",
+      "floor": 1,
+      "x": 520.7,
+      "y": 1828.244,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N006",
+      "floor": 1,
+      "x": 660.4,
+      "y": 1618.758,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N007",
+      "floor": 1,
+      "x": 660.4,
+      "y": 1650.498,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N008",
+      "floor": 1,
+      "x": 660.4,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N009",
+      "floor": 1,
+      "x": 774.7,
+      "y": 213.295,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N010",
+      "floor": 1,
+      "x": 774.7,
+      "y": 253.923,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N011",
+      "floor": 1,
+      "x": 825.5,
+      "y": 1771.111,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N012",
+      "floor": 1,
+      "x": 825.5,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N013",
+      "floor": 1,
+      "x": 863.6,
+      "y": 213.295,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N014",
+      "floor": 1,
+      "x": 863.6,
+      "y": 253.923,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N015",
+      "floor": 1,
+      "x": 863.6,
+      "y": 342.796,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N016",
+      "floor": 1,
+      "x": 946.15,
+      "y": 213.295,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N017",
+      "floor": 1,
+      "x": 946.15,
+      "y": 253.923,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N018",
+      "floor": 1,
+      "x": 946.15,
+      "y": 1593.366,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N019",
+      "floor": 1,
+      "x": 946.15,
+      "y": 1618.758,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N020",
+      "floor": 1,
+      "x": 958.85,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N021",
+      "floor": 1,
+      "x": 958.85,
+      "y": 1834.592,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N022",
+      "floor": 1,
+      "x": 984.25,
+      "y": 1834.592,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N023",
+      "floor": 1,
+      "x": 1003.3,
+      "y": 1567.973,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N024",
+      "floor": 1,
+      "x": 1003.3,
+      "y": 1593.366,
+      "verification": "UNVERIFIED"
+    }
+  ],
+  "edges": [
+    {
+      "id": "1F_SK_E001",
+      "floor": 1,
+      "from": "1F_SK_N001",
+      "to": "1F_SK_N002",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          412.75,
+          1650.498
+        ],
+        [
+          412.75,
+          1726.675
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E002",
+      "floor": 1,
+      "from": "1F_SK_N001",
+      "to": "1F_SK_N003",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          412.75,
+          1650.498
+        ],
+        [
+          482.6,
+          1650.498
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E003",
+      "floor": 1,
+      "from": "1F_SK_N003",
+      "to": "1F_SK_N004",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          482.6,
+          1650.498
+        ],
+        [
+          482.6,
+          1828.244
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E004",
+      "floor": 1,
+      "from": "1F_SK_N003",
+      "to": "1F_SK_N007",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          482.6,
+          1650.498
+        ],
+        [
+          660.4,
+          1650.498
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E005",
+      "floor": 1,
+      "from": "1F_SK_N004",
+      "to": "1F_SK_N005",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          482.6,
+          1828.244
+        ],
+        [
+          520.7,
+          1828.244
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E006",
+      "floor": 1,
+      "from": "1F_SK_N006",
+      "to": "1F_SK_N007",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          660.4,
+          1618.758
+        ],
+        [
+          660.4,
+          1650.498
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E007",
+      "floor": 1,
+      "from": "1F_SK_N006",
+      "to": "1F_SK_N019",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          660.4,
+          1618.758
+        ],
+        [
+          946.15,
+          1618.758
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E008",
+      "floor": 1,
+      "from": "1F_SK_N007",
+      "to": "1F_SK_N008",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          660.4,
+          1650.498
+        ],
+        [
+          660.4,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E009",
+      "floor": 1,
+      "from": "1F_SK_N008",
+      "to": "1F_SK_N012",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          660.4,
+          1790.156
+        ],
+        [
+          825.5,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E010",
+      "floor": 1,
+      "from": "1F_SK_N009",
+      "to": "1F_SK_N010",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          774.7,
+          213.295
+        ],
+        [
+          774.7,
+          253.923
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E011",
+      "floor": 1,
+      "from": "1F_SK_N010",
+      "to": "1F_SK_N014",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          774.7,
+          253.923
+        ],
+        [
+          863.6,
+          253.923
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E012",
+      "floor": 1,
+      "from": "1F_SK_N011",
+      "to": "1F_SK_N012",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          825.5,
+          1771.111
+        ],
+        [
+          825.5,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E013",
+      "floor": 1,
+      "from": "1F_SK_N012",
+      "to": "1F_SK_N020",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          825.5,
+          1790.156
+        ],
+        [
+          958.85,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E014",
+      "floor": 1,
+      "from": "1F_SK_N013",
+      "to": "1F_SK_N014",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          863.6,
+          213.295
+        ],
+        [
+          863.6,
+          253.923
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E015",
+      "floor": 1,
+      "from": "1F_SK_N014",
+      "to": "1F_SK_N015",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          863.6,
+          253.923
+        ],
+        [
+          863.6,
+          342.796
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E016",
+      "floor": 1,
+      "from": "1F_SK_N014",
+      "to": "1F_SK_N017",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          863.6,
+          253.923
+        ],
+        [
+          946.15,
+          253.923
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E017",
+      "floor": 1,
+      "from": "1F_SK_N016",
+      "to": "1F_SK_N017",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          946.15,
+          213.295
+        ],
+        [
+          946.15,
+          253.923
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E018",
+      "floor": 1,
+      "from": "1F_SK_N018",
+      "to": "1F_SK_N019",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          946.15,
+          1593.366
+        ],
+        [
+          946.15,
+          1618.758
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E019",
+      "floor": 1,
+      "from": "1F_SK_N018",
+      "to": "1F_SK_N024",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          946.15,
+          1593.366
+        ],
+        [
+          1003.3,
+          1593.366
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E020",
+      "floor": 1,
+      "from": "1F_SK_N020",
+      "to": "1F_SK_N021",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          958.85,
+          1790.156
+        ],
+        [
+          958.85,
+          1834.592
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E021",
+      "floor": 1,
+      "from": "1F_SK_N021",
+      "to": "1F_SK_N022",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          958.85,
+          1834.592
+        ],
+        [
+          984.25,
+          1834.592
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E022",
+      "floor": 1,
+      "from": "1F_SK_N023",
+      "to": "1F_SK_N024",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          1003.3,
+          1567.973
+        ],
+        [
+          1003.3,
+          1593.366
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    }
+  ]
+}

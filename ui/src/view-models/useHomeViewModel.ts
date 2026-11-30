@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import { findNode } from '@/lib/station/data';
+import { FLOOR_PLANS, findNode } from '@/lib/station/data';
 import type { MapPoint } from '@/lib/station/types';
 import useJourney from '@/lib/station/useJourney';
 
@@ -32,7 +32,7 @@ function useEntryPhase(startId: string): HomePhase {
 
   useEffect(() => {
     const image = new window.Image();
-    image.src = '/maps/web-3F-map.svg';
+    image.src = FLOOR_PLANS['3F'].src;
   }, []);
 
   useEffect(() => {

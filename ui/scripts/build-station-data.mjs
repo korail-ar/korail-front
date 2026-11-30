@@ -23,7 +23,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE_PATH = path.join(ROOT, 'src/data/station/source/daejeon-station-3f-graph.merged.json');
 const MAP_PATH = path.join(ROOT, 'public/maps/web-3F-map.svg');
-const OUT_PATH = path.join(ROOT, 'src/data/station/station3f.generated.json');
+// 기존 web-3F-map 좌표 데이터(비교·복구용). 운영 데이터는 scripts/import-skeleton-candidate.py가 만든다.
+const OUT_PATH = path.join(ROOT, 'src/data/navigation/legacy/station3f.generated.json');
 
 /**
  * 기준점: 그래프 place id → 지도 마커 id(web-3F-map.svg의 g#3F-xxx).

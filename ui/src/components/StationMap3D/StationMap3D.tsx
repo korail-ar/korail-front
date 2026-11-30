@@ -13,14 +13,18 @@ import {
 import RecenterControl from '@/components/MapControl/RecenterControl';
 import MapLabel from '@/components/MapLabel/MapLabel';
 import RouteEndpoint from '@/components/RouteEndpoint/RouteEndpoint';
+import RouteLine from '@/components/RouteLine/RouteLine';
 import cn from '@/lib/cn';
 import {
   FLOOR_LABELS,
+  FLOOR_PLANS,
   MAP_FLOORS,
   MAP_VIEWBOXES,
   ROUTE_FLOOR,
   type MapFloor,
 } from '@/lib/station/data';
+import { routeFloorPolylines } from '@/lib/station/floorCoordinates';
+import type { NavigationRoute } from '@/lib/station/navigation';
 import type { MapPoint } from '@/lib/station/types';
 
 interface StationMap3DProps {
@@ -29,6 +33,8 @@ interface StationMap3DProps {
   start?: { point: MapPoint; label: string };
   /** 왼쪽 아래 도구 자리(예: 2D 보기 버튼) */
   toolbarStart?: ReactNode;
+  /** 2D 지도와 같은 경로. 층별 구간을 Floor Coordinate Adapter로 옮겨 각 바닥판에 그린다. */
+  route?: NavigationRoute | null;
 }
 
 // 처음 보기 각도(Figma 250:621 프로토타입 값).
@@ -45,9 +51,16 @@ const SLAB_WIDTH_RATIO = 0.56;
 // 이만큼 움직이기 전까지는 누름(층 선택)으로 본다.
 const DRAG_THRESHOLD_PX = 5;
 
-// 네 층 지도를 모두 덮는 영역. 모든 층이 같은 좌표계라 이 영역 기준으로 겹치면 층이 정렬된다.
+/** 층별 보기 범위를 3층 좌표(격자 정렬)로 옮긴 상자 */
+function stackedBox(floor: MapFloor) {
+  const [x, y, w, h] = MAP_VIEWBOXES[floor];
+  const [dx, dy] = FLOOR_PLANS[floor].offset;
+  return [x + dx, y + dy, w, h] as const;
+}
+
+// 네 층 지도를 모두 덮는 영역. 층별 오프셋을 더하면 격자가 겹쳐 층이 정렬된다.
 const UNION = (() => {
-  const boxes = MAP_FLOORS.map((floor) => MAP_VIEWBOXES[floor]);
+  const boxes = MAP_FLOORS.map(stackedBox);
   const minX = Math.min(...boxes.map(([x]) => x));
   const minY = Math.min(...boxes.map(([, y]) => y));
   const maxX = Math.max(...boxes.map(([x, , w]) => x + w));
@@ -65,7 +78,8 @@ const FLOORS_BOTTOM_UP = [...MAP_FLOORS].reverse();
  * 층별 2D 지도를 쌓아 올린 3D 보기(Figma W01 · 250:621). 끌어서 돌리고 기울이며, 층을 눌러 고른다.
  * 실내 위치 추적이 아니라 QR 안내 시작 위치만 표시한다.
  */
-export default function StationMap3D({ className, start, toolbarStart }: StationMap3DProps) {
+export default function StationMap3D({ className, start, toolbarStart, route }: StationMap3DProps) {
+  const routeLines = routeFloorPolylines(route);
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [rotation, setRotation] = useState(DEFAULT_ROTATION);
@@ -197,7 +211,9 @@ export default function StationMap3D({ className, start, toolbarStart }: Station
             style={sceneStyle}
           >
             {FLOORS_BOTTOM_UP.map((floor, index) => {
-              const [x, y, w, h] = MAP_VIEWBOXES[floor];
+              const [x, y, w, h] = stackedBox(floor);
+              const [viewX, viewY] = MAP_VIEWBOXES[floor];
+              const plan = FLOOR_PLANS[floor];
               const isSelected = floor === selectedFloor;
               return (
                 <button
@@ -217,19 +233,53 @@ export default function StationMap3D({ className, start, toolbarStart }: Station
                   )}
                   style={{ transform: `translateZ(${index * FLOOR_GAP_PX}px)` }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- 3D 변환 안에 쓰는 정적 SVG라 최적화가 필요 없다. */}
-                  <img
-                    src={`/maps/web-${floor}-map.svg`}
-                    alt=""
-                    draggable={false}
-                    className="absolute max-w-none"
+                  {/* 평면도의 머리말·범례는 보기 범위 밖이라 잘라 낸다. */}
+                  <span
+                    className="absolute overflow-hidden"
                     style={{
                       left: toPercent(x, UNION.x, UNION.width),
                       top: toPercent(y, UNION.y, UNION.height),
                       width: `${(w / UNION.width) * 100}%`,
                       height: `${(h / UNION.height) * 100}%`,
                     }}
-                  />
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- 3D 변환 안에 쓰는 정적 SVG라 최적화가 필요 없다. */}
+                    <img
+                      src={plan.src}
+                      alt=""
+                      draggable={false}
+                      className="absolute max-w-none"
+                      style={{
+                        left: `${(-viewX / w) * 100}%`,
+                        top: `${(-viewY / h) * 100}%`,
+                        width: `${(plan.width / w) * 100}%`,
+                        height: `${(plan.height / h) * 100}%`,
+                      }}
+                    />
+                  </span>
+                  {routeLines.some((line) => line.floor === floor) && (
+                    <svg
+                      aria-hidden
+                      className="pointer-events-none absolute overflow-visible"
+                      viewBox={`${x} ${y} ${w} ${h}`}
+                      style={{
+                        left: toPercent(x, UNION.x, UNION.width),
+                        top: toPercent(y, UNION.y, UNION.height),
+                        width: `${(w / UNION.width) * 100}%`,
+                        height: `${(h / UNION.height) * 100}%`,
+                      }}
+                    >
+                      {routeLines
+                        .filter((line) => line.floor === floor)
+                        .map((line) => (
+                          <RouteLine
+                            key={line.stationPoints.join(';')}
+                            points={line.stationPoints}
+                            nonScaling
+                          />
+                        ))}
+                    </svg>
+                  )}
                   <span className="absolute top-1.5 right-1.5 rounded-xs bg-surface px-1.5 text-map-label text-brand-press shadow-float">
                     {floor}
                   </span>

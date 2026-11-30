@@ -58,15 +58,16 @@ describe('거리·시간 표기', () => {
 });
 
 describe('3층 그래프 데이터', () => {
-  it('맞이방에서 마루노바까지 실제 통로의 짧은 경로와 간결한 안내를 사용한다', () => {
+  it('맞이방에서 마루노바까지 사용자 Skeleton 통로만 따라가고 안내 단계가 경로와 일치한다', () => {
     const destination = findPlace(26)!;
-    const route = findRoute('C01', destination.routeNodeId!)!;
-    expect(route.nodeIds).toEqual(['C01', 'H07', 'P26']);
-    expect(route.points).toEqual([
-      [1075, 995], [855, 1145], [610, 1145],
-    ]);
-    expect(route.meters).toBeLessThan(64.5135);
-    expect(buildSteps(route, { startName: START_POINTS[0].name, destination })).toHaveLength(2);
+    const route = findRoute(START_POINTS[0].nodeId, destination.routeNodeId!)!;
+    expect(route.nodeIds[0]).toBe(START_POINTS[0].nodeId);
+    expect(route.nodeIds.at(-1)).toBe(destination.routeNodeId);
+    expect(route.points.slice(1).every((point, index) =>
+      point[0] === route.points[index][0] || point[1] === route.points[index][1])).toBe(true);
+    expect(route.meters).toBeGreaterThan(0);
+    expect(buildSteps(route, { startName: START_POINTS[0].name, destination }))
+      .toHaveLength(route.navigation!.metrics.instructionCount);
   });
   it('모든 QR 출발 위치에서 위치를 아는 모든 시설까지 길이 있다', () => {
     const routable = STATION.places.filter((place) => place.routeNodeId);

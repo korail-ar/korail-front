@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest" version="1.1" viewBox="0 0 700 589"><metadata><?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="XMP Core 6.0.0"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmpMM:DocumentID="xmp.did:cb9f5498-bb58-4572-8043-8c369e6bfb9b" xmpMM:InstanceID="xmp.iid:cb9f5498-bb58-4572-8043-8c369e6bfb9b" dcterms:provenance="https://cai-manifests.adobe.com/manifests/urn-c2pa-ec0fee13-d016-489a-8cb6-6a107b69db7a-adobe"> </rdf:Description></rdf:RDF></x:xmpmeta>
+<?xpacket end="w"?></metadata>
+  <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #8a96a3;
+        font-size: 11px;
+      }
+
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8, .st9, .st10, .st11, .st12 {
+        isolation: isolate;
+      }
+
+      .st0, .st2, .st3, .st5, .st8, .st9, .st11 {
+        font-family: ArialMT, Arial;
+      }
+
+      .st13 {
+        fill: #b7791f;
+      }
+
+      .st13, .st14, .st15, .st16, .st17, .st18, .st19, .st20, .st21 {
+        stroke: #fff;
+      }
+
+      .st13, .st14, .st20, .st21 {
+        stroke-width: 2px;
+      }
+
+      .st22 {
+        fill: #fbead0;
+        stroke: #ddb57a;
+      }
+
+      .st1, .st2, .st3, .st10 {
+        font-size: 12.5px;
+      }
+
+      .st1, .st2, .st20 {
+        fill: #0a8f5b;
+      }
+
+      .st1, .st6, .st7, .st10, .st12 {
+        font-family: AdobeMyungjoStd-Medium-KSCpc-EUC-H, 'Adobe Myungjo Std';
+        font-weight: 500;
+      }
+
+      .st23 {
+        stroke: #dce2e8;
+        stroke-width: .8px;
+      }
+
+      .st23, .st15, .st16, .st17, .st18, .st19, .st24, .st25 {
+        fill: none;
+      }
+
+      .st14 {
+        fill: #0f766e;
+      }
+
+      .st26, .st27, .st11 {
+        fill: #fff;
+      }
+
+      .st26, .st25, .st28 {
+        stroke: #334155;
+      }
+
+      .st3, .st9, .st10, .st12 {
+        fill: #1f2933;
+      }
+
+      .st15, .st16, .st17, .st18, .st19, .st25 {
+        stroke-linejoin: round;
+      }
+
+      .st15, .st17 {
+        stroke-width: 1.49px;
+      }
+
+      .st29 {
+        fill: #e1f0ea;
+        stroke: #9cc7b5;
+      }
+
+      .st5, .st6, .st7, .st8 {
+        fill: #5b6673;
+      }
+
+      .st5, .st7 {
+        font-size: 11.5px;
+      }
+
+      .st16 {
+        stroke-width: 1.63px;
+      }
+
+      .st16, .st17, .st18, .st19, .st24 {
+        stroke-linecap: round;
+      }
+
+      .st18 {
+        stroke-width: 1.36px;
+      }
+
+      .st6, .st8 {
+        font-size: 12px;
+      }
+
+      .st19 {
+        stroke-width: 1.76px;
+      }
+
+      .st24 {
+        stroke: #0a8f5b;
+        stroke-width: 5px;
+      }
+
+      .st30 {
+        fill: #e3ecfb;
+        stroke: #9db7ea;
+      }
+
+      .st25 {
+        stroke-width: 2.4px;
+      }
+
+      .st31 {
+        stroke-dasharray: 4 3;
+      }
+
+      .st31, .st32 {
+        fill: #ece6fa;
+        stroke: #b3a3e6;
+      }
+
+      .st33 {
+        fill: #f4f6f8;
+      }
+
+      .st34 {
+        fill: #1e3a8a;
+      }
+
+      .st9, .st12 {
+        font-size: 18px;
+      }
+
+      .st28, .st35 {
+        fill: #e8f1fd;
+      }
+
+      .st11 {
+        font-size: 22px;
+      }
+
+      .st21 {
+        fill: #5b3fc4;
+      }
+    </style>
+  </defs>
+  <rect class="st33" y="0" width="700" height="589"/>
+  <g id="_머리말">
+    <rect class="st34" x="36" y="18" width="54" height="40" rx="10" ry="10"/>
+    <g class="st4">
+      <g class="st4">
+        <text class="st11" transform="translate(50.16 46)"><tspan x="0" y="0">2F</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st12" transform="translate(102 36)"><tspan x="0" y="0">대전역</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st9" transform="translate(156 36)"><tspan x="0" y="0" xml:space="preserve"> 2</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st12" transform="translate(171.01 36)"><tspan x="0" y="0">층</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st6" transform="translate(102 55)"><tspan x="0" y="0">서광장</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st6" transform="translate(141.33 55)"><tspan x="0" y="0">쪽</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st6" transform="translate(156.67 55)"><tspan x="0" y="0">역사</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st8" transform="translate(180.67 55)"><tspan x="0" y="0" xml:space="preserve"> 2</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st6" transform="translate(190.68 55)"><tspan x="0" y="0">층</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st8" transform="translate(202.68 55)"><tspan x="0" y="0" xml:space="preserve"> · </tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st6" transform="translate(213.34 55)"><tspan x="0" y="0">성심당</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st2" transform="translate(620.03 36)"><tspan x="0" y="0">▲</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st1" transform="translate(635.87 36)"><tspan x="0" y="0">동광장</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st2" transform="translate(620.03 544)"><tspan x="0" y="0">▼</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st1" transform="translate(635.87 544)"><tspan x="0" y="0">서광장</tspan></text>
+      </g>
+    </g>
+  </g>
+  <g id="_격자">
+    <line class="st23" x1="199.7" y1="92" x2="199.7" y2="527"/>
+    <line class="st23" x1="389.7" y1="92" x2="389.7" y2="527"/>
+    <line class="st23" x1="579.7" y1="92" x2="579.7" y2="527"/>
+    <line class="st23" y1="100.9" x2="700" y2="100.9"/>
+    <line class="st23" y1="290.9" x2="700" y2="290.9"/>
+    <line class="st23" y1="480.9" x2="700" y2="480.9"/>
+  </g>
+  <g id="_격자_라벨">
+    <g class="st4">
+      <g class="st4">
+        <text class="st0" transform="translate(195.73 86)"><tspan x="0" y="0">D</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st0" transform="translate(386.03 86)"><tspan x="0" y="0">E</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st0" transform="translate(576.34 86)"><tspan x="0" y="0">F</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st0" transform="translate(3.76 104.9)"><tspan x="0" y="0">08</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st0" transform="translate(3.76 294.9)"><tspan x="0" y="0">09</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st0" transform="translate(3.76 484.9)"><tspan x="0" y="0">10</tspan></text>
+      </g>
+    </g>
+  </g>
+  <g id="_공간">
+    <path id="_x32_F-BLD_x5F_바닥" class="st35" d="M90.85,105.71h555v68.53h-21.77v44.35h43.53v119.24h-100.61v55.97h-56v-55.97H184.44v118.38h-93.59V105.71Z"/>
+    <path id="_x32_F-S01" class="st22" d="M234.5,234.6h182.82v50.82h-52.23v52.41h-130.59v-103.23Z"/>
+    <rect id="_x32_F-S02" class="st22" x="365.09" y="285.42" width="82.71" height="52.41"/>
+    <rect id="_x32_F-S03" class="st29" x="90.85" y="239.85" width="25.89" height="67.8"/>
+    <rect id="_x32_F-V01" class="st31" x="108.27" y="108.03" width="11.8" height="88.21"/>
+    <rect id="_x32_F-V01s" class="st32" x="120.57" y="108.03" width="26.4" height="70.6"/>
+    <rect id="_x32_F-V01e" class="st31" x="147.47" y="108.03" width="10.86" height="88.21"/>
+    <rect id="_x32_F-V03" class="st32" x="421.68" y="145.17" width="30.47" height="64.99"/>
+    <rect id="_x32_F-V04" class="st32" x="521.21" y="301.73" width="35.4" height="86.1"/>
+    <rect id="_x32_F-V05" class="st31" x="135.11" y="374.97" width="9" height="78.92"/>
+    <rect id="_x32_F-V05s" class="st32" x="144.61" y="380.5" width="20.4" height="68"/>
+    <rect id="_x32_F-V05e" class="st31" x="165.51" y="374.97" width="9.5" height="78.92"/>
+    <path id="_x32_F-BLD_x5F_외곽선" class="st25" d="M90.85,105.71h555v68.53h-21.77v44.35h43.53v119.24h-100.61v55.97h-56v-55.97H184.44v118.38h-93.59V105.71Z"/>
+    <line id="_x32_F-D01" class="st24" x1="235.42" y1="273.57" x2="235.42" y2="297.27"/>
+    <line id="_x32_F-D02" class="st24" x1="417.55" y1="244.37" x2="417.55" y2="268.44"/>
+  </g>
+  <g id="_마커">
+    <g id="_마커_2F-P11">
+      <rect class="st20" x="131.4" y="470.38" width="22" height="22" rx="5" ry="5"/>
+      <g>
+        <path class="st15" d="M142.74,475.95h-4.41v10.85h4.41"/>
+        <path class="st17" d="M141.04,481.38h6.78M145.25,478.8l2.58,2.58-2.58,2.58"/>
+      </g>
+    </g>
+    <g id="_마커_2F-P05">
+      <circle class="st21" cx="114.17" cy="160" r="11"/>
+      <g>
+        <path class="st19" d="M108.06,164.41h2.85l5.83-7.46h3.53"/>
+        <circle class="st27" cx="115.87" cy="154.71" r="1.15"/>
+      </g>
+    </g>
+    <g id="_마커_2F-P05b">
+      <circle class="st21" cx="152.9" cy="160" r="11"/>
+      <g>
+        <path class="st19" d="M146.79,164.41h2.85l5.83-7.46h3.53"/>
+        <circle class="st27" cx="154.6" cy="154.71" r="1.15"/>
+      </g>
+    </g>
+    <g id="_마커_2F-P06">
+      <circle class="st21" cx="133.77" cy="140" r="11"/>
+      <path class="st16" d="M127.66,145.43h3.05v-3.05h3.05v-3.05h3.05v-3.05h3.05"/>
+    </g>
+    <g id="_마커_2F-P07">
+      <circle class="st21" cx="436.91" cy="176.32" r="11"/>
+      <path class="st16" d="M430.8,181.75h3.05v-3.05h3.05v-3.05h3.05v-3.05h3.05"/>
+    </g>
+    <g id="_마커_2F-P08">
+      <circle class="st21" cx="538.91" cy="344.13" r="11"/>
+      <path class="st16" d="M532.8,349.56h3.05v-3.05h3.05v-3.05h3.05v-3.05h3.05"/>
+    </g>
+    <g id="_마커_2F-P09">
+      <circle class="st21" cx="154.76" cy="414.33" r="11"/>
+      <path class="st16" d="M148.65,419.76h3.05v-3.05h3.05v-3.05h3.05v-3.05h3.05"/>
+    </g>
+    <g id="_마커_2F-P10b">
+      <circle class="st21" cx="170.26" cy="393.33" r="11"/>
+      <g>
+        <path class="st19" d="M164.15,397.74h2.85l5.83-7.46h3.53"/>
+        <circle class="st27" cx="171.96" cy="388.04" r="1.15"/>
+      </g>
+    </g>
+    <g id="_마커_2F-P10">
+      <circle class="st21" cx="139.61" cy="435.33" r="11"/>
+      <g>
+        <path class="st19" d="M133.5,439.74h2.85l5.83-7.46h3.53"/>
+        <circle class="st27" cx="141.31" cy="430.04" r="1.15"/>
+      </g>
+    </g>
+    <g id="_마커_2F-P01">
+      <circle class="st13" cx="297.62" cy="272.83" r="11"/>
+      <g>
+        <path class="st18" d="M294.23,266.72v4.75c0,.75.61,1.36,1.36,1.36v6.1M295.58,266.72v4.07M296.94,266.72v4.75c0,.75-.61,1.36-1.36,1.36"/>
+        <path class="st18" d="M300.67,278.93v-12.21c-1.36.68-2.03,2.71-2.03,4.75h2.03"/>
+      </g>
+    </g>
+    <g id="_마커_2F-P02">
+      <circle class="st13" cx="386.85" cy="312.3" r="11"/>
+      <g>
+        <path class="st18" d="M382.1,310.26h7.46v3.39c0,1.69-1.37,3.05-3.05,3.05h-1.36c-1.69,0-3.05-1.37-3.05-3.05h0v-3.39h0Z"/>
+        <path class="st18" d="M389.56,311.28h1.02c.94,0,1.7.76,1.7,1.7s-.76,1.7-1.7,1.7h-1.02"/>
+        <path class="st18" d="M384.14,306.53v1.7M386.51,306.53v1.7"/>
+      </g>
+    </g>
+    <g id="_마커_2F-P03">
+      <circle class="st14" cx="103.91" cy="273.81" r="11"/>
+      <g>
+        <rect class="st18" x="99.16" y="268.04" width="9.5" height="11.53" rx="1.02" ry="1.02"/>
+        <path class="st18" d="M103.91,268.04v11.53M101.54,271.77v1.36M106.28,271.77v1.36"/>
+      </g>
+    </g>
+  </g>
+  <g id="_시설명">
+    <g class="st4">
+      <g class="st4">
+        <text class="st10" transform="translate(166.09 166.72)"><tspan x="0" y="0">에스컬레이터</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(241.09 166.72)"><tspan x="0" y="0">(2·3</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st10" transform="translate(263.32 166.72)"><tspan x="0" y="0">층</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(275.82 166.72)"><tspan x="0" y="0">)</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st10" transform="translate(166.71 149)"><tspan x="0" y="0">계단</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(191.71 149)"><tspan x="0" y="0">(2·3</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st10" transform="translate(213.94 149)"><tspan x="0" y="0">층</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(226.44 149)"><tspan x="0" y="0">)</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st10" transform="translate(450.91 181.75)"><tspan x="0" y="0">계단</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(475.91 181.75)"><tspan x="0" y="0" xml:space="preserve"> (2·3</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st10" transform="translate(501.61 181.75)"><tspan x="0" y="0">층</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(514.11 181.75)"><tspan x="0" y="0">)</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st10" transform="translate(552.22 349.56)"><tspan x="0" y="0">계단</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(577.22 349.56)"><tspan x="0" y="0" xml:space="preserve"> (1·2</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st10" transform="translate(602.92 349.56)"><tspan x="0" y="0">층</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(615.42 349.56)"><tspan x="0" y="0">)</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st10" transform="translate(183.77 403.33)"><tspan x="0" y="0">계단</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(208.77 403.33)"><tspan x="0" y="0">(1·2</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st10" transform="translate(231 403.33)"><tspan x="0" y="0">층</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(243.5 403.33)"><tspan x="0" y="0">)</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st10" transform="translate(183.93 420.76)"><tspan x="0" y="0">에스컬레이터</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(258.93 420.76)"><tspan x="0" y="0">(1·2</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st10" transform="translate(281.16 420.76)"><tspan x="0" y="0">층</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(293.66 420.76)"><tspan x="0" y="0">)</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st10" transform="translate(313.62 277.23)"><tspan x="0" y="0">성심당</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st10" transform="translate(354.59 277.23)"><tspan x="0" y="0">대전역점</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st10" transform="translate(402.85 316.7)"><tspan x="0" y="0">디저트</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st3" transform="translate(440.35 316.7)"><tspan x="0" y="0">39</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <g class="st4">
+        <text class="st10" transform="translate(119.91 278.21)"><tspan x="0" y="0">물품보관함</tspan></text>
+      </g>
+    </g>
+    <g class="st4">
+      <text class="st10" transform="translate(155.2 486.8)"><tspan x="0" y="0">서광장</tspan></text>
+      <text class="st3" transform="translate(192.7 486.8)"><tspan x="0" y="0"> </tspan></text>
+      <text class="st10" transform="translate(196.17 486.8)"><tspan x="0" y="0">방향</tspan></text>
+      <text class="st3" transform="translate(221.17 486.8)"><tspan x="0" y="0">(5</tspan></text>
+      <text class="st10" transform="translate(232.29 486.8)"><tspan x="0" y="0">번</tspan></text>
+      <text class="st3" transform="translate(244.79 486.8)"><tspan x="0" y="0"> </tspan></text>
+      <text class="st10" transform="translate(248.26 486.8)"><tspan x="0" y="0">출구</tspan></text>
+      <text class="st3" transform="translate(273.26 486.8)"><tspan x="0" y="0">)</tspan></text>
+    </g>
+  </g>
+  <g id="_범례">
+    <rect class="st26" x="36" y="549" width="16" height="12" rx="2" ry="2"/>
+    <g class="st4">
+      <g class="st4">
+        <text class="st7" transform="translate(58 559.5)"><tspan x="0" y="0">통행</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st7" transform="translate(84.2 559.5)"><tspan x="0" y="0">공간</tspan></text>
+      </g>
+    </g>
+    <rect class="st28" x="132" y="549" width="16" height="12" rx="2" ry="2"/>
+    <g class="st4">
+      <g class="st4">
+        <text class="st7" transform="translate(154 559.5)"><tspan x="0" y="0">대합실</tspan></text>
+      </g>
+    </g>
+    <rect class="st22" x="228" y="549" width="16" height="12" rx="2" ry="2"/>
+    <g class="st4">
+      <g class="st4">
+        <text class="st7" transform="translate(250 559.5)"><tspan x="0" y="0">매장</tspan></text>
+      </g>
+    </g>
+    <rect class="st29" x="324" y="549" width="16" height="12" rx="2" ry="2"/>
+    <g class="st4">
+      <g class="st4">
+        <text class="st7" transform="translate(346 559.5)"><tspan x="0" y="0">역무</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st5" transform="translate(369 559.5)"><tspan x="0" y="0">·</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st7" transform="translate(372.83 559.5)"><tspan x="0" y="0">편의</tspan></text>
+      </g>
+    </g>
+    <rect class="st30" x="420" y="549" width="16" height="12" rx="2" ry="2"/>
+    <g class="st4">
+      <g class="st4">
+        <text class="st7" transform="translate(442 559.5)"><tspan x="0" y="0">화장실</tspan></text>
+      </g>
+    </g>
+    <rect class="st32" x="516" y="549" width="16" height="12" rx="2" ry="2"/>
+    <g class="st4">
+      <g class="st4">
+        <text class="st7" transform="translate(538 559.5)"><tspan x="0" y="0">계단</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st5" transform="translate(561 559.5)"><tspan x="0" y="0">·</tspan></text>
+      </g>
+      <g class="st4">
+        <text class="st7" transform="translate(564.83 559.5)"><tspan x="0" y="0">승강기</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

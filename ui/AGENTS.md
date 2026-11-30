@@ -28,9 +28,11 @@
 - `src/styles/tokens.css`: 디자인 토큰(Figma 기준). 화면을 만들 때는 새 값을 만들기 전에 토큰과 기존 컴포넌트부터 찾습니다.
 - `src/design-system/`: Storybook 전용 문서 페이지(토큰 레퍼런스, Figma 컴포넌트 시트)
 - `src/lib/`: 유틸(`cn` 등). `src/lib/station/`은 대전역 길찾기 로직(경로·단계·검색)
-- `src/data/station/`: 3층 그래프. `source/`는 원본 복사본, `station3f.generated.json`은 `npm run build:station`으로 만든 지도 좌표 데이터
-- `scripts/`: 데이터 생성 스크립트(`build-station-data.mjs`)
-- `public/maps/`: 디자인팀 2D 층별 지도(`web-1F~4F-map.svg`)
+- `src/data/navigation/`: 경로 데이터. `source/`의 사용자 Skeleton JSON이 기준이고 `npm run build:navigation`으로 생성한다. `legacy/`는 비교용
+- `src/data/station/`: 3층 시설·노드 데이터(`station3f.generated.json`, `build:navigation`이 생성)
+- `scripts/`: 데이터 생성 스크립트(`build-spatial-data.py`, `import-skeleton-candidate.py`)
+- `public/station-skeleton/`: 개정 평면도(`<층>/original.svg`, 2026-11-29). 지도와 경로 좌표의 기준
+- `public/maps/`: 이전 디자인팀 2D 지도(`web-1F~4F-map.svg`, 비교용)
 - `public/icons/`: Figma 원본 아이콘 SVG(`Icon` 컴포넌트가 사용)
 - `public/`: 정적 파일(Storybook `staticDirs`도 이 폴더를 씁니다)
 
@@ -45,7 +47,7 @@
 | `npm run format` / `npm run format:check` | Prettier                                           |
 | `npm run typecheck`                       | 라우트 타입 생성(`next typegen`) 후 `tsc --noEmit` |
 | `npm test` / `npm run test:watch`         | Vitest                                             |
-| `npm run build:station`                   | 3층 그래프 → 지도 좌표 데이터 다시 만들기          |
+| `npm run build:navigation`                | 사용자 Skeleton JSON → 경로·시설 데이터 다시 만들기 |
 
 설정할 때 지킬 것(셋업에 반영됨, 설정을 바꿀 때도 지킵니다):
 

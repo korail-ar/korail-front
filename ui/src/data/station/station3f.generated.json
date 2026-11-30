@@ -1,1026 +1,1291 @@
 {
   "generatedFrom": {
-    "graph": "coordinate/3f/result/daejeon-station-3f-graph.merged.json (sha256 892b4b973b78…)",
-    "map": "web-3F-map.svg (디자인팀, 2026-11-24)",
-    "note": "그래프 좌표를 지도 좌표로 옮긴 추정값입니다. 실제 문·개찰구 위치와 거리는 현장 확인이 필요합니다."
+    "graph": "src/data/navigation/source/daejeon-skeleton-final-candidate.json (사용자 수정 Skeleton) → scripts/import-skeleton-candidate.py",
+    "map": "public/station-skeleton/3F/original.svg (개정 평면도)",
+    "note": "사용자 수정 중심선입니다. 실제 문·개찰구 위치와 거리는 현장 확인이 필요합니다."
   },
   "floor": 3,
   "viewBox": [
-    126,
-    125,
-    1800,
-    1752
+    0.0,
+    0.0,
+    1894.0,
+    1977.0
   ],
   "metersPerUnit": 0.1049,
   "nodes": [
     {
-      "id": "H01",
-      "name": "동측 출입구 앞 홀",
+      "id": "3F_SK_N001",
+      "name": "",
       "type": "corridor",
-      "x": 1157.8,
-      "y": 395.6
+      "x": 852.3,
+      "y": 416.68
     },
     {
-      "id": "H02",
-      "name": "중앙 홀 북쪽",
+      "id": "3F_SK_N002",
+      "name": "",
       "type": "corridor",
-      "x": 979.2,
-      "y": 431.1
+      "x": 852.3,
+      "y": 681.84
     },
     {
-      "id": "H03",
-      "name": "북측 매장 앞 통로",
+      "id": "3F_SK_N003",
+      "name": "",
       "type": "corridor",
-      "x": 859.2,
-      "y": 596.5
+      "x": 852.3,
+      "y": 795.48
     },
     {
-      "id": "H04",
-      "name": "홀 북측 분기",
+      "id": "3F_SK_N004",
+      "name": "",
       "type": "corridor",
-      "x": 867.9,
-      "y": 731.3
+      "x": 852.3,
+      "y": 947
     },
     {
-      "id": "H05",
-      "name": "휴게실 옆 통로",
+      "id": "3F_SK_N005",
+      "name": "",
       "type": "corridor",
-      "x": 838.9,
-      "y": 870.4
+      "x": 852.3,
+      "y": 1037.912
     },
     {
-      "id": "H06",
-      "name": "발매기·플라잉스콘 앞 통로",
+      "id": "3F_SK_N006",
+      "name": "",
       "type": "corridor",
-      "x": 825.1,
-      "y": 993.1
+      "x": 852.3,
+      "y": 1098.52
     },
     {
-      "id": "H07",
-      "name": "홀 중간",
+      "id": "3F_SK_N007",
+      "name": "",
       "type": "corridor",
-      "x": 853.3,
-      "y": 1123.8
+      "x": 852.3,
+      "y": 1155.34
     },
     {
-      "id": "H08",
-      "name": "매표소 쪽 통로",
+      "id": "3F_SK_N008",
+      "name": "",
       "type": "corridor",
-      "x": 836.2,
-      "y": 1232.7
+      "x": 852.3,
+      "y": 1420.5
     },
     {
-      "id": "H09",
-      "name": "화장실 쪽 통로",
+      "id": "3F_SK_N009",
+      "name": "",
       "type": "corridor",
-      "x": 857.4,
-      "y": 1393.2
+      "x": 852.3,
+      "y": 1534.14
     },
     {
-      "id": "H10",
-      "name": "디자인스킨 쪽 통로",
+      "id": "3F_SK_N012",
+      "name": "",
       "type": "corridor",
-      "x": 853.4,
-      "y": 1595.3
+      "x": 407.21,
+      "y": 534.108
     },
     {
-      "id": "H11",
-      "name": "홀 서측 하단",
+      "id": "3F_SK_N013",
+      "name": "",
       "type": "corridor",
-      "x": 878.5,
-      "y": 1666.3
+      "x": 407.21,
+      "y": 681.84
     },
     {
-      "id": "H12",
-      "name": "서광장 쪽 홀 분기",
+      "id": "3F_SK_N014",
+      "name": "",
       "type": "corridor",
-      "x": 1042.9,
-      "y": 1620.4
+      "x": 407.21,
+      "y": 782.222
     },
     {
-      "id": "H13",
-      "name": "서광장 출구 방향 접근점",
+      "id": "3F_SK_N015",
+      "name": "",
       "type": "corridor",
-      "x": 1032,
-      "y": 1654.8
+      "x": 407.21,
+      "y": 1072.004
     },
     {
-      "id": "A01",
-      "name": "주차장측 홀 상단",
+      "id": "3F_SK_N016",
+      "name": "",
       "type": "corridor",
-      "x": 1195.9,
-      "y": 418.5
+      "x": 407.21,
+      "y": 1155.34
     },
     {
-      "id": "A02",
-      "name": "방풍실 3 쪽 통로",
+      "id": "3F_SK_N017",
+      "name": "",
       "type": "corridor",
-      "x": 1183.1,
-      "y": 678.2
+      "x": 407.21,
+      "y": 1234.888
     },
     {
-      "id": "A03",
-      "name": "방풍실 3 앞",
+      "id": "3F_SK_N018",
+      "name": "",
       "type": "corridor",
-      "x": 1189.8,
-      "y": 812.2
+      "x": 407.21,
+      "y": 1409.136
     },
     {
-      "id": "A04",
-      "name": "약국 쪽 통로",
+      "id": "3F_SK_N021",
+      "name": "",
       "type": "corridor",
-      "x": 1170.2,
-      "y": 939.7
+      "x": 1070.11,
+      "y": 284.1
     },
     {
-      "id": "A05",
-      "name": "임시매장 2 쪽 통로",
+      "id": "3F_SK_N022",
+      "name": "",
       "type": "corridor",
-      "x": 1165.5,
-      "y": 978.4
+      "x": 1070.11,
+      "y": 416.68
     },
     {
-      "id": "A06",
-      "name": "임시매장 1 쪽 통로",
+      "id": "3F_SK_N023",
+      "name": "",
       "type": "corridor",
-      "x": 1176.1,
-      "y": 941.2
+      "x": 1070.11,
+      "y": 795.48
     },
     {
-      "id": "A07",
-      "name": "방풍실 2 쪽 통로",
+      "id": "3F_SK_N024",
+      "name": "",
       "type": "corridor",
-      "x": 1183.2,
-      "y": 956.8
+      "x": 1070.11,
+      "y": 1037.912
     },
     {
-      "id": "A08",
-      "name": "남측 상가 앞 통로",
+      "id": "3F_SK_N025",
+      "name": "",
       "type": "corridor",
-      "x": 1118.4,
-      "y": 1235.7
+      "x": 1070.11,
+      "y": 1420.5
     },
     {
-      "id": "A09",
-      "name": "남측 편의점 쪽 통로",
+      "id": "3F_SK_N026",
+      "name": "",
+      "type": "approach",
+      "x": 1070.11,
+      "y": 1666.72
+    },
+    {
+      "id": "3F_SK_N030",
+      "name": "",
+      "type": "approach",
+      "x": 299.252,
+      "y": 534.108
+    },
+    {
+      "id": "3F_SK_N031",
+      "name": "",
+      "type": "approach",
+      "x": 299.252,
+      "y": 782.222
+    },
+    {
+      "id": "3F_SK_N032",
+      "name": "",
+      "type": "approach",
+      "x": 299.252,
+      "y": 1072.004
+    },
+    {
+      "id": "3F_SK_N033",
+      "name": "",
+      "type": "approach",
+      "x": 299.252,
+      "y": 1234.888
+    },
+    {
+      "id": "3F_SK_N034",
+      "name": "",
+      "type": "approach",
+      "x": 299.252,
+      "y": 1409.136
+    },
+    {
+      "id": "3F_SK_N035",
+      "name": "",
+      "type": "approach",
+      "x": 1070.11,
+      "y": 263.266
+    },
+    {
+      "id": "3F_SK_N041",
+      "name": "",
+      "type": "approach",
+      "x": 1183.75,
+      "y": 795.48
+    },
+    {
+      "id": "3F_SK_N042",
+      "name": "",
+      "type": "approach",
+      "x": 1183.75,
+      "y": 1037.912
+    },
+    {
+      "id": "3F_SK_N043",
+      "name": "",
+      "type": "approach",
+      "x": 700.78,
+      "y": 947
+    },
+    {
+      "id": "3F_SK_N044",
+      "name": "",
+      "type": "approach",
+      "x": 729.19,
+      "y": 1098.52
+    },
+    {
+      "id": "3F_SK_N045",
+      "name": "",
+      "type": "approach",
+      "x": 715.932,
+      "y": 1534.14
+    },
+    {
+      "id": "3F_EDIT_N_mx1iko9a_bozth",
+      "name": "",
+      "type": "approach",
+      "x": 890.35,
+      "y": 390.248
+    },
+    {
+      "id": "3F_EDIT_N_mx1ikp9c_nv19d",
+      "name": "",
       "type": "corridor",
-      "x": 1108.4,
-      "y": 1537.7
+      "x": 890.35,
+      "y": 416.68
     },
     {
-      "id": "B01",
-      "name": "북측 상가 남쪽 통로",
+      "id": "3F_EDIT_N_mx1ikxhn_lcsg5",
+      "name": "",
+      "type": "approach",
+      "x": 790.435,
+      "y": 393.914
+    },
+    {
+      "id": "3F_EDIT_N_mx1ikycn_ewz0z",
+      "name": "",
       "type": "corridor",
-      "x": 733.9,
-      "y": 536.8
+      "x": 790.435,
+      "y": 416.68
     },
     {
-      "id": "B02",
-      "name": "승강장 쪽 상단 분기",
+      "id": "3F_EDIT_N_mx1im1bu_ba2my",
+      "name": "",
       "type": "corridor",
-      "x": 524.1,
-      "y": 617.5
+      "x": 711.021,
+      "y": 416.68
     },
     {
-      "id": "B03",
-      "name": "승강장 쪽 2번 분기",
+      "id": "3F_EDIT_N_mx1im3p1_rhbbf",
+      "name": "",
       "type": "corridor",
-      "x": 545.8,
-      "y": 843.6
+      "x": 711.021,
+      "y": 349.478
     },
     {
-      "id": "B04",
-      "name": "접견실 옆 통로",
+      "id": "3F_EDIT_N_mx1im4d2_4wjql",
+      "name": "",
+      "type": "approach",
+      "x": 694.979,
+      "y": 349.478
+    },
+    {
+      "id": "3F_EDIT_N_mx1imp1k_30z45",
+      "name": "",
+      "type": "approach",
+      "x": 627.372,
+      "y": 416.68
+    },
+    {
+      "id": "3F_EDIT_N_mx1imyzx_uiqn0",
+      "name": "",
+      "type": "approach",
+      "x": 631.628,
+      "y": 556.928
+    },
+    {
+      "id": "3F_EDIT_N_mx1in0sr_fzx95",
+      "name": "",
+      "type": "approach",
+      "x": 612.881,
+      "y": 644.775
+    },
+    {
+      "id": "3F_EDIT_N_mx1in1qj_sro9v",
+      "name": "",
+      "type": "approach",
+      "x": 513.259,
+      "y": 643.095
+    },
+    {
+      "id": "3F_EDIT_N_mx1in67n_u9qce",
+      "name": "",
+      "type": "approach",
+      "x": 635.737,
+      "y": 490.543
+    },
+    {
+      "id": "3F_EDIT_N_mx1ing7d_gfz00",
+      "name": "",
       "type": "corridor",
-      "x": 543.7,
-      "y": 954.2
+      "x": 852.3,
+      "y": 490.543
     },
     {
-      "id": "B05",
-      "name": "승강장 쪽 3번 분기",
+      "id": "3F_EDIT_N_mx1inj3z_ur26j",
+      "name": "",
       "type": "corridor",
-      "x": 521.1,
-      "y": 1107.5
+      "x": 852.3,
+      "y": 556.928
     },
     {
-      "id": "B06",
-      "name": "꽃집 옆 통로",
+      "id": "3F_EDIT_N_mx1inr8l_2jjn9",
+      "name": "",
       "type": "corridor",
-      "x": 503.1,
-      "y": 1213.9
+      "x": 612.881,
+      "y": 681.84
     },
     {
-      "id": "B07",
-      "name": "승강장 5·6번 방향 분기",
+      "id": "3F_EDIT_N_mx1ins34_lb10n",
+      "name": "",
       "type": "corridor",
-      "x": 459.1,
-      "y": 1301
+      "x": 513.259,
+      "y": 681.84
     },
     {
-      "id": "B08",
-      "name": "승강장 사이 통로",
+      "id": "3F_EDIT_N_mx1iou45_89hgo",
+      "name": "",
+      "type": "approach",
+      "x": 703.216,
+      "y": 833.674
+    },
+    {
+      "id": "3F_EDIT_N_mx1iov0z_75x07",
+      "name": "",
+      "type": "approach",
+      "x": 662.243,
+      "y": 795.48
+    },
+    {
+      "id": "3F_EDIT_N_mx1iovwx_tfovm",
+      "name": "",
+      "type": "approach",
+      "x": 720.12,
+      "y": 741.77
+    },
+    {
+      "id": "3F_EDIT_N_mx1ioz6z_osszr",
+      "name": "",
       "type": "corridor",
-      "x": 443.7,
-      "y": 1390.3
+      "x": 852.3,
+      "y": 741.77
     },
     {
-      "id": "B09",
-      "name": "승강장 3·4번 방향 분기",
+      "id": "3F_EDIT_N_mx1ip0un_4pjzc",
+      "name": "",
       "type": "corridor",
-      "x": 432.8,
-      "y": 1473.7
+      "x": 852.3,
+      "y": 833.674
     },
     {
-      "id": "B10",
-      "name": "승강장 쪽 하단 통로",
+      "id": "3F_EDIT_N_mx1iph3d_rh95n",
+      "name": "",
+      "type": "approach",
+      "x": 689.754,
+      "y": 1002.431
+    },
+    {
+      "id": "3F_EDIT_N_mx1ipixm_87vt4",
+      "name": "",
       "type": "corridor",
-      "x": 431.8,
-      "y": 1549.6
+      "x": 852.3,
+      "y": 1002.431
     },
     {
-      "id": "B11",
-      "name": "승강장 연결통로 1 방향 분기",
+      "id": "3F_EDIT_N_mx1ipqsi_rgvop",
+      "name": "",
+      "type": "approach",
+      "x": 600.064,
+      "y": 1126.632
+    },
+    {
+      "id": "3F_EDIT_N_mx1iprnz_30riu",
+      "name": "",
+      "type": "approach",
+      "x": 521.826,
+      "y": 1126.619
+    },
+    {
+      "id": "3F_EDIT_N_mx1ipsbl_jpm4j",
+      "name": "",
       "type": "corridor",
-      "x": 433.4,
-      "y": 1643.1
+      "x": 521.826,
+      "y": 1155.34
     },
     {
-      "id": "C01",
-      "name": "중앙 좌석 사이 횡단 통로",
+      "id": "3F_EDIT_N_mx1ipsxc_82wh7",
+      "name": "",
       "type": "corridor",
-      "x": 1074.1,
-      "y": 993.2
+      "x": 600.064,
+      "y": 1155.34
     },
     {
-      "id": "P02",
-      "name": "엘리베이터(2번 출구·동광장) 접근점",
+      "id": "3F_EDIT_N_mx1iq9vz_jxrq4",
+      "name": "",
       "type": "approach",
-      "x": 1055.1,
-      "y": 330
+      "x": 600.064,
+      "y": 1214.388
     },
     {
-      "id": "P03",
-      "name": "출입구(방풍실 4) 접근점",
+      "id": "3F_EDIT_N_mx1iqmun_858jn",
+      "name": "",
       "type": "approach",
-      "x": 1139.8,
-      "y": 292.4
+      "x": 1110.018,
+      "y": 1187.972
     },
     {
-      "id": "P04",
-      "name": "레드아이 접근점",
-      "type": "approach",
-      "x": 876.2,
-      "y": 409.5
+      "id": "3F_EDIT_N_mx1iqnmd_hp8xq",
+      "name": "",
+      "type": "corridor",
+      "x": 1070.11,
+      "y": 1187.972
     },
     {
-      "id": "P07",
-      "name": "엘리베이터(지도 상단 승강장 연결통로) 접근점",
+      "id": "3F_EDIT_N_mx1iqymq_e21wb",
+      "name": "",
       "type": "approach",
-      "x": 416.7,
-      "y": 529.4
+      "x": 1112.96,
+      "y": 957.462
     },
     {
-      "id": "P08",
-      "name": "승강장 연결통로(지도 상단) 접근점",
+      "id": "3F_EDIT_N_mx1iqzeh_hp3af",
+      "name": "",
       "type": "approach",
-      "x": 391.7,
-      "y": 541.9
+      "x": 1112.192,
+      "y": 857.87
     },
     {
-      "id": "P09",
-      "name": "직영편의점(북) 접근점",
-      "type": "approach",
-      "x": 612.2,
-      "y": 535.6
+      "id": "3F_EDIT_N_mx1ir0q6_2qmgl",
+      "name": "",
+      "type": "corridor",
+      "x": 1070.11,
+      "y": 857.87
     },
     {
-      "id": "P10",
-      "name": "KR스타트업 라운지(공단) 접근점",
-      "type": "approach",
-      "x": 1182.8,
-      "y": 560
+      "id": "3F_EDIT_N_mx1ir1g5_eounc",
+      "name": "",
+      "type": "corridor",
+      "x": 1070.11,
+      "y": 957.462
     },
     {
-      "id": "P12",
-      "name": "출입구(방풍실 3) 접근점",
-      "type": "approach",
-      "x": 1227.6,
-      "y": 799.3
+      "id": "3F_EDIT_N_mx1irckj_f2aa7",
+      "name": "",
+      "type": "corridor",
+      "x": 1070.11,
+      "y": 550.682
     },
     {
-      "id": "P13",
-      "name": "직영명품마루 접근점",
+      "id": "3F_EDIT_N_mx1irde6_yqtgp",
+      "name": "",
       "type": "approach",
-      "x": 702,
-      "y": 776.5
+      "x": 1112.84,
+      "y": 550.682
     },
     {
-      "id": "P14",
-      "name": "꿈돌이와대전여행 접근점",
+      "id": "3F_EDIT_N_mx1irle5_hz5po",
+      "name": "",
       "type": "approach",
-      "x": 1259.3,
-      "y": 864.3
+      "x": 1097.702,
+      "y": 1458.995
     },
     {
-      "id": "P15",
-      "name": "엘리베이터(지도 위에서 두 번째 승강장 연결통로) 접근점",
-      "type": "approach",
-      "x": 461.9,
-      "y": 774
+      "id": "3F_EDIT_N_mx1irm5y_5fqdb",
+      "name": "",
+      "type": "corridor",
+      "x": 1070.11,
+      "y": 1458.995
     },
     {
-      "id": "P17",
-      "name": "휴게실2 접근점",
-      "type": "approach",
-      "x": 781.1,
-      "y": 882.6
+      "id": "3F_EDIT_N_mx1irn61_9lawa",
+      "name": "",
+      "type": "corridor",
+      "x": 1070.11,
+      "y": 1534.14
     },
     {
-      "id": "P18",
-      "name": "승강장 연결통로(지도 위에서 두 번째) 접근점",
+      "id": "3F_EDIT_N_mx1iroki_4ufmc",
+      "name": "",
       "type": "approach",
-      "x": 390.1,
-      "y": 788.9
+      "x": 1094.797,
+      "y": 1534.14
     },
     {
-      "id": "P20",
-      "name": "대전역약국 접근점",
-      "type": "approach",
-      "x": 1259.3,
-      "y": 961.6
+      "id": "3F_EDIT_N_mx1irpxm_sxmpf",
+      "name": "",
+      "type": "corridor",
+      "x": 1070.11,
+      "y": 1571.186
     },
     {
-      "id": "P21",
-      "name": "고객 접견실 접근점",
+      "id": "3F_EDIT_N_mx1irqwr_q4irq",
+      "name": "",
       "type": "approach",
-      "x": 565,
-      "y": 957.7
+      "x": 1097.578,
+      "y": 1571.186
     },
     {
-      "id": "P22",
-      "name": "자동발매기실 접근점",
+      "id": "3F_EDIT_N_mx1isocw_xq5ip",
+      "name": "3층 남측 남녀 화장실 공용 입구",
       "type": "approach",
-      "x": 781.1,
-      "y": 953.8
+      "x": 679.92,
+      "y": 1727.591
     },
     {
-      "id": "P23",
-      "name": "(임시) 매장 2 접근점",
-      "type": "approach",
-      "x": 1183,
-      "y": 980
+      "id": "3F_EDIT_N_mx1isq0n_oi23x",
+      "name": "",
+      "type": "corridor",
+      "x": 852.3,
+      "y": 1727.591
     },
     {
-      "id": "P25",
-      "name": "플라잉스콘 접근점",
-      "type": "approach",
-      "x": 811.1,
-      "y": 1095.9
+      "id": "3F_EDIT_N_mx1it9kc_4g1ci",
+      "name": "",
+      "type": "corridor",
+      "x": 917.316,
+      "y": 1534.14
     },
     {
-      "id": "P26",
-      "name": "마루노바 접근점",
+      "id": "3F_EDIT_N_mx1ita8f_8kabz",
+      "name": "",
       "type": "approach",
-      "x": 607.5,
-      "y": 1144.9
+      "x": 917.316,
+      "y": 1561.454
     },
     {
-      "id": "P27",
-      "name": "엘리베이터(지도 위에서 세 번째 승강장 연결통로) 접근점",
+      "id": "3F_EDIT_N_mx1iu2xp_oi958",
+      "name": "",
       "type": "approach",
-      "x": 466.9,
-      "y": 1065.9
+      "x": 705.759,
+      "y": 1474.103
     },
     {
-      "id": "P28",
-      "name": "(임시) 매장 1 접근점",
-      "type": "approach",
-      "x": 1260.2,
-      "y": 921.6
+      "id": "3F_EDIT_N_mx1iu3vy_r6i1w",
+      "name": "",
+      "type": "corridor",
+      "x": 852.3,
+      "y": 1474.103
     },
     {
-      "id": "P29",
-      "name": "승강장 연결통로(지도 위에서 세 번째) 접근점",
+      "id": "3F_EDIT_N_mx1iuagk_38yus",
+      "name": "",
       "type": "approach",
-      "x": 390.8,
-      "y": 1080.1
+      "x": 706.379,
+      "y": 1283.194
     },
     {
-      "id": "P30",
-      "name": "도심속작은자연 flos 접근점",
-      "type": "approach",
-      "x": 468.1,
-      "y": 1186.9
+      "id": "3F_EDIT_N_mx1iub62_u9hhv",
+      "name": "",
+      "type": "corridor",
+      "x": 852.3,
+      "y": 1283.194
     },
     {
-      "id": "P31",
-      "name": "엘리베이터(5·6번 승강장) 접근점",
+      "id": "3F_EDIT_N_mx1iuhw6_pelae",
+      "name": "",
       "type": "approach",
-      "x": 398.5,
-      "y": 1228.3
+      "x": 345.772,
+      "y": 1341.815
     },
     {
-      "id": "P32",
-      "name": "매표소(매표실) 접근점",
-      "type": "approach",
-      "x": 796.3,
-      "y": 1285.2
+      "id": "3F_EDIT_N_mx1iuihy_bwedm",
+      "name": "",
+      "type": "corridor",
+      "x": 407.21,
+      "y": 1341.815
     },
     {
-      "id": "P33",
-      "name": "출입구(방풍실 2) 접근점",
+      "id": "3F_EDIT_N_mx1iujdw_93rhn",
+      "name": "",
       "type": "approach",
-      "x": 1226.9,
-      "y": 1042.7
+      "x": 494.776,
+      "y": 1341.815
     },
     {
-      "id": "P34",
-      "name": "승강장 연결통로 3 (5·6번 승강장) 접근점",
-      "type": "approach",
-      "x": 390.4,
-      "y": 1242.4
+      "id": "3F_EDIT_N_mx1iut13_f3zme",
+      "name": "",
+      "type": "corridor",
+      "x": 407.21,
+      "y": 1496.758
     },
     {
-      "id": "P35",
-      "name": "신청도할매김밥 접근점",
-      "type": "approach",
-      "x": 566,
-      "y": 1336.2
+      "id": "3F_EDIT_N_mx1iuujr_i987t",
+      "name": "",
+      "type": "corridor",
+      "x": 614.822,
+      "y": 1496.758
     },
     {
-      "id": "P36",
-      "name": "남자화장실 접근점",
+      "id": "3F_EDIT_N_mx1iuvbi_tihlt",
+      "name": "",
       "type": "approach",
-      "x": 702.2,
-      "y": 1394
+      "x": 614.822,
+      "y": 1523.065
     },
     {
-      "id": "P37",
-      "name": "복순도가 접근점",
+      "id": "3F_EDIT_N_mx1ivpz5_2twf7",
+      "name": "",
       "type": "approach",
-      "x": 435,
-      "y": 1346
+      "x": 612.881,
+      "y": 733.453
     },
     {
-      "id": "P38",
-      "name": "카페스토리웨이 접근점",
+      "id": "3F_EDIT_N_mx2wy6bh_omesh",
+      "name": "",
       "type": "approach",
-      "x": 1167.5,
-      "y": 1526.1
+      "x": 379.072,
+      "y": 1179.018
     },
     {
-      "id": "P40",
-      "name": "디자인스킨 접근점",
-      "type": "approach",
-      "x": 793.5,
-      "y": 1567.5
+      "id": "3F_EDIT_N_mx2wy83a_zx3nk",
+      "name": "",
+      "type": "corridor",
+      "x": 407.21,
+      "y": 1179.018
     },
     {
-      "id": "P41",
-      "name": "직영편의점(남) 접근점",
-      "type": "approach",
-      "x": 1216.1,
-      "y": 1613
+      "id": "3F_LINK_J_3F-P40",
+      "name": "",
+      "type": "corridor",
+      "x": 1070.11,
+      "y": 323.40000000000003
     },
     {
-      "id": "P42",
-      "name": "엘리베이터(3·4번 승강장) 접근점",
+      "id": "3F_LINK_3F-P40",
+      "name": "",
       "type": "approach",
-      "x": 391.5,
-      "y": 1401.8
+      "x": 989.0,
+      "y": 323.40000000000003
     },
     {
-      "id": "P43",
-      "name": "엘리베이터(1번 출구·서광장 A) 접근점",
-      "type": "approach",
-      "x": 1287.3,
-      "y": 1626.8
+      "id": "3F_LINK_J_3F-P16",
+      "name": "",
+      "type": "corridor",
+      "x": 1070.11,
+      "y": 1623.99
     },
     {
-      "id": "P44",
-      "name": "승강장 연결통로 2 (3·4번 승강장) 접근점",
+      "id": "3F_LINK_3F-P16",
+      "name": "",
       "type": "approach",
-      "x": 389.2,
-      "y": 1416.1
-    },
-    {
-      "id": "P45",
-      "name": "여객편의시설 접근점",
-      "type": "approach",
-      "x": 914.2,
-      "y": 1660.2
-    },
-    {
-      "id": "P46",
-      "name": "여객화장실(남)1 접근점",
-      "type": "approach",
-      "x": 723.5,
-      "y": 1778
-    },
-    {
-      "id": "P47",
-      "name": "1번 출구 방향(서광장·지하철 타는 곳) 접근점",
-      "type": "approach",
-      "x": 1076.3,
-      "y": 1658.2
-    },
-    {
-      "id": "P50",
-      "name": "계단·에스컬레이터(지도 하단 왼쪽) 접근점",
-      "type": "approach",
-      "x": 450.7,
-      "y": 1644.4
-    },
-    {
-      "id": "P51",
-      "name": "1층행 에스컬레이터(서측) 접근점",
-      "type": "approach",
-      "x": 1193.9,
-      "y": 1751
-    },
-    {
-      "id": "P52",
-      "name": "엘리베이터(연결통로 1) 접근점",
-      "type": "approach",
-      "x": 408.5,
-      "y": 1615
-    },
-    {
-      "id": "P53",
-      "name": "승강장 연결통로 1 접근점",
-      "type": "approach",
-      "x": 391.2,
-      "y": 1629.4
+      "x": 1194.58,
+      "y": 1623.99
     }
   ],
   "edges": [
     {
-      "id": "E001",
-      "source": "H01",
-      "target": "H02",
-      "length": 182.1
+      "id": "3F_SK_E001_S1",
+      "source": "3F_SK_N001",
+      "target": "3F_EDIT_N_mx1ing7d_gfz00",
+      "length": 73.9
     },
     {
-      "id": "E002",
-      "source": "H02",
-      "target": "H03",
-      "length": 204.3
+      "id": "3F_SK_E001_S2",
+      "source": "3F_EDIT_N_mx1ing7d_gfz00",
+      "target": "3F_EDIT_N_mx1inj3z_ur26j",
+      "length": 66.4
     },
     {
-      "id": "E003",
-      "source": "H03",
-      "target": "H04",
-      "length": 135.1
+      "id": "3F_SK_E001_S3",
+      "source": "3F_EDIT_N_mx1inj3z_ur26j",
+      "target": "3F_SK_N002",
+      "length": 124.9
     },
     {
-      "id": "E004",
-      "source": "H04",
-      "target": "H05",
-      "length": 142.1
+      "id": "3F_SK_E002_S1",
+      "source": "3F_SK_N002",
+      "target": "3F_EDIT_N_mx1ioz6z_osszr",
+      "length": 59.9
     },
     {
-      "id": "E005",
-      "source": "H05",
-      "target": "H06",
-      "length": 123.5
+      "id": "3F_SK_E002_S2",
+      "source": "3F_EDIT_N_mx1ioz6z_osszr",
+      "target": "3F_SK_N003",
+      "length": 53.7
     },
     {
-      "id": "E006",
-      "source": "H06",
-      "target": "H07",
-      "length": 133.7
+      "id": "3F_SK_E003_S1",
+      "source": "3F_SK_N003",
+      "target": "3F_EDIT_N_mx1ip0un_4pjzc",
+      "length": 38.2
     },
     {
-      "id": "E007",
-      "source": "H07",
-      "target": "H08",
-      "length": 110.2
+      "id": "3F_SK_E003_S2",
+      "source": "3F_EDIT_N_mx1ip0un_4pjzc",
+      "target": "3F_SK_N004",
+      "length": 113.3
     },
     {
-      "id": "E008",
-      "source": "H08",
-      "target": "H09",
-      "length": 161.9
+      "id": "3F_SK_E004_S1",
+      "source": "3F_SK_N004",
+      "target": "3F_EDIT_N_mx1ipixm_87vt4",
+      "length": 55.4
     },
     {
-      "id": "E009",
-      "source": "H09",
-      "target": "H10",
-      "length": 202.1
+      "id": "3F_SK_E004_S2",
+      "source": "3F_EDIT_N_mx1ipixm_87vt4",
+      "target": "3F_SK_N005",
+      "length": 35.5
     },
     {
-      "id": "E010",
-      "source": "H10",
-      "target": "H11",
-      "length": 75.3
+      "id": "3F_SK_E005",
+      "source": "3F_SK_N005",
+      "target": "3F_SK_N006",
+      "length": 60.6
     },
     {
-      "id": "E011",
-      "source": "H11",
-      "target": "H12",
-      "length": 170.7
+      "id": "3F_SK_E006",
+      "source": "3F_SK_N006",
+      "target": "3F_SK_N007",
+      "length": 56.8
     },
     {
-      "id": "E012",
-      "source": "H12",
-      "target": "H13",
-      "length": 36.1
+      "id": "3F_SK_E007_S1",
+      "source": "3F_SK_N007",
+      "target": "3F_EDIT_N_mx1iub62_u9hhv",
+      "length": 127.9
     },
     {
-      "id": "E013",
-      "source": "H01",
-      "target": "A01",
-      "length": 44.5
+      "id": "3F_SK_E007_S2",
+      "source": "3F_EDIT_N_mx1iub62_u9hhv",
+      "target": "3F_SK_N008",
+      "length": 137.3
     },
     {
-      "id": "E014",
-      "source": "A01",
-      "target": "A02",
-      "length": 260
+      "id": "3F_SK_E008_S1",
+      "source": "3F_SK_N008",
+      "target": "3F_EDIT_N_mx1iu3vy_r6i1w",
+      "length": 53.6
     },
     {
-      "id": "E015",
-      "source": "A02",
-      "target": "A03",
-      "length": 134.2
+      "id": "3F_SK_E008_S2",
+      "source": "3F_EDIT_N_mx1iu3vy_r6i1w",
+      "target": "3F_SK_N009",
+      "length": 60.0
     },
     {
-      "id": "E016",
-      "source": "A03",
-      "target": "A04",
-      "length": 129
+      "id": "3F_SK_E011",
+      "source": "3F_SK_N012",
+      "target": "3F_SK_N013",
+      "length": 147.7
     },
     {
-      "id": "E017",
-      "source": "A04",
-      "target": "A05",
-      "length": 39
+      "id": "3F_SK_E012",
+      "source": "3F_SK_N013",
+      "target": "3F_SK_N014",
+      "length": 100.4
     },
     {
-      "id": "E018",
-      "source": "A05",
-      "target": "A06",
+      "id": "3F_SK_E013",
+      "source": "3F_SK_N014",
+      "target": "3F_SK_N015",
+      "length": 289.8
+    },
+    {
+      "id": "3F_SK_E014",
+      "source": "3F_SK_N015",
+      "target": "3F_SK_N016",
+      "length": 83.3
+    },
+    {
+      "id": "3F_SK_E015__S1",
+      "source": "3F_SK_N016",
+      "target": "3F_EDIT_N_mx2wy83a_zx3nk",
+      "length": 23.7
+    },
+    {
+      "id": "3F_SK_E015__S2",
+      "source": "3F_EDIT_N_mx2wy83a_zx3nk",
+      "target": "3F_SK_N017",
+      "length": 55.9
+    },
+    {
+      "id": "3F_SK_E016_S1",
+      "source": "3F_SK_N017",
+      "target": "3F_EDIT_N_mx1iuihy_bwedm",
+      "length": 106.9
+    },
+    {
+      "id": "3F_SK_E016_S2",
+      "source": "3F_EDIT_N_mx1iuihy_bwedm",
+      "target": "3F_SK_N018",
+      "length": 67.3
+    },
+    {
+      "id": "3F_SK_E021_S1",
+      "source": "3F_SK_N022",
+      "target": "3F_EDIT_N_mx1irckj_f2aa7",
+      "length": 134.0
+    },
+    {
+      "id": "3F_SK_E021_S2",
+      "source": "3F_EDIT_N_mx1irckj_f2aa7",
+      "target": "3F_SK_N023",
+      "length": 244.8
+    },
+    {
+      "id": "3F_SK_E022_S1",
+      "source": "3F_SK_N023",
+      "target": "3F_EDIT_N_mx1ir0q6_2qmgl",
+      "length": 62.4
+    },
+    {
+      "id": "3F_SK_E022_S2",
+      "source": "3F_EDIT_N_mx1ir0q6_2qmgl",
+      "target": "3F_EDIT_N_mx1ir1g5_eounc",
+      "length": 99.6
+    },
+    {
+      "id": "3F_SK_E022_S3",
+      "source": "3F_EDIT_N_mx1ir1g5_eounc",
+      "target": "3F_SK_N024",
+      "length": 80.5
+    },
+    {
+      "id": "3F_SK_E023_S1",
+      "source": "3F_SK_N024",
+      "target": "3F_EDIT_N_mx1iqnmd_hp8xq",
+      "length": 150.1
+    },
+    {
+      "id": "3F_SK_E023_S2",
+      "source": "3F_EDIT_N_mx1iqnmd_hp8xq",
+      "target": "3F_SK_N025",
+      "length": 232.5
+    },
+    {
+      "id": "3F_SK_E024_S1",
+      "source": "3F_SK_N025",
+      "target": "3F_EDIT_N_mx1irm5y_5fqdb",
+      "length": 38.5
+    },
+    {
+      "id": "3F_SK_E024_S2",
+      "source": "3F_EDIT_N_mx1irm5y_5fqdb",
+      "target": "3F_EDIT_N_mx1irn61_9lawa",
+      "length": 75.1
+    },
+    {
+      "id": "3F_SK_E024_S3",
+      "source": "3F_EDIT_N_mx1irn61_9lawa",
+      "target": "3F_EDIT_N_mx1irpxm_sxmpf",
+      "length": 37.0
+    },
+    {
+      "id": "3F_SK_E029_S1",
+      "source": "3F_SK_N001",
+      "target": "3F_EDIT_N_mx1ikp9c_nv19d",
+      "length": 38.1
+    },
+    {
+      "id": "3F_SK_E029_S2",
+      "source": "3F_EDIT_N_mx1ikp9c_nv19d",
+      "target": "3F_SK_N022",
+      "length": 179.8
+    },
+    {
+      "id": "3F_SK_E030_S1",
+      "source": "3F_SK_N013",
+      "target": "3F_EDIT_N_mx1ins34_lb10n",
+      "length": 106.0
+    },
+    {
+      "id": "3F_SK_E030_S2",
+      "source": "3F_EDIT_N_mx1ins34_lb10n",
+      "target": "3F_EDIT_N_mx1inr8l_2jjn9",
+      "length": 99.6
+    },
+    {
+      "id": "3F_SK_E030_S3",
+      "source": "3F_EDIT_N_mx1inr8l_2jjn9",
+      "target": "3F_SK_N002",
+      "length": 239.4
+    },
+    {
+      "id": "3F_SK_E031",
+      "source": "3F_SK_N003",
+      "target": "3F_SK_N023",
+      "length": 217.8
+    },
+    {
+      "id": "3F_SK_E032",
+      "source": "3F_SK_N005",
+      "target": "3F_SK_N024",
+      "length": 217.8
+    },
+    {
+      "id": "3F_SK_E033_S1",
+      "source": "3F_SK_N016",
+      "target": "3F_EDIT_N_mx1ipsbl_jpm4j",
+      "length": 114.6
+    },
+    {
+      "id": "3F_SK_E033_S2",
+      "source": "3F_EDIT_N_mx1ipsbl_jpm4j",
+      "target": "3F_EDIT_N_mx1ipsxc_82wh7",
+      "length": 78.2
+    },
+    {
+      "id": "3F_SK_E033_S3",
+      "source": "3F_EDIT_N_mx1ipsxc_82wh7",
+      "target": "3F_SK_N007",
+      "length": 252.2
+    },
+    {
+      "id": "3F_SK_E034",
+      "source": "3F_SK_N008",
+      "target": "3F_SK_N025",
+      "length": 217.8
+    },
+    {
+      "id": "3F_SK_E035",
+      "source": "3F_SK_N030",
+      "target": "3F_SK_N012",
+      "length": 108.0
+    },
+    {
+      "id": "3F_SK_E036",
+      "source": "3F_SK_N031",
+      "target": "3F_SK_N014",
+      "length": 108.0
+    },
+    {
+      "id": "3F_SK_E037",
+      "source": "3F_SK_N032",
+      "target": "3F_SK_N015",
+      "length": 108.0
+    },
+    {
+      "id": "3F_SK_E038",
+      "source": "3F_SK_N033",
+      "target": "3F_SK_N017",
+      "length": 108.0
+    },
+    {
+      "id": "3F_SK_E039",
+      "source": "3F_SK_N034",
+      "target": "3F_SK_N018",
+      "length": 108.0
+    },
+    {
+      "id": "3F_SK_E040",
+      "source": "3F_SK_N021",
+      "target": "3F_SK_N035",
+      "length": 20.8
+    },
+    {
+      "id": "3F_SK_E046",
+      "source": "3F_SK_N023",
+      "target": "3F_SK_N041",
+      "length": 113.6
+    },
+    {
+      "id": "3F_SK_E047",
+      "source": "3F_SK_N024",
+      "target": "3F_SK_N042",
+      "length": 113.6
+    },
+    {
+      "id": "3F_SK_E048",
+      "source": "3F_SK_N004",
+      "target": "3F_SK_N043",
+      "length": 151.5
+    },
+    {
+      "id": "3F_SK_E049",
+      "source": "3F_SK_N006",
+      "target": "3F_SK_N044",
+      "length": 123.1
+    },
+    {
+      "id": "3F_SK_E050",
+      "source": "3F_SK_N009",
+      "target": "3F_SK_N045",
+      "length": 136.4
+    },
+    {
+      "id": "3F_EDIT_E_mx1iktlv_t1wpc",
+      "source": "3F_EDIT_N_mx1iko9a_bozth",
+      "target": "3F_EDIT_N_mx1ikp9c_nv19d",
+      "length": 26.4
+    },
+    {
+      "id": "3F_EDIT_E_mx1il0tj_v2kf0",
+      "source": "3F_EDIT_N_mx1ikxhn_lcsg5",
+      "target": "3F_EDIT_N_mx1ikycn_ewz0z",
+      "length": 22.8
+    },
+    {
+      "id": "3F_EDIT_E_mx1iltgk_0d7x1",
+      "source": "3F_SK_N001",
+      "target": "3F_EDIT_N_mx1ikycn_ewz0z",
+      "length": 61.9
+    },
+    {
+      "id": "3F_EDIT_E_mx1im7yt_z8r4a",
+      "source": "3F_EDIT_N_mx1im1bu_ba2my",
+      "target": "3F_EDIT_N_mx1ikycn_ewz0z",
+      "length": 79.4
+    },
+    {
+      "id": "3F_EDIT_E_mx1im9e7_9008r",
+      "source": "3F_EDIT_N_mx1im3p1_rhbbf",
+      "target": "3F_EDIT_N_mx1im1bu_ba2my",
+      "length": 67.2
+    },
+    {
+      "id": "3F_EDIT_E_mx1imakr_lx8ki",
+      "source": "3F_EDIT_N_mx1im3p1_rhbbf",
+      "target": "3F_EDIT_N_mx1im4d2_4wjql",
+      "length": 16.0
+    },
+    {
+      "id": "3F_EDIT_E_mx1in99d_w113d",
+      "source": "3F_EDIT_N_mx1imp1k_30z45",
+      "target": "3F_EDIT_N_mx1im1bu_ba2my",
+      "length": 83.6
+    },
+    {
+      "id": "3F_EDIT_E_mx1inlmq_13rcd",
+      "source": "3F_EDIT_N_mx1in67n_u9qce",
+      "target": "3F_EDIT_N_mx1ing7d_gfz00",
+      "length": 216.6
+    },
+    {
+      "id": "3F_EDIT_E_mx1inncs_gf16q",
+      "source": "3F_EDIT_N_mx1imyzx_uiqn0",
+      "target": "3F_EDIT_N_mx1inj3z_ur26j",
+      "length": 220.7
+    },
+    {
+      "id": "3F_EDIT_E_mx1inu4r_q29ee",
+      "source": "3F_EDIT_N_mx1in0sr_fzx95",
+      "target": "3F_EDIT_N_mx1inr8l_2jjn9",
+      "length": 37.1
+    },
+    {
+      "id": "3F_EDIT_E_mx1inv30_aeyrj",
+      "source": "3F_EDIT_N_mx1in1qj_sro9v",
+      "target": "3F_EDIT_N_mx1ins34_lb10n",
       "length": 38.7
     },
     {
-      "id": "E019",
-      "source": "A06",
-      "target": "A07",
-      "length": 17.1
+      "id": "3F_EDIT_E_mx1ip5i9_jy03c",
+      "source": "3F_EDIT_N_mx1iovwx_tfovm",
+      "target": "3F_EDIT_N_mx1ioz6z_osszr",
+      "length": 132.2
     },
     {
-      "id": "E020",
-      "source": "A07",
-      "target": "A08",
-      "length": 286.3
+      "id": "3F_EDIT_E_mx1ip7so_vnkcm",
+      "source": "3F_EDIT_N_mx1iov0z_75x07",
+      "target": "3F_SK_N003",
+      "length": 190.1
     },
     {
-      "id": "E021",
-      "source": "A08",
-      "target": "A09",
-      "length": 302.2
+      "id": "3F_EDIT_E_mx1ip9o9_587nw",
+      "source": "3F_EDIT_N_mx1iou45_89hgo",
+      "target": "3F_EDIT_N_mx1ip0un_4pjzc",
+      "length": 149.1
     },
     {
-      "id": "E022",
-      "source": "A09",
-      "target": "H12",
-      "length": 105.5
+      "id": "3F_EDIT_E_mx1iplnb_tgkjc",
+      "source": "3F_EDIT_N_mx1iph3d_rh95n",
+      "target": "3F_EDIT_N_mx1ipixm_87vt4",
+      "length": 162.5
     },
     {
-      "id": "E023",
-      "source": "H03",
-      "target": "B01",
-      "length": 138.8
+      "id": "3F_EDIT_E_mx1ipvep_21ifw",
+      "source": "3F_EDIT_N_mx1iprnz_30riu",
+      "target": "3F_EDIT_N_mx1ipsbl_jpm4j",
+      "length": 28.7
     },
     {
-      "id": "E024",
-      "source": "B01",
-      "target": "B02",
-      "length": 224.8
+      "id": "3F_EDIT_E_mx1ipwvx_tsqvt",
+      "source": "3F_EDIT_N_mx1ipqsi_rgvop",
+      "target": "3F_EDIT_N_mx1ipsxc_82wh7",
+      "length": 28.7
     },
     {
-      "id": "E025",
-      "source": "B02",
-      "target": "B03",
-      "length": 227.1
+      "id": "3F_EDIT_E_mx1iqcbw_jnbro",
+      "source": "3F_EDIT_N_mx1ipsxc_82wh7",
+      "target": "3F_EDIT_N_mx1iq9vz_jxrq4",
+      "length": 59.0
     },
     {
-      "id": "E026",
-      "source": "B03",
-      "target": "B04",
-      "length": 110.6
-    },
-    {
-      "id": "E027",
-      "source": "B04",
-      "target": "B05",
-      "length": 155
-    },
-    {
-      "id": "E028",
-      "source": "B05",
-      "target": "B06",
-      "length": 107.9
-    },
-    {
-      "id": "E029",
-      "source": "B06",
-      "target": "B07",
-      "length": 97.6
-    },
-    {
-      "id": "E030",
-      "source": "B07",
-      "target": "B08",
-      "length": 90.6
-    },
-    {
-      "id": "E031",
-      "source": "B08",
-      "target": "B09",
-      "length": 84.1
-    },
-    {
-      "id": "E032",
-      "source": "B09",
-      "target": "B10",
-      "length": 75.9
-    },
-    {
-      "id": "E033",
-      "source": "B10",
-      "target": "B11",
-      "length": 93.5
-    },
-    {
-      "id": "E034",
-      "source": "H07",
-      "target": "C01",
-      "length": 256.5
-    },
-    {
-      "id": "E035",
-      "source": "C01",
-      "target": "A05",
-      "length": 92.6
-    },
-    {
-      "id": "E036",
-      "source": "H01",
-      "target": "P02",
-      "length": 121.9
-    },
-    {
-      "id": "E037",
-      "source": "H01",
-      "target": "P03",
-      "length": 104.8
-    },
-    {
-      "id": "E038",
-      "source": "H02",
-      "target": "P04",
-      "length": 105.2
-    },
-    {
-      "id": "E039",
-      "source": "B02",
-      "target": "P07",
-      "length": 138.9
-    },
-    {
-      "id": "E040",
-      "source": "P07",
-      "target": "P08",
-      "length": 28
-    },
-    {
-      "id": "E041",
-      "source": "B01",
-      "target": "P09",
-      "length": 121.7
-    },
-    {
-      "id": "E042",
-      "source": "A01",
-      "target": "P10",
-      "length": 142.1
-    },
-    {
-      "id": "E043",
-      "source": "A03",
-      "target": "P12",
+      "id": "3F_EDIT_E_mx1iqwjq_7con5",
+      "source": "3F_EDIT_N_mx1iqnmd_hp8xq",
+      "target": "3F_EDIT_N_mx1iqmun_858jn",
       "length": 39.9
     },
     {
-      "id": "E044",
-      "source": "B01",
-      "target": "P13",
-      "length": 241.8
+      "id": "3F_EDIT_E_mx1ir35n_3e75e",
+      "source": "3F_EDIT_N_mx1ir0q6_2qmgl",
+      "target": "3F_EDIT_N_mx1iqzeh_hp3af",
+      "length": 42.1
     },
     {
-      "id": "E045",
-      "source": "A03",
-      "target": "P14",
-      "length": 86.9
+      "id": "3F_EDIT_E_mx1ir588_4zbb0",
+      "source": "3F_EDIT_N_mx1ir1g5_eounc",
+      "target": "3F_EDIT_N_mx1iqymq_e21wb",
+      "length": 42.9
     },
     {
-      "id": "E046",
-      "source": "B03",
-      "target": "P15",
-      "length": 109
+      "id": "3F_EDIT_E_mx1irfqf_6euov",
+      "source": "3F_EDIT_N_mx1irckj_f2aa7",
+      "target": "3F_EDIT_N_mx1irde6_yqtgp",
+      "length": 42.7
     },
     {
-      "id": "E047",
-      "source": "H05",
-      "target": "P17",
-      "length": 59.1
+      "id": "3F_EDIT_E_mx1irw8e_9iiiy",
+      "source": "3F_EDIT_N_mx1irm5y_5fqdb",
+      "target": "3F_EDIT_N_mx1irle5_hz5po",
+      "length": 27.6
     },
     {
-      "id": "E048",
-      "source": "P15",
-      "target": "P18",
-      "length": 73.3
+      "id": "3F_EDIT_E_mx1iry4f_a23l4",
+      "source": "3F_EDIT_N_mx1irn61_9lawa",
+      "target": "3F_EDIT_N_mx1iroki_4ufmc",
+      "length": 24.7
     },
     {
-      "id": "E049",
-      "source": "A04",
-      "target": "P20",
-      "length": 91.8
+      "id": "3F_EDIT_E_mx1irz7d_fzat9",
+      "source": "3F_EDIT_N_mx1irqwr_q4irq",
+      "target": "3F_EDIT_N_mx1irpxm_sxmpf",
+      "length": 27.5
     },
     {
-      "id": "E050",
-      "source": "B04",
-      "target": "P21",
-      "length": 21.6
+      "id": "3F_EDIT_E_mx1issuy_hpgu9",
+      "source": "3F_EDIT_N_mx1isocw_xq5ip",
+      "target": "3F_EDIT_N_mx1isq0n_oi23x",
+      "length": 172.4
     },
     {
-      "id": "E051",
-      "source": "H06",
-      "target": "P22",
-      "length": 59
+      "id": "3F_EDIT_E_mx1it6qx_lna3r",
+      "source": "3F_SK_N009",
+      "target": "3F_EDIT_N_mx1isq0n_oi23x",
+      "length": 193.5
     },
     {
-      "id": "E052",
-      "source": "A05",
-      "target": "P23",
-      "length": 17.6
+      "id": "3F_EDIT_E_mx1itcm2_7u2be",
+      "source": "3F_SK_N009",
+      "target": "3F_EDIT_N_mx1it9kc_4g1ci",
+      "length": 65.0
     },
     {
-      "id": "E053",
-      "source": "H06",
-      "target": "P25",
-      "length": 103.7
+      "id": "3F_EDIT_E_mx1itdoi_1vanz",
+      "source": "3F_EDIT_N_mx1it9kc_4g1ci",
+      "target": "3F_EDIT_N_mx1ita8f_8kabz",
+      "length": 27.3
     },
     {
-      "id": "E054",
-      "source": "B05",
-      "target": "P26",
-      "length": 94.1
+      "id": "3F_EDIT_E_mx1itg8n_wnv2s",
+      "source": "3F_EDIT_N_mx1it9kc_4g1ci",
+      "target": "3F_EDIT_N_mx1irn61_9lawa",
+      "length": 152.8
     },
     {
-      "id": "E055",
-      "source": "B05",
-      "target": "P27",
-      "length": 68.3
+      "id": "3F_EDIT_E_mx1iu5w7_wqzeu",
+      "source": "3F_EDIT_N_mx1iu2xp_oi958",
+      "target": "3F_EDIT_N_mx1iu3vy_r6i1w",
+      "length": 146.5
     },
     {
-      "id": "E056",
-      "source": "A06",
-      "target": "P28",
-      "length": 86.4
+      "id": "3F_EDIT_E_mx1iuczs_e7fdy",
+      "source": "3F_EDIT_N_mx1iuagk_38yus",
+      "target": "3F_EDIT_N_mx1iub62_u9hhv",
+      "length": 145.9
     },
     {
-      "id": "E057",
-      "source": "P27",
-      "target": "P29",
-      "length": 77.4
+      "id": "3F_EDIT_E_mx1iul74_usnxg",
+      "source": "3F_EDIT_N_mx1iuhw6_pelae",
+      "target": "3F_EDIT_N_mx1iuihy_bwedm",
+      "length": 61.4
     },
     {
-      "id": "E058",
-      "source": "B06",
-      "target": "P30",
-      "length": 44.2
+      "id": "3F_EDIT_E_mx1ium8n_ug37k",
+      "source": "3F_EDIT_N_mx1iuihy_bwedm",
+      "target": "3F_EDIT_N_mx1iujdw_93rhn",
+      "length": 87.6
     },
     {
-      "id": "E059",
-      "source": "B07",
-      "target": "P31",
-      "length": 94.6
+      "id": "3F_EDIT_E_mx1iuywo_w8ajw",
+      "source": "3F_SK_N018",
+      "target": "3F_EDIT_N_mx1iut13_f3zme",
+      "length": 87.6
     },
     {
-      "id": "E060",
-      "source": "H08",
-      "target": "P32",
-      "length": 65.9
+      "id": "3F_EDIT_E_mx1iv0o3_u1lhp",
+      "source": "3F_EDIT_N_mx1iut13_f3zme",
+      "target": "3F_EDIT_N_mx1iuujr_i987t",
+      "length": 207.6
     },
     {
-      "id": "E061",
-      "source": "A07",
-      "target": "P33",
-      "length": 96.4
+      "id": "3F_EDIT_E_mx1iv1fv_h0p9c",
+      "source": "3F_EDIT_N_mx1iuujr_i987t",
+      "target": "3F_EDIT_N_mx1iuvbi_tihlt",
+      "length": 26.3
     },
     {
-      "id": "E062",
-      "source": "P31",
-      "target": "P34",
-      "length": 16.3
+      "id": "3F_EDIT_E_mx1ivswq_uv139",
+      "source": "3F_EDIT_N_mx1inr8l_2jjn9",
+      "target": "3F_EDIT_N_mx1ivpz5_2twf7",
+      "length": 51.6
     },
     {
-      "id": "E063",
-      "source": "B07",
-      "target": "P35",
-      "length": 112.5
+      "id": "3F_EDIT_E_mx2wyasl_9ya1b",
+      "source": "3F_EDIT_N_mx2wy6bh_omesh",
+      "target": "3F_EDIT_N_mx2wy83a_zx3nk",
+      "length": 28.1
     },
     {
-      "id": "E064",
-      "source": "H09",
-      "target": "P36",
-      "length": 155.2
+      "id": "3F_SK_E020__L1",
+      "source": "3F_SK_N021",
+      "target": "3F_LINK_J_3F-P40",
+      "length": 39.3
     },
     {
-      "id": "E065",
-      "source": "B08",
-      "target": "P37",
-      "length": 45.1
+      "id": "3F_SK_E020__L2",
+      "source": "3F_LINK_J_3F-P40",
+      "target": "3F_SK_N022",
+      "length": 93.3
     },
     {
-      "id": "E066",
-      "source": "A08",
-      "target": "P38",
-      "length": 294.5
+      "id": "3F_LINK_E_3F-P40",
+      "source": "3F_LINK_J_3F-P40",
+      "target": "3F_LINK_3F-P40",
+      "length": 81.1
     },
     {
-      "id": "E067",
-      "source": "H10",
-      "target": "P40",
-      "length": 66
+      "id": "3F_SK_E024_S4__L1",
+      "source": "3F_EDIT_N_mx1irpxm_sxmpf",
+      "target": "3F_LINK_J_3F-P16",
+      "length": 52.8
     },
     {
-      "id": "E068",
-      "source": "A09",
-      "target": "P41",
-      "length": 131.4
+      "id": "3F_SK_E024_S4__L2",
+      "source": "3F_LINK_J_3F-P16",
+      "target": "3F_SK_N026",
+      "length": 42.7
     },
     {
-      "id": "E069",
-      "source": "B09",
-      "target": "P42",
-      "length": 82.9
-    },
-    {
-      "id": "E070",
-      "source": "H12",
-      "target": "P43",
-      "length": 244.5
-    },
-    {
-      "id": "E071",
-      "source": "P42",
-      "target": "P44",
-      "length": 14.5
-    },
-    {
-      "id": "E072",
-      "source": "H11",
-      "target": "P45",
-      "length": 36.2
-    },
-    {
-      "id": "E073",
-      "source": "H10",
-      "target": "P46",
-      "length": 224.2
-    },
-    {
-      "id": "E074",
-      "source": "H13",
-      "target": "P47",
-      "length": 44.4
-    },
-    {
-      "id": "E075",
-      "source": "B10",
-      "target": "P50",
-      "length": 96.7
-    },
-    {
-      "id": "E076",
-      "source": "H13",
-      "target": "P51",
-      "length": 188.3
-    },
-    {
-      "id": "E077",
-      "source": "B11",
-      "target": "P52",
-      "length": 37.5
-    },
-    {
-      "id": "E078",
-      "source": "P52",
-      "target": "P53",
-      "length": 22.5
+      "id": "3F_LINK_E_3F-P16",
+      "source": "3F_LINK_J_3F-P16",
+      "target": "3F_LINK_3F-P16",
+      "length": 124.5
     }
   ],
   "places": [
@@ -1035,10 +1300,10 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1172.3,
-      "y": 219.1,
-      "routeNodeId": "P03",
-      "isApproximate": true
+      "x": 1097.3,
+      "y": 186.0,
+      "routeNodeId": null,
+      "isApproximate": false
     },
     {
       "id": 2,
@@ -1051,9 +1316,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1055.1,
-      "y": 330,
-      "routeNodeId": "P02",
+      "x": 975.7,
+      "y": 323.4,
+      "routeNodeId": "3F_LINK_3F-P40",
       "isApproximate": false
     },
     {
@@ -1067,9 +1332,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1139.8,
-      "y": 292.4,
-      "routeNodeId": "P03",
+      "x": 1036.4,
+      "y": 285.8,
+      "routeNodeId": "3F_SK_N035",
       "isApproximate": false
     },
     {
@@ -1082,9 +1347,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 861.5,
-      "y": 351.3,
-      "routeNodeId": "P04",
+      "x": 782.1,
+      "y": 344.7,
+      "routeNodeId": "3F_EDIT_N_mx1ikxhn_lcsg5",
       "isApproximate": false
     },
     {
@@ -1098,10 +1363,10 @@
       ],
       "nameStatus": "descriptive",
       "onMap": true,
-      "x": 603.5,
-      "y": 361.9,
-      "routeNodeId": "P09",
-      "isApproximate": true
+      "x": 524.1,
+      "y": 355.3,
+      "routeNodeId": null,
+      "isApproximate": false
     },
     {
       "id": 6,
@@ -1114,10 +1379,10 @@
       ],
       "nameStatus": "descriptive",
       "onMap": true,
-      "x": 736.3,
-      "y": 361.2,
-      "routeNodeId": "P04",
-      "isApproximate": true
+      "x": 656.9,
+      "y": 354.6,
+      "routeNodeId": "3F_EDIT_N_mx1im4d2_4wjql",
+      "isApproximate": false
     },
     {
       "id": 7,
@@ -1129,9 +1394,9 @@
       ],
       "nameStatus": "descriptive",
       "onMap": true,
-      "x": 414.2,
-      "y": 526.3,
-      "routeNodeId": "P07",
+      "x": 334.8,
+      "y": 522.7,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1144,9 +1409,9 @@
       ],
       "nameStatus": "descriptive",
       "onMap": true,
-      "x": 279.7,
-      "y": 541.9,
-      "routeNodeId": "P08",
+      "x": 57.7,
+      "y": 535.3,
+      "routeNodeId": "3F_SK_N030",
       "isApproximate": false
     },
     {
@@ -1161,9 +1426,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 601.6,
-      "y": 505.4,
-      "routeNodeId": "P09",
+      "x": 522.2,
+      "y": 621.5,
+      "routeNodeId": "3F_EDIT_N_mx1in1qj_sro9v",
       "isApproximate": false
     },
     {
@@ -1177,9 +1442,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1217.4,
-      "y": 550.2,
-      "routeNodeId": "P10",
+      "x": 1138.0,
+      "y": 543.6,
+      "routeNodeId": "3F_EDIT_N_mx1irde6_yqtgp",
       "isApproximate": false
     },
     {
@@ -1190,10 +1455,10 @@
       "aliases": [],
       "nameStatus": "descriptive",
       "onMap": false,
-      "x": 482.6,
-      "y": 603.2,
-      "routeNodeId": "B02",
-      "isApproximate": true
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
+      "isApproximate": false
     },
     {
       "id": 12,
@@ -1205,9 +1470,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1227.6,
-      "y": 799.3,
-      "routeNodeId": "P12",
+      "x": 1148.2,
+      "y": 792.7,
+      "routeNodeId": "3F_SK_N041",
       "isApproximate": false
     },
     {
@@ -1220,9 +1485,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 692.4,
-      "y": 754.5,
-      "routeNodeId": "P13",
+      "x": 613.0,
+      "y": 747.9,
+      "routeNodeId": "3F_EDIT_N_mx1ivpz5_2twf7",
       "isApproximate": false
     },
     {
@@ -1236,9 +1501,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1219.3,
-      "y": 864.3,
-      "routeNodeId": "P14",
+      "x": 1139.9,
+      "y": 857.7,
+      "routeNodeId": "3F_EDIT_N_mx1iqzeh_hp3af",
       "isApproximate": false
     },
     {
@@ -1251,9 +1516,9 @@
       ],
       "nameStatus": "descriptive",
       "onMap": true,
-      "x": 461.9,
-      "y": 774,
-      "routeNodeId": "P15",
+      "x": 371.5,
+      "y": 767.4,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1267,10 +1532,10 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1601.9,
-      "y": 1069.3,
-      "routeNodeId": "P20",
-      "isApproximate": true
+      "x": 1522.5,
+      "y": 1062.7,
+      "routeNodeId": null,
+      "isApproximate": false
     },
     {
       "id": 17,
@@ -1283,9 +1548,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": false,
-      "x": 740.9,
-      "y": 856.3,
-      "routeNodeId": "P17",
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1298,9 +1563,9 @@
       ],
       "nameStatus": "descriptive",
       "onMap": true,
-      "x": 326.1,
-      "y": 788.9,
-      "routeNodeId": "P18",
+      "x": 111.7,
+      "y": 782.4,
+      "routeNodeId": "3F_SK_N031",
       "isApproximate": false
     },
     {
@@ -1311,10 +1576,10 @@
       "aliases": [],
       "nameStatus": "descriptive",
       "onMap": false,
-      "x": 624.2,
-      "y": 880.1,
-      "routeNodeId": "B03",
-      "isApproximate": true
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
+      "isApproximate": false
     },
     {
       "id": 20,
@@ -1327,9 +1592,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1219.3,
-      "y": 961.6,
-      "routeNodeId": "P20",
+      "x": 1139.9,
+      "y": 955.0,
+      "routeNodeId": "3F_EDIT_N_mx1iqymq_e21wb",
       "isApproximate": false
     },
     {
@@ -1343,9 +1608,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": false,
-      "x": 603.7,
-      "y": 947.8,
-      "routeNodeId": "P21",
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1360,9 +1625,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 773.1,
-      "y": 953.8,
-      "routeNodeId": "P22",
+      "x": 693.7,
+      "y": 947.2,
+      "routeNodeId": "3F_SK_N043",
       "isApproximate": false
     },
     {
@@ -1375,9 +1640,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": false,
-      "x": 1216.3,
-      "y": 966.5,
-      "routeNodeId": "P23",
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1390,10 +1655,10 @@
       ],
       "nameStatus": "descriptive",
       "onMap": false,
-      "x": 641.3,
-      "y": 1049.5,
-      "routeNodeId": "P26",
-      "isApproximate": true
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
+      "isApproximate": false
     },
     {
       "id": 25,
@@ -1405,9 +1670,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 759.1,
-      "y": 1095.9,
-      "routeNodeId": "P25",
+      "x": 679.7,
+      "y": 1089.3,
+      "routeNodeId": "3F_SK_N044",
       "isApproximate": false
     },
     {
@@ -1420,9 +1685,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 603.5,
-      "y": 1117.2,
-      "routeNodeId": "P26",
+      "x": 524.1,
+      "y": 1110.6,
+      "routeNodeId": "3F_EDIT_N_mx1iprnz_30riu",
       "isApproximate": false
     },
     {
@@ -1435,9 +1700,9 @@
       ],
       "nameStatus": "descriptive",
       "onMap": true,
-      "x": 466.9,
-      "y": 1065.9,
-      "routeNodeId": "P27",
+      "x": 381.5,
+      "y": 1059.3,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1450,9 +1715,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": false,
-      "x": 1224.2,
-      "y": 921.6,
-      "routeNodeId": "P28",
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1465,9 +1730,9 @@
       ],
       "nameStatus": "descriptive",
       "onMap": true,
-      "x": 330.8,
-      "y": 1080.1,
-      "routeNodeId": "P29",
+      "x": 118.7,
+      "y": 1073.5,
+      "routeNodeId": "3F_SK_N032",
       "isApproximate": false
     },
     {
@@ -1482,9 +1747,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 444.1,
-      "y": 1186.9,
-      "routeNodeId": "P30",
+      "x": 364.7,
+      "y": 1180.3,
+      "routeNodeId": "3F_EDIT_N_mx2wy6bh_omesh",
       "isApproximate": false
     },
     {
@@ -1498,9 +1763,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 398.5,
-      "y": 1228.3,
-      "routeNodeId": "P31",
+      "x": 319.1,
+      "y": 1221.7,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1516,9 +1781,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 748.3,
-      "y": 1285.2,
-      "routeNodeId": "P32",
+      "x": 668.9,
+      "y": 1278.6,
+      "routeNodeId": "3F_EDIT_N_mx1iuagk_38yus",
       "isApproximate": false
     },
     {
@@ -1531,9 +1796,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1226.9,
-      "y": 1042.7,
-      "routeNodeId": "P33",
+      "x": 1147.5,
+      "y": 1036.1,
+      "routeNodeId": "3F_SK_N042",
       "isApproximate": false
     },
     {
@@ -1548,9 +1813,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 266.4,
-      "y": 1242.4,
-      "routeNodeId": "P34",
+      "x": 57.0,
+      "y": 1235.8,
+      "routeNodeId": "3F_SK_N033",
       "isApproximate": false
     },
     {
@@ -1564,9 +1829,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 577.8,
-      "y": 1334.2,
-      "routeNodeId": "P35",
+      "x": 498.4,
+      "y": 1327.6,
+      "routeNodeId": "3F_EDIT_N_mx1iujdw_93rhn",
       "isApproximate": false
     },
     {
@@ -1580,9 +1845,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": false,
-      "x": 737.7,
-      "y": 1388.1,
-      "routeNodeId": "P36",
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1595,9 +1860,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 411,
-      "y": 1346,
-      "routeNodeId": "P37",
+      "x": 331.6,
+      "y": 1339.4,
+      "routeNodeId": "3F_EDIT_N_mx1iuhw6_pelae",
       "isApproximate": false
     },
     {
@@ -1611,9 +1876,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1206.3,
-      "y": 1516.2,
-      "routeNodeId": "P38",
+      "x": 1126.9,
+      "y": 1509.6,
+      "routeNodeId": "3F_EDIT_N_mx1iroki_4ufmc",
       "isApproximate": false
     },
     {
@@ -1626,10 +1891,10 @@
       ],
       "nameStatus": "descriptive",
       "onMap": false,
-      "x": 663.8,
-      "y": 1524.8,
-      "routeNodeId": "P36",
-      "isApproximate": true
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
+      "isApproximate": false
     },
     {
       "id": 40,
@@ -1641,9 +1906,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 769.5,
-      "y": 1567.5,
-      "routeNodeId": "P40",
+      "x": 690.1,
+      "y": 1560.9,
+      "routeNodeId": "3F_EDIT_N_mx1iu2xp_oi958",
       "isApproximate": false
     },
     {
@@ -1658,9 +1923,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1207.3,
-      "y": 1578.1,
-      "routeNodeId": "P41",
+      "x": 1127.9,
+      "y": 1571.5,
+      "routeNodeId": "3F_EDIT_N_mx1irqwr_q4irq",
       "isApproximate": false
     },
     {
@@ -1674,9 +1939,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 367.5,
-      "y": 1401.8,
-      "routeNodeId": "P42",
+      "x": 288.1,
+      "y": 1395.2,
+      "routeNodeId": "3F_SK_N034",
       "isApproximate": false
     },
     {
@@ -1690,9 +1955,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1287.3,
-      "y": 1626.8,
-      "routeNodeId": "P43",
+      "x": 1208.1,
+      "y": 1624.0,
+      "routeNodeId": "3F_LINK_3F-P16",
       "isApproximate": false
     },
     {
@@ -1707,9 +1972,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 225.2,
-      "y": 1416.1,
-      "routeNodeId": "P44",
+      "x": 15.8,
+      "y": 1409.5,
+      "routeNodeId": "3F_SK_N034",
       "isApproximate": false
     },
     {
@@ -1722,9 +1987,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": false,
-      "x": 922.1,
-      "y": 1687.1,
-      "routeNodeId": "P45",
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1738,9 +2003,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 675.5,
-      "y": 1778,
-      "routeNodeId": "P46",
+      "x": 590.8,
+      "y": 1734.3,
+      "routeNodeId": "3F_EDIT_N_mx1isocw_xq5ip",
       "isApproximate": false
     },
     {
@@ -1757,9 +2022,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1084.2,
-      "y": 1685.1,
-      "routeNodeId": "P47",
+      "x": 1012.4,
+      "y": 1825.0,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1772,10 +2037,10 @@
       ],
       "nameStatus": "descriptive",
       "onMap": true,
-      "x": 497.1,
-      "y": 1762.8,
-      "routeNodeId": "P46",
-      "isApproximate": true
+      "x": 478.2,
+      "y": 1734.3,
+      "routeNodeId": "3F_EDIT_N_mx1isocw_xq5ip",
+      "isApproximate": false
     },
     {
       "id": 49,
@@ -1785,10 +2050,10 @@
       "aliases": [],
       "nameStatus": "descriptive",
       "onMap": false,
-      "x": 455.5,
-      "y": 1685.7,
-      "routeNodeId": "P50",
-      "isApproximate": true
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
+      "isApproximate": false
     },
     {
       "id": 50,
@@ -1798,9 +2063,9 @@
       "aliases": [],
       "nameStatus": "descriptive",
       "onMap": false,
-      "x": 450.7,
-      "y": 1644.4,
-      "routeNodeId": "P50",
+      "x": null,
+      "y": null,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1814,9 +2079,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1141.9,
-      "y": 1751,
-      "routeNodeId": "P51",
+      "x": 1050.4,
+      "y": 1761.8,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1829,9 +2094,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 408.5,
-      "y": 1615,
-      "routeNodeId": "P52",
+      "x": 329.1,
+      "y": 1608.4,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1844,9 +2109,9 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 239.2,
-      "y": 1629.4,
-      "routeNodeId": "P53",
+      "x": 41.1,
+      "y": 1622.8,
+      "routeNodeId": null,
       "isApproximate": false
     },
     {
@@ -1859,10 +2124,10 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 673.2,
-      "y": 1120.2,
-      "routeNodeId": "P26",
-      "isApproximate": true
+      "x": 593.8,
+      "y": 1113.6,
+      "routeNodeId": "3F_EDIT_N_mx1ipqsi_rgvop",
+      "isApproximate": false
     },
     {
       "id": 55,
@@ -1874,10 +2139,10 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 688,
-      "y": 499.9,
-      "routeNodeId": "B01",
-      "isApproximate": true
+      "x": 608.6,
+      "y": 616.0,
+      "routeNodeId": "3F_EDIT_N_mx1in0sr_fzx95",
+      "isApproximate": false
     },
     {
       "id": 56,
@@ -1889,10 +2154,10 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 978.9,
-      "y": 371.2,
-      "routeNodeId": "H02",
-      "isApproximate": true
+      "x": 899.5,
+      "y": 364.6,
+      "routeNodeId": "3F_EDIT_N_mx1iko9a_bozth",
+      "isApproximate": false
     },
     {
       "id": 57,
@@ -1904,10 +2169,10 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 1206.7,
-      "y": 1467,
-      "routeNodeId": "P38",
-      "isApproximate": true
+      "x": 1127.3,
+      "y": 1460.4,
+      "routeNodeId": "3F_EDIT_N_mx1irle5_hz5po",
+      "isApproximate": false
     },
     {
       "id": 58,
@@ -1920,10 +2185,10 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 767.8,
-      "y": 1489,
-      "routeNodeId": "P40",
-      "isApproximate": true
+      "x": 688.4,
+      "y": 1482.4,
+      "routeNodeId": "3F_EDIT_N_mx1iu2xp_oi958",
+      "isApproximate": false
     },
     {
       "id": 59,
@@ -1935,10 +2200,10 @@
       ],
       "nameStatus": "labeled",
       "onMap": true,
-      "x": 911.5,
-      "y": 1699.7,
-      "routeNodeId": "P45",
-      "isApproximate": true
+      "x": 917.8,
+      "y": 1588.8,
+      "routeNodeId": "3F_EDIT_N_mx1ita8f_8kabz",
+      "isApproximate": false
     }
   ]
 }

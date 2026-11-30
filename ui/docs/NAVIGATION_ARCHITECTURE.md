@@ -1,29 +1,32 @@
 # 대전역 내비게이션 아키텍처
 
+## 기준 데이터
+
+- **보행 그래프:** `src/data/navigation/source/daejeon-skeleton-final-candidate.json`(사용자 수정 Skeleton, 1~4층 Node 165 · Edge 167). 단일 기준이며 좌표·간선을 자동으로 고치지 않는다.
+- **평면도:** `public/station-skeleton/<층>/original.svg`(2026-11-29 개정). 좌표는 층별 SVG viewBox 단위이고, `FLOOR_PLANS.offset`을 더하면 3층 격자와 겹친다.
+- **기존 데이터:** `src/data/navigation/legacy/`(기존 graph·local-links·spatial·facilities·station3f). 비교·복구용이며 경로탐색은 읽지 않는다.
+
 ## 흐름
 
 ```mermaid
 flowchart LR
-  A[QR 출발 ID·시설 ID] --> B[시설 접근 노드 선택]
-  B --> C[공통 그래프 + 방향 상태 탐색]
-  D[SVG 공간 도형] --> E[빌드 시 자유 보행 연결]
-  E --> C
-  C --> F[층별 경로·층간 Portal]
-  F --> G[Line of Sight·String Pulling]
-  D --> G
-  G --> H[최종 거리·시간·검증 상태]
-  H --> I[안내 Maneuver]
-  I --> J[단일 NavigationRoute]
-  J --> K[지도 미리보기]
-  J --> L[다음 단계 안내]
+  A[사용자 Skeleton JSON] --> C[import-skeleton-candidate.py]
+  B[original.svg] --> D[build-spatial-data.py] --> C
+  C --> E[graph.generated.json · facilities.generated.json · station3f.generated.json]
+  E --> F[navigation.ts Dijkstra SHORTEST/SIMPLE]
+  F --> G[instructions.ts 안내 단계]
+  F --> H[floorCoordinates.ts]
+  H --> I[2D StationMap]
+  H --> J[3D StationMap3D]
 ```
 
-`scripts/build-spatial-data.py`는 디자인 SVG의 바닥·시설 Polygon을 추출한다. `build-navigation-data.py`는 기존 계산 그래프를 보존한 채 교차점 분리 결과를 별도 JSON으로 생성한다. `build-local-links.py`는 Shapely를 빌드 단계에만 사용해 3 SVG 단위 여유를 가진 직선 가시 연결을 만든다. 브라우저 번들에는 Shapely가 들어가지 않는다. 변경 이력과 원본 SHA-256은 생성 그래프에 기록된다.
+`npm run build:navigation`은 평면도 도형을 추출한 뒤 사용자 JSON을 변환한다. 변환기는 다음만 한다.
 
-`src/lib/station/navigation.ts`는 층간 링크의 방향을 보존하고, 이동 모드에 따라 계단·에스컬레이터를 필터링한다. `SHORTEST`는 이동 거리, `SIMPLE`은 거리와 회전 3m·분기점 2m·층간 이동 2m 환산 비용을 사용한다. `SIMPLE`은 최단 경로보다 10% 이상 길거나 회전·노드 복잡도를 줄이지 못하면 선택되지 않는다. 동일 노드의 진입 간선별 탐색 상태를 분리한다. 출발점·모드·전략·그래프 버전별 탐색 트리를 최대 8개 캐시한다.
+1. 간선 분류: 막다른 끝이 시설 도형 안·경계·1m 이내 정면에 있으면 `ACCESS`(대상 시설 기록), 나머지는 `SKELETON`.
+2. 공간 검증: `ACCESS`는 자기 대상 시설에만 들어갈 수 있고, 다른 장애물·외곽 밖을 지나면 충돌로 보고하고 탐색에서 뺀다. 기준은 완화하지 않는다.
+3. 층간 연결: 탑승점 노드 일치 → 기존 간선 위면 분할 → 보행 영역 안 직선 접근(≤15.7m, 여유 0.3m)이 확인되면 `_LINK_` 접근 간선을 만들고 ESTIMATED → 아니면 UNVERIFIED·비활성.
+4. 시설 매핑: 사용자 출입 노드(공용 입구 `SHARED_ENTRANCE` 포함)와 층간 접근 노드만 쓴다. 확인할 수 없으면 `unmappedFacilities`로 보고한다.
 
-`spatial.ts`는 전체 선분의 보행 윤곽·차단 도형 침범을 검사한다. `geometry.ts`는 유효한 같은 층 선만 String Pulling하고 최종 선을 다시 검사한다. 층간 Portal은 단순화 경계로 유지한다. `instructions.ts`는 최종 선에서 실제 회전과 층간 이동 단계를 만들고, `steps.ts`는 기존 Figma 안내 카드 형식으로 표현한다. `useJourney.ts`는 출발·목적지·플랫폼이 바뀔 때만 계획을 재생성하고 다음 버튼은 단계 인덱스만 바꾼다.
+`navigation.ts`는 같은 층 이동에 사용자 Skeleton 간선만 쓴다. 기존 floor·local·visibility 간선을 읽지 않고, 길을 찾지 못해도 기존 그래프로 돌아가지 않는다. 후처리는 같은 직선 위의 점만 지우며 사선 지름길을 만들지 않는다. `SIMPLE`은 최단 대비 10% 이내에서만 선택하고, 접근성 모드는 승강기 층간 연결만 쓴다.
 
-`/navigation-debug`는 개발 환경에서만 페이지를 제공하며 프로덕션에서는 404를 반환한다. 원본·개선 Edge, 공간 도형, 최단·간단·Grid 경로, 검증 경고를 겹쳐 볼 수 있고 현재 검증 결과를 JSON으로 내보낼 수 있다. `gridAudit.ts`의 8방향 A*는 독립 비교기이며 운영 경로 선택에 사용하지 않는다.
-
-현재 사용자 화면의 POI 목록은 기존 3층 59시설이다. 1·2·4층 엔진 경로는 노드 기준으로 사용할 수 있으나, 현장 검증된 해당 층 시설 입구 자료가 없어 운영 화면의 목적지 목록으로 승격하지 않는다.
+`/navigation-debug`(개발 환경 전용)는 신규 그래프만 기본으로 보여 준다. 충돌·여유 폭·추가한 추정 접근·층간 연결·공용 입구·미매핑 시설을 색으로 구분하고, 2D/3D 경로 형상 일치와 기존 간선 재사용 수를 표시한다. 기존 그래프는 '기존 그래프 비교'를 켤 때만 구 지도 좌표로 따로 보여 준다.
