@@ -17,6 +17,7 @@
     "test:watch": "vitest",
     "build:station:legacy": "node scripts/build-station-data.mjs",
     "build:navigation": "python3 scripts/build-spatial-data.py && python3 scripts/import-skeleton-candidate.py",
+    "audit:navigation": "python3 scripts/audit-route-quality.py && python3 scripts/navigation-regression.py",
     "audit:navigation:legacy": "python scripts/audit-route-quality.py && python scripts/navigation-regression.py",
     "test:navigation": "vitest run --environment node src/lib/station"
   },
