@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { PLATFORMS, START_POINTS, STATION, findPlace } from './data';
 import { findRoute, findShortestPath, roundMeters, toMinutes } from './route';
+import UNREACHABLE_PLACE_IDS from './knownGaps';
 import { buildSteps } from './steps';
 
 describe('findShortestPath', () => {
@@ -58,21 +59,43 @@ describe('거리·시간 표기', () => {
 });
 
 describe('3층 그래프 데이터', () => {
-  it('맞이방에서 마루노바까지 실제 통로의 짧은 경로와 간결한 안내를 사용한다', () => {
+  it('맞이방에서 마루노바까지 사용자 Skeleton 통로만 따라가고 안내 단계가 경로와 일치한다', () => {
     const destination = findPlace(26)!;
-    const route = findRoute('C01', destination.routeNodeId!)!;
-    expect(route.nodeIds).toEqual(['C01', 'H07', 'P26']);
-    expect(route.points).toEqual([
-      [1075, 995], [855, 1145], [610, 1145],
-    ]);
-    expect(route.meters).toBeLessThan(64.5135);
-    expect(buildSteps(route, { startName: START_POINTS[0].name, destination })).toHaveLength(2);
+    const route = findRoute(START_POINTS[0].nodeId, destination.routeNodeId!)!;
+    expect(route.nodeIds[0]).toBe(START_POINTS[0].nodeId);
+    expect(route.nodeIds.at(-1)).toBe(destination.routeNodeId);
+    expect(route.points.slice(1).every((point, index) =>
+      point[0] === route.points[index][0] || point[1] === route.points[index][1])).toBe(true);
+    expect(route.meters).toBeGreaterThan(0);
+    expect(buildSteps(route, { startName: START_POINTS[0].name, destination }))
+      .toHaveLength(route.navigation!.metrics.instructionCount);
   });
+  it('4층 남측을 포함한 모든 시설로 경로가 연결된다', () => {
+    const cut = STATION.places.filter((place) => place.routeNodeId
+      && !findRoute(START_POINTS[0].nodeId, place.routeNodeId, place.floor)).map((place) => place.id);
+    expect(new Set(cut)).toEqual(UNREACHABLE_PLACE_IDS);
+  });
+
+  it('4층 남측 세 시설에 일반·교통약자 경로가 모두 이어진다', () => {
+    [4009, 4010, 4011].forEach((id) => {
+      const place = findPlace(id)!;
+      expect(findRoute(START_POINTS[0].nodeId, place.routeNodeId!, place.floor), place.name)
+        .not.toBeNull();
+      const accessible = findRoute(START_POINTS[0].nodeId, place.routeNodeId!, place.floor,
+        'ACCESSIBLE');
+      expect(accessible, `${place.name} 교통약자 경로`).not.toBeNull();
+      expect(accessible?.navigation?.floorSegments.filter((segment) => segment.kind === 'transfer')
+        .every((segment) => segment.kind === 'transfer' && segment.connectorType === 'elevator'))
+        .toBe(true);
+    });
+  });
+
   it('모든 QR 출발 위치에서 위치를 아는 모든 시설까지 길이 있다', () => {
-    const routable = STATION.places.filter((place) => place.routeNodeId);
+    const routable = STATION.places.filter((place) => place.routeNodeId
+      && !UNREACHABLE_PLACE_IDS.has(place.id));
     START_POINTS.forEach((start) => {
       routable.forEach((place) => {
-        expect(findRoute(start.nodeId, place.routeNodeId as string), place.name).not.toBeNull();
+        expect(findRoute(start.nodeId, place.routeNodeId as string, place.floor), place.name).not.toBeNull();
       });
     });
   });

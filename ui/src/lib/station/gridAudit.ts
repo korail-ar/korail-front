@@ -1,7 +1,9 @@
 /* eslint-disable no-continue, @typescript-eslint/prefer-destructuring */
 import { countMeaningfulTurns } from './geometry';
 import { findNavigationRoute, navigationNode } from './navigation';
-import { floorSpatialData, polylineLength, segmentWalkability } from './spatial';
+import {
+  floorSpatialData, isInsideObstacle, polylineLength, segmentWalkability,
+} from './spatial';
 import type { MapPoint } from './types';
 
 export interface GridComparison {
@@ -139,16 +141,25 @@ export function compareGraphAndGrid(startId: string, destinationId: string): Gri
       gridDistanceMeters: null, graphTurns: graph?.metrics.turnCount ?? null,
       gridTurns: null, ratio: null, gridPoints: [], note: '동일 층의 두 노드가 필요합니다.' };
   }
-  const gridPoints = findGridAuditPath(start.floor, start.point, destination.point);
+  // Facility entrances end inside their facility; compare only the part in open floor space.
+  const routePoints = graph?.floorSegments.flatMap((segment) =>
+    (segment.kind === 'floor' ? segment.points : [])) ?? [];
+  const open = routePoints.filter((point) => !isInsideObstacle(start.floor, point));
+  const from = open[0] ?? start.point;
+  const to = open[open.length - 1] ?? destination.point;
+  const graphOpenUnits = open.length > 1
+    ? polylineLength(routePoints.slice(routePoints.indexOf(from), routePoints.lastIndexOf(to) + 1))
+    : null;
+  const gridPoints = findGridAuditPath(start.floor, from, to);
   const scale = floorSpatialData(start.floor)?.metersPerUnit;
-  if (!graph || !gridPoints || !scale) {
+  if (!graph || !gridPoints || !scale || graphOpenUnits === null) {
     return { status: 'UNVERIFIED', graphDistanceMeters: graph?.metrics.distanceMeters ?? null,
       gridDistanceMeters: null, graphTurns: graph?.metrics.turnCount ?? null,
       gridTurns: null, ratio: null, gridPoints: [],
       note: '격자 해상도 또는 미검증 공간 때문에 독립 경로를 찾지 못했습니다.' };
   }
   const gridDistanceMeters = polylineLength(gridPoints) * scale;
-  const ratio = graph.metrics.distanceMeters / gridDistanceMeters;
+  const ratio = gridDistanceMeters > 0 ? (graphOpenUnits * scale) / gridDistanceMeters : 1;
   return {
     status: ratio > GRID_DETOUR_RATIO ? 'POTENTIAL_DETOUR' : 'PASS',
     graphDistanceMeters: graph.metrics.distanceMeters, gridDistanceMeters,

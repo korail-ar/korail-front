@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 import {
   QUICK_FILTERS,
-  ROUTE_FLOOR_LABEL,
+  FLOOR_LABELS,
   STATION,
   isQuickFilterId,
   type QuickFilterId,
@@ -48,8 +48,8 @@ export default function useSearchViewModel() {
     results = searchPlaces(query);
   }
   const describe = (place: StationPlace) => {
-    const route = place.routeNodeId ? findRoute(start.nodeId, place.routeNodeId) : null;
-    return `${ROUTE_FLOOR_LABEL} · ${route ? `약 ${route.minutes}분` : '위치 확인 필요'}`;
+    const route = place.routeNodeId ? findRoute(start.nodeId, place.routeNodeId, place.floor) : null;
+    return `${FLOOR_LABELS[place.floor]} · ${route ? `약 ${route.minutes}분` : '위치 확인 필요'}`;
   };
 
   return {

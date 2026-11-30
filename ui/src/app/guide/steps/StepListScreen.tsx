@@ -4,13 +4,15 @@ import Link from 'next/link';
 
 import AppBar from '@/components/AppBar/AppBar';
 import JourneyMilestones from '@/components/JourneyMilestones/JourneyMilestones';
+import StationMap from '@/components/StationMap/StationMap';
+import OptionGroup from '@/components/JourneyOptions/JourneyOptions';
 import { buttonClassNames } from '@/components/Button/Button';
 import RouteError from '@/components/RouteError/RouteError';
-import StationMap from '@/components/StationMap/StationMap';
 import StepItem, { type StepState } from '@/components/StepItem/StepItem';
 import ScreenBody from '@/components/ScreenBody/ScreenBody';
 import cn from '@/lib/cn';
 import { ROUTE_MAP_CAPTION } from '@/lib/station/data';
+import { modeOptions } from '@/lib/station/journeyOptions';
 import useGuideViewModel from '@/view-models/useGuideViewModel';
 
 function stateOf(index: number, current: number): StepState {
@@ -34,11 +36,14 @@ export default function StepListScreen() {
       <StationMap
         fill
         {...vm.mapLayers}
+        floor={vm.step.floor}
         stepPoint={vm.stepPoint}
         focus={vm.focus}
         caption={ROUTE_MAP_CAPTION}
       />
       <ScreenBody variant="panel">
+        <OptionGroup label="이동 옵션" options={modeOptions(vm.journey, '/guide/steps')}
+          value={vm.journey.mode} className="mt-3" />
         <JourneyMilestones
           milestones={milestones.milestones}
           current={milestones.currentFor(stepIndex)}

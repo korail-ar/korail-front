@@ -9,7 +9,7 @@ import FacilityCard from '@/components/FacilityCard/FacilityCard';
 import RouteError from '@/components/RouteError/RouteError';
 import ScreenBody from '@/components/ScreenBody/ScreenBody';
 import cn from '@/lib/cn';
-import { ROUTE_FLOOR_LABEL } from '@/lib/station/data';
+import { FLOOR_LABELS } from '@/lib/station/data';
 import useArriveViewModel from '@/view-models/useArriveViewModel';
 
 /** W10 · 도착 완료 */
@@ -45,7 +45,7 @@ export default function ArriveScreen() {
         <FacilityCard
           icon={category.icon}
           name={destination.name}
-          floor={ROUTE_FLOOR_LABEL}
+          floor={FLOOR_LABELS[destination.floor]}
           rows={[
             { id: 'category', icon: category.icon, text: category.description ?? category.label },
             { id: 'notice', icon: 'info', text: '운영 정보는 현장에서 확인해 주세요' },

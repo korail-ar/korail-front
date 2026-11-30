@@ -1,8 +1,8 @@
-import { STATION } from './data';
+import { FLOOR_LABELS, STATION } from './data';
 import withJosa from './josa';
 import { roundMeters, toMeters } from './route';
 import type { ManeuverType } from './instructions';
-import type { GuideStep, MapPoint, Route, StationPlace } from './types';
+import type { FloorId, FloorTransfer, GuideStep, MapPoint, Route, StationPlace } from './types';
 
 // 이 각도보다 크게 꺾이면 새 단계로 나눈다.
 const TURN_THRESHOLD_DEG = 35;
@@ -37,6 +37,11 @@ interface Leg {
   turn: 'left' | 'right' | null;
 }
 
+/** 안내 순서대로 놓인 걷기 구간과 층 이동 */
+type PlannedItem =
+  | { type: 'walk'; floor: FloorId; leg: Leg }
+  | { type: 'transfer'; transfer: FloorTransfer; point: MapPoint };
+
 function directionFor(type: ManeuverType): Leg['turn'] {
   if (type === 'TURN_LEFT' || type === 'SLIGHT_LEFT') return 'left';
   if (type === 'TURN_RIGHT' || type === 'SLIGHT_RIGHT') return 'right';
@@ -70,13 +75,14 @@ export function splitLegs(points: readonly MapPoint[]): Leg[] {
   return legs;
 }
 
-/** 지도에 이름이 보이는 시설 중 point에서 가장 가까운 것. */
-function findLandmark(point: MapPoint, excludeId?: number): StationPlace | undefined {
+/** 같은 층에서 지도에 이름이 보이는 시설 중 point에서 가장 가까운 것. */
+function findLandmark(point: MapPoint, floor: FloorId, excludeId?: number): StationPlace | undefined {
   const radius = LANDMARK_RADIUS_METERS / toMeters(1);
   let best: StationPlace | undefined;
   let bestDistance = radius;
   STATION.places.forEach((place) => {
-    if (!place.onMap || place.x === null || place.y === null || place.id === excludeId) {
+    if (!place.onMap || place.x === null || place.y === null || place.id === excludeId
+      || place.floor !== floor) {
       return;
     }
     const d = distance(point, [place.x, place.y]);
@@ -89,6 +95,38 @@ function findLandmark(point: MapPoint, excludeId?: number): StationPlace | undef
 }
 
 const DIRECTION_LABELS = { left: '왼쪽', right: '오른쪽' } as const;
+const CONNECTOR_NAMES: Record<FloorTransfer['connector'], string> = {
+  stairs: '계단', escalator: '에스컬레이터', elevator: '엘리베이터', ramp: '경사로',
+};
+
+/** 경로 엔진의 안내(층별 꺾임·층 이동)를 순서대로 꺼낸다. 엔진 안내가 없으면 형상으로 나눈다. */
+function planItems(route: Route): PlannedItem[] {
+  const { navigation } = route;
+  if (!navigation) {
+    return route.meters === 0 ? [] : splitLegs(route.points)
+      .map((leg) => ({ type: 'walk', floor: route.floor, leg }));
+  }
+  const transfers = new Map(navigation.floorSegments.flatMap((segment) =>
+    (segment.kind === 'transfer' ? [[segment.id, segment] as const] : [])));
+  const items: PlannedItem[] = [];
+  let lastPoint: MapPoint | null = null;
+  navigation.instructions.forEach((instruction) => {
+    if (instruction.geometry.length > 1) {
+      items.push({ type: 'walk', floor: instruction.floor as FloorId,
+        leg: { points: instruction.geometry, turn: directionFor(instruction.type) } });
+      lastPoint = instruction.geometry[instruction.geometry.length - 1];
+      return;
+    }
+    const segment = instruction.connectorId ? transfers.get(instruction.connectorId) : undefined;
+    if (!segment || instruction.type === 'EXIT_VERTICAL_CONNECTOR' || instruction.type === 'ARRIVE') return;
+    items.push({
+      type: 'transfer', point: lastPoint ?? route.floorPaths[0]?.points[0] ?? route.points[0],
+      transfer: { from: segment.fromFloor as FloorId, to: segment.toFloor as FloorId,
+        connector: segment.connectorType },
+    });
+  });
+  return items;
+}
 
 interface BuildStepsOptions {
   startName: string;
@@ -105,41 +143,55 @@ export function buildSteps(
   route: Route,
   { startName, destination, platformNumber }: BuildStepsOptions,
 ): GuideStep[] {
-  const plannedLegs: Leg[] | undefined = route.navigation?.floorSegments.length === 1
-    ? route.navigation.instructions.filter((instruction) => instruction.geometry.length > 1)
-      .map((instruction): Leg => ({
-        points: instruction.geometry,
-        turn: directionFor(instruction.type),
-      })) : undefined;
-  const legs = route.meters === 0 ? [] : (plannedLegs ?? splitLegs(route.points));
-  const walkSteps = legs.map((leg, index): GuideStep => {
+  const items = planItems(route);
+  const lastWalk = items.map((item) => item.type).lastIndexOf('walk');
+  const steps = items.map((item, index): GuideStep => {
+    if (item.type === 'transfer') {
+      const { transfer } = item;
+      const name = CONNECTOR_NAMES[transfer.connector];
+      const to = FLOOR_LABELS[transfer.to];
+      return {
+        kind: 'floor',
+        floor: transfer.from,
+        transfer,
+        icon: transfer.connector === 'elevator' ? 'elevator' : 'stairs',
+        text: `${withJosa(name, '으로')} ${to} 이동`,
+        sub: `${FLOOR_LABELS[transfer.from]} → ${to}`,
+        detail: `${withJosa(name, '으로')} ${to}에 가세요. ${to}에 도착하면 다음 단계를 눌러 주세요.`,
+        points: [item.point],
+      };
+    }
+    const { leg, floor } = item;
     const meters = roundMeters(toMeters(pathLength(leg.points)));
     const end = leg.points[leg.points.length - 1];
-    const isLastLeg = index === legs.length - 1;
-    const endLandmark = isLastLeg ? destination : findLandmark(end, destination.id);
+    const isLastLeg = index === lastWalk;
+    const endLandmark = isLastLeg ? destination : findLandmark(end, floor, destination.id);
     const towards = endLandmark ? `${endLandmark.name} 방향` : '';
-
     const passedLandmark = endLandmark && endLandmark.id !== destination.id ? endLandmark : null;
+    // 층을 옮긴 뒤 첫 구간은 출발 위치가 아니라 도착한 층에서 시작한다.
+    const from = index === 0 ? startName : `${FLOOR_LABELS[floor]} 도착 지점`;
 
     if (leg.turn === null) {
       const text = endLandmark ? `${endLandmark.name} 방향으로 이동` : '앞으로 이동';
       const target = endLandmark?.name ?? '앞';
       return {
         kind: 'walk',
+        floor,
         icon: 'arrow-up',
         text,
         sub: `약 ${meters}m`,
-        detail: `${startName}에서 ${withJosa(target, '으로')} 약 ${meters}m 걸어가세요.`,
+        detail: `${from}에서 ${withJosa(target, '으로')} 약 ${meters}m 걸어가세요.`,
         points: leg.points,
         landmark: passedLandmark?.name,
       };
     }
 
     const direction = DIRECTION_LABELS[leg.turn];
-    const turnLandmark = findLandmark(leg.points[0], destination.id);
+    const turnLandmark = findLandmark(leg.points[0], floor, destination.id);
     const where = turnLandmark ? `${turnLandmark.name} 앞에서 ` : '';
     return {
       kind: 'walk',
+      floor,
       icon: leg.turn === 'left' ? 'turn-left' : 'turn-right',
       text: `${where}${direction}으로`,
       sub: [`약 ${meters}m`, towards].filter(Boolean).join(' · '),
@@ -152,9 +204,10 @@ export function buildSteps(
   const destinationPoint = route.points[route.points.length - 1];
   if (platformNumber !== undefined) {
     return [
-      ...walkSteps,
+      ...steps,
       {
         kind: 'floor',
+        floor: route.floor,
         icon: 'stairs',
         text: `${platformNumber}번 승강장으로 내려가기`,
         sub: '계단·에스컬레이터 또는 승강기',
@@ -165,9 +218,10 @@ export function buildSteps(
   }
 
   return [
-    ...walkSteps,
+    ...steps,
     {
       kind: 'arrive',
+      floor: route.floor,
       icon: 'pin',
       text: `${destination.name} 표지판 확인`,
       sub: '현장 표지판으로 도착을 확인해 주세요',

@@ -21,6 +21,7 @@ import RouteLine from '@/components/RouteLine/RouteLine';
 import cn from '@/lib/cn';
 import {
   FLOOR_LABELS,
+  FLOOR_PLANS,
   MAP_FLOORS,
   MAP_VIEWBOXES,
   ROUTE_FLOOR,
@@ -31,6 +32,8 @@ import type { MapPoint } from '@/lib/station/types';
 interface LabeledPoint {
   point: MapPoint;
   label: string;
+  /** 표시할 층(없으면 3층) */
+  floor?: MapFloor;
 }
 
 interface Insets {
@@ -40,12 +43,17 @@ interface Insets {
   left: number;
 }
 
-interface StationMapProps {
+export interface StationMapProps {
   /** 지도 높이 등 바깥 크기 */
   className?: string;
   /** 화면에서 남는 높이를 모두 쓴다(최소 160px). 화면이 낮으면 지도가 먼저 줄어든다. */
   fill?: boolean;
+  /** 3층 경로선(층별 경로가 없을 때) */
   route?: readonly MapPoint[];
+  /** 층별 경로선. 지도에 보이는 층의 구간만 그린다. */
+  routeByFloor?: Partial<Record<MapFloor, readonly (readonly MapPoint[])[]>>;
+  /** 보여 줄 층. 바뀌면 그 층으로 전환한다(예: 안내 단계의 층). */
+  floor?: MapFloor;
   /** 층이 바뀌는 구간은 점선으로 그린다(W09). */
   isTransferRoute?: boolean;
   start?: LabeledPoint;
@@ -136,13 +144,15 @@ function fitView(points: readonly MapPoint[], size: Size, insets: Insets): View 
 }
 
 /**
- * 대전역 2D 지도(디자인팀 web-xF-map.svg) 위에 경로선과 표시를 올린다.
- * 끌어서 이동, 두 손가락·휠로 확대, 방향키로 이동할 수 있다. 경로는 3층에만 있다.
+ * 대전역 2D 개정 평면도(station-skeleton/xF/original.svg) 위에 경로선과 표시를 올린다.
+ * 끌어서 이동, 두 손가락·휠로 확대, 방향키로 이동할 수 있다. 층마다 그 층을 지나는 경로 구간을 그린다.
  */
 export default function StationMap({
   className,
   fill = false,
   route,
+  routeByFloor,
+  floor: preferredFloor,
   isTransferRoute = false,
   start,
   destination,
@@ -158,16 +168,29 @@ export default function StationMap({
 }: StationMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
-  const [floor, setFloor] = useState<MapFloor>(ROUTE_FLOOR);
+  const [floor, setFloor] = useState<MapFloor>(preferredFloor ?? ROUTE_FLOOR);
+  // 안내 단계가 다른 층으로 넘어가면 지도도 그 층으로 바꾼다(사용자가 고른 층은 그대로 둔다).
+  const [syncedFloor, setSyncedFloor] = useState(preferredFloor);
+  if (preferredFloor !== syncedFloor) {
+    setSyncedFloor(preferredFloor);
+    if (preferredFloor) setFloor(preferredFloor);
+  }
   const [view, setView] = useState<View | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
 
   const bounds = MAP_VIEWBOXES[floor];
   const [vbX, vbY, vbWidth, vbHeight] = bounds;
-  const isRouteFloor = floor === ROUTE_FLOOR;
+  const isOnFloor = (item?: LabeledPoint) => !!item && (item.floor ?? ROUTE_FLOOR) === floor;
+  const routeLines: readonly (readonly MapPoint[])[] = routeByFloor?.[floor]
+    ?? (!routeByFloor && floor === ROUTE_FLOOR && route ? [route] : []);
+  const showStart = isOnFloor(start);
+  const showDestination = isOnFloor(destination);
+  const isRouteFloor = routeLines.length > 0 || showStart || showDestination;
   const minZoom = size ? coverZoom(size, bounds) : 0;
 
-  const focusPoints = focus ?? route ?? (start ? [start.point] : null);
+  const focusPoints = focus
+    ?? (routeLines.length ? routeLines.flat() : null)
+    ?? (showStart && start ? [start.point] : null);
   // 같은 범위면 다시 맞추지 않도록 값으로 비교한다(배열은 렌더마다 새로 만들어진다).
   const focusKey = focusPoints ? JSON.stringify(focusPoints) : '';
   const insetsKey = JSON.stringify(focusInsets ?? {});
@@ -346,19 +369,24 @@ export default function StationMap({
           <>
             <svg width={size.width} height={size.height} viewBox={viewBox} aria-hidden>
               <image
-                href={`/maps/web-${floor}-map.svg`}
-                x={vbX}
-                y={vbY}
-                width={vbWidth}
-                height={vbHeight}
+                href={FLOOR_PLANS[floor].src}
+                x={0}
+                y={0}
+                width={FLOOR_PLANS[floor].width}
+                height={FLOOR_PLANS[floor].height}
               />
-              {isRouteFloor && route && route.length > 1 && (
-                <RouteLine points={route} transfer={isTransferRoute} nonScaling />
-              )}
+              {routeLines.filter((line) => line.length > 1).map((line) => (
+                <RouteLine
+                  key={line.map(([x, y]) => `${x},${y}`).join(';')}
+                  points={line}
+                  transfer={isTransferRoute}
+                  nonScaling
+                />
+              ))}
             </svg>
             {isRouteFloor && (
               <div aria-hidden className="pointer-events-none absolute inset-0">
-                {start && (
+                {start && showStart && (
                   // 출발: 노란 원형 점, 이름은 점 아래(Figma Route/Endpoint · W06)
                   <span
                     className="absolute flex -translate-x-1/2 -translate-y-3 flex-col items-center gap-1"
@@ -386,7 +414,7 @@ export default function StationMap({
                     <MapMarker type="step" step={stepPoint.step} />
                   </span>
                 )}
-                {destination && (
+                {destination && showDestination && (
                   // 도착: 파란 원형 점, 이름은 점 오른쪽(W06~W08)
                   <span
                     className="absolute flex -translate-x-3 -translate-y-1/2 items-center gap-1.5"
@@ -429,7 +457,7 @@ export default function StationMap({
       {(caption || !isRouteFloor) && (
         // 지도 아래 흰 띠 위의 안내문(Figma "지도 안내문 배경" 28px)
         <p className="pointer-events-none absolute inset-x-0 bottom-0 flex h-7 items-center bg-surface px-5 text-note text-ink-sub">
-          {isRouteFloor ? caption : `${floorLabel} 지도 · 경로 안내는 3층만 준비되어 있어요`}
+          {isRouteFloor && caption ? `${floorLabel} · ${caption}` : `${floorLabel} 지도 · 이 층을 지나는 경로가 없어요`}
         </p>
       )}
     </div>

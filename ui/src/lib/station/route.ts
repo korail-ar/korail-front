@@ -1,7 +1,7 @@
 import calculatedRoutes from '@/data/navigation/graph.generated.json';
 
-import { findNavigationRoute, navigationNode } from './navigation';
-import type { MapPoint, Route } from './types';
+import { findNavigationRoute, navigationNode, type TravelMode } from './navigation';
+import type { FloorId, MapPoint, Route } from './types';
 
 // 짐을 든 역 이용객 기준 걷는 속도(m/분). 시간은 항상 "약"을 붙여 보여준다.
 const WALKING_METERS_PER_MINUTE = (calculatedRoutes.method.walkingSpeedKmh * 1000) / 60;
@@ -78,14 +78,21 @@ export function roundMeters(meters: number): number {
   return Math.max(unit, Math.round(meters / unit) * unit);
 }
 
-export function findRoute(fromNodeId: string, toNodeId: string): Route | null {
-  const path = findNavigationRoute(`3F:${fromNodeId}`, `3F:${toNodeId}`);
+/** QR 출발 위치(3층)에서 어느 층의 노드까지든 하나의 경로를 찾는다. 층 이동은 경로 안에 포함된다. */
+export function findRoute(
+  fromNodeId: string, toNodeId: string, toFloor: FloorId = '3F', mode: TravelMode = 'NORMAL',
+): Route | null {
+  // The chosen travel mode is never swapped silently: no accessible route means no route.
+  const path = findNavigationRoute(`3F:${fromNodeId}`, `${toFloor}:${toNodeId}`, { mode });
   if (!path?.validation.isValid) return null;
-  const floor = path.floorSegments[0];
-  if (!floor || floor.kind !== 'floor') return null;
+  const floorPaths = path.floorSegments.flatMap((segment) => (segment.kind === 'floor'
+    ? [{ floor: segment.floor as FloorId, points: segment.points }] : []));
+  const last = floorPaths[floorPaths.length - 1];
+  if (!last) return null;
   const meters = path.metrics.distanceMeters;
   return {
     nodeIds: path.originalNodeIds.map((id) => id.split(':')[1]),
-    points: floor.points, meters, minutes: toMinutes(meters), navigation: path,
+    points: last.points, floorPaths, floor: toFloor,
+    meters, minutes: Math.max(1, Math.round(path.metrics.estimatedSeconds / 60)), navigation: path,
   };
 }

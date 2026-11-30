@@ -1,4 +1,6 @@
 import graphData from '@/data/navigation/graph.generated.json';
+import legacyGraph from '@/data/navigation/legacy/graph.generated.json';
+import legacyLinks from '@/data/navigation/legacy/local-links.generated.json';
 
 import { allFacilities } from './facilities';
 import { floorSpatialData, polylineLength, polylineWalkability } from './spatial';
@@ -17,24 +19,48 @@ export interface GraphValidationReport {
   edgeCount: number;
   enabledEdgeCount: number;
   connectorCount: number;
+  enabledConnectorCount: number;
   componentSizes: number[];
+  /** Same-floor edges whose id or geometry matches a legacy floor/local edge. Must stay 0. */
+  legacyEdgeReuse: string[];
   issues: GraphIssue[];
 }
 
 interface Node { id: string; x: number; y: number }
 interface Edge {
   id: string; source: string; target: string; geometrySvg: MapPoint[];
-  routingEnabled: boolean; distanceM: number;
+  routingEnabled: boolean; distanceM: number; accessTarget?: string | null;
+  type?: 'SKELETON' | 'ACCESS';
 }
 interface Floor { nodes: Node[]; edges: Edge[] }
 interface Link {
-  id: string; direction: string; routingEnabled: boolean;
-  from: { sourceFloor: string; sourceGraphNodeId: string };
-  to: { targetFloor: string; targetGraphNodeId: string };
+  id: string; direction: string; routingEnabled: boolean; disabledReasons?: string[];
+  from: { sourceFloor: string; sourceGraphNodeId: string | null };
+  to: { targetFloor: string; targetGraphNodeId: string | null };
 }
 const data = graphData as unknown as {
   floors: Record<string, Floor>; verticalLinks: Link[];
 };
+
+const geometryKey = (floor: string, points: readonly MapPoint[]) =>
+  `${floor}:${points.map(([x, y]) => `${x},${y}`).join(';')}`;
+
+/** Legacy edges kept only for comparison; the router never reads them. */
+function legacyEdgeKeys(): { ids: Set<string>; geometries: Set<string> } {
+  const old = legacyGraph as unknown as { floors: Record<string, Floor> };
+  const ids = new Set<string>();
+  const geometries = new Set<string>();
+  Object.entries(old.floors).forEach(([floor, entry]) => entry.edges.forEach((edge) => {
+    ids.add(`${floor}:${edge.id}`);
+    geometries.add(geometryKey(floor, edge.geometrySvg));
+    geometries.add(geometryKey(floor, [...edge.geometrySvg].reverse()));
+  }));
+  (legacyLinks.links as unknown as { floor: string; points: MapPoint[] }[]).forEach((link) => {
+    geometries.add(geometryKey(link.floor, link.points));
+    geometries.add(geometryKey(link.floor, [...link.points].reverse()));
+  });
+  return { ids, geometries };
+}
 
 function distance(a: MapPoint, b: MapPoint): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -54,6 +80,8 @@ export function validateNavigationGraph(): GraphValidationReport {
   let nodeCount = 0;
   let edgeCount = 0;
   let enabledEdgeCount = 0;
+  const legacy = legacyEdgeKeys();
+  const legacyEdgeReuse: string[] = [];
 
   Object.entries(data.floors).forEach(([floor, entry]) => {
     const nodeIds = new Set<string>();
@@ -66,6 +94,7 @@ export function validateNavigationGraph(): GraphValidationReport {
       globalAdjacency.set(`${floor}:${node.id}`, new Set());
     });
     const nodes = new Map(entry.nodes.map((node) => [node.id, node]));
+    const pairs = new Map<string, string>();
     const scale = floorSpatialData(floor)?.metersPerUnit;
     if (!scale || scale <= 0) add('ERROR', 'MISSING_SCALE', floor, '층별 축척 없음');
     entry.edges.forEach((edge) => {
@@ -92,11 +121,25 @@ export function validateNavigationGraph(): GraphValidationReport {
         add('ERROR', 'DISTANCE_MISMATCH', reference, '저장 거리와 형상 길이 불일치');
       }
       if (edge.distanceM > 200) add('WARNING', 'LONG_EDGE', reference, '200m 초과 간선 검토');
-      if (!edge.routingEnabled) return;
+      if (edge.geometrySvg.slice(1).some((point, index) => {
+        const previous = edge.geometrySvg[index];
+        return Math.abs(point[0] - previous[0]) > 1e-6 && Math.abs(point[1] - previous[1]) > 1e-6;
+      })) add('ERROR', 'DIAGONAL_EDGE', reference, '사선 간선');
+      const pair = [edge.source, edge.target].sort().join('|');
+      if (pairs.has(pair)) add('ERROR', 'DUPLICATE_EDGE', reference, `${pairs.get(pair)}와 중복`);
+      pairs.set(pair, edge.id);
+      if (legacy.ids.has(reference) || legacy.geometries.has(geometryKey(floor, edge.geometrySvg))) {
+        legacyEdgeReuse.push(reference);
+        add('ERROR', 'LEGACY_EDGE_REUSED', reference, '기존 동일 층 간선 재사용');
+      }
+      if (!edge.routingEnabled) {
+        add('WARNING', 'DISABLED_EDGE', reference, '보행 불가 판정으로 탐색 제외');
+        return;
+      }
       enabledEdgeCount += 1;
       globalAdjacency.get(`${floor}:${edge.source}`)?.add(`${floor}:${edge.target}`);
       globalAdjacency.get(`${floor}:${edge.target}`)?.add(`${floor}:${edge.source}`);
-      const walkability = polylineWalkability(floor, edge.geometrySvg);
+      const walkability = polylineWalkability(floor, edge.geometrySvg, 0, edge.accessTarget ?? null);
       if (walkability === 'FAIL') add('ERROR', 'BLOCKED_EDGE', reference, '보행 불가 도형 침범');
       if (walkability === 'UNVERIFIED') {
         add('WARNING', 'UNKNOWN_SPACE', reference, '건물 바닥 윤곽 밖 또는 미검증 구간');
@@ -113,13 +156,19 @@ export function validateNavigationGraph(): GraphValidationReport {
     });
   });
 
+  let enabledConnectorCount = 0;
   data.verticalLinks.forEach((link) => {
     const from = `${link.from.sourceFloor}:${link.from.sourceGraphNodeId}`;
     const to = `${link.to.targetFloor}:${link.to.targetGraphNodeId}`;
+    if (!link.routingEnabled) {
+      add('WARNING', 'CONNECTOR_UNVERIFIED', link.id,
+        `층간 연결 비활성: ${(link.disabledReasons ?? []).join(' / ') || '사유 미기재'}`);
+      return;
+    }
     if (!globalAdjacency.has(from) || !globalAdjacency.has(to)) {
       add('ERROR', 'INVALID_CONNECTOR', link.id, '층간 링크의 노드 없음');
     }
-    if (!link.routingEnabled) return;
+    enabledConnectorCount += 1;
     if (link.direction === 'unknown') {
       add('ERROR', 'UNKNOWN_DIRECTION_ENABLED', link.id, '방향 미확인 연결 활성화');
       return;
@@ -154,6 +203,7 @@ export function validateNavigationGraph(): GraphValidationReport {
   componentSizes.sort((a, b) => b - a);
   return {
     schemaVersion: 1, nodeCount, edgeCount, enabledEdgeCount,
-    connectorCount: data.verticalLinks.length, componentSizes, issues,
+    connectorCount: data.verticalLinks.length, enabledConnectorCount, componentSizes,
+    legacyEdgeReuse, issues,
   };
 }

@@ -1,0 +1,765 @@
+{
+  "floor": 1,
+  "savedAt": "2026-11-30T07:50:25.735Z",
+  "nodes": [
+    {
+      "id": "1F_SK_N006",
+      "floor": 1,
+      "x": 660.4,
+      "y": 1618.758,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N007",
+      "floor": 1,
+      "x": 660.4,
+      "y": 1650.498,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N008",
+      "floor": 1,
+      "x": 660.4,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N011",
+      "floor": 1,
+      "x": 825.5,
+      "y": 1771.111,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N012",
+      "floor": 1,
+      "x": 825.5,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N018",
+      "floor": 1,
+      "x": 946.15,
+      "y": 1593.366,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N019",
+      "floor": 1,
+      "x": 946.15,
+      "y": 1618.758,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N020",
+      "floor": 1,
+      "x": 958.85,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N021",
+      "floor": 1,
+      "x": 958.85,
+      "y": 1834.592,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_SK_N022",
+      "floor": 1,
+      "x": 984.25,
+      "y": 1834.592,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x3tua_qbvq4",
+      "floor": 1,
+      "x": 716.377,
+      "y": 1609.219,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x3uvo_kb9kp",
+      "floor": 1,
+      "x": 716.377,
+      "y": 1618.758,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x3vy5_v05j1",
+      "floor": 1,
+      "x": 865.612,
+      "y": 1609.219,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x3wes_9cxpm",
+      "floor": 1,
+      "x": 865.612,
+      "y": 1618.758,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x44bj_3onac",
+      "floor": 1,
+      "x": 753.262,
+      "y": 1753.201,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x45i5_25dtd",
+      "floor": 1,
+      "x": 753.262,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x46q6_p5p2p",
+      "floor": 1,
+      "x": 927.745,
+      "y": 1731.692,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x47ln_wfkd8",
+      "floor": 1,
+      "x": 927.745,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x4971_3iezd",
+      "floor": 1,
+      "x": 992.94,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x4gni_ri0l1",
+      "floor": 1,
+      "x": 576.524,
+      "y": 1731.692,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x4hvz_jr5d3",
+      "floor": 1,
+      "x": 576.524,
+      "y": 1812.247,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x4j16_8wnr6",
+      "floor": 1,
+      "x": 576.524,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x4qtp_67ao8",
+      "floor": 1,
+      "x": 482.6,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x4svs_lk1o2",
+      "floor": 1,
+      "x": 482.6,
+      "y": 1812.247,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2x5ejg_h5pmk",
+      "floor": 1,
+      "x": 984.25,
+      "y": 1593.366,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_USER_N_elevatorB_front",
+      "floor": 1,
+      "x": 1002.2,
+      "y": 1593.366,
+      "verification": "UNVERIFIED",
+      "label": "승강기 B 앞"
+    },
+    {
+      "id": "1F_EDIT_N_mx2yv6dp_gjxo8",
+      "floor": 1,
+      "x": 963.667,
+      "y": 1593.366,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EDIT_N_mx2yv9xf_wg9ae",
+      "floor": 1,
+      "x": 963.667,
+      "y": 1790.156,
+      "verification": "UNVERIFIED"
+    }
+  ],
+  "edges": [
+    {
+      "id": "1F_SK_E006",
+      "floor": 1,
+      "from": "1F_SK_N006",
+      "to": "1F_SK_N007",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          660.4,
+          1618.758
+        ],
+        [
+          660.4,
+          1650.498
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E007__S1",
+      "floor": 1,
+      "from": "1F_SK_N006",
+      "to": "1F_EDIT_N_mx2x3uvo_kb9kp",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          660.4,
+          1618.758
+        ],
+        [
+          716.377,
+          1618.758
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E007__S2",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x3uvo_kb9kp",
+      "to": "1F_EDIT_N_mx2x3wes_9cxpm",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          716.377,
+          1618.758
+        ],
+        [
+          865.612,
+          1618.758
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E007__S3",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x3wes_9cxpm",
+      "to": "1F_SK_N019",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          865.612,
+          1618.758
+        ],
+        [
+          946.15,
+          1618.758
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E008",
+      "floor": 1,
+      "from": "1F_SK_N007",
+      "to": "1F_SK_N008",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          660.4,
+          1650.498
+        ],
+        [
+          660.4,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E009__S1",
+      "floor": 1,
+      "from": "1F_SK_N008",
+      "to": "1F_EDIT_N_mx2x45i5_25dtd",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          660.4,
+          1790.156
+        ],
+        [
+          753.262,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E009__S2",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x45i5_25dtd",
+      "to": "1F_SK_N012",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          753.262,
+          1790.156
+        ],
+        [
+          825.5,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E012",
+      "floor": 1,
+      "from": "1F_SK_N011",
+      "to": "1F_SK_N012",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          825.5,
+          1771.111
+        ],
+        [
+          825.5,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E013__S1",
+      "floor": 1,
+      "from": "1F_SK_N012",
+      "to": "1F_EDIT_N_mx2x47ln_wfkd8",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          825.5,
+          1790.156
+        ],
+        [
+          927.745,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E013__S2",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x47ln_wfkd8",
+      "to": "1F_SK_N020",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          927.745,
+          1790.156
+        ],
+        [
+          958.85,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E018",
+      "floor": 1,
+      "from": "1F_SK_N018",
+      "to": "1F_SK_N019",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          946.15,
+          1593.366
+        ],
+        [
+          946.15,
+          1618.758
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E020",
+      "floor": 1,
+      "from": "1F_SK_N020",
+      "to": "1F_SK_N021",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          958.85,
+          1790.156
+        ],
+        [
+          958.85,
+          1834.592
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_SK_E021",
+      "floor": 1,
+      "from": "1F_SK_N021",
+      "to": "1F_SK_N022",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          958.85,
+          1834.592
+        ],
+        [
+          984.25,
+          1834.592
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x3z1o_iws25",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x3tua_qbvq4",
+      "to": "1F_EDIT_N_mx2x3uvo_kb9kp",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          716.377,
+          1609.219
+        ],
+        [
+          716.377,
+          1618.758
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x40la_vqjsb",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x3vy5_v05j1",
+      "to": "1F_EDIT_N_mx2x3wes_9cxpm",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          865.612,
+          1609.219
+        ],
+        [
+          865.612,
+          1618.758
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x4csl_vd1cr",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x46q6_p5p2p",
+      "to": "1F_EDIT_N_mx2x47ln_wfkd8",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          927.745,
+          1731.692
+        ],
+        [
+          927.745,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x4e0k_s47wz",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x44bj_3onac",
+      "to": "1F_EDIT_N_mx2x45i5_25dtd",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          753.262,
+          1753.201
+        ],
+        [
+          753.262,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x4mdi_8d6cv",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x4j16_8wnr6",
+      "to": "1F_SK_N008",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          576.524,
+          1790.156
+        ],
+        [
+          660.4,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x4nha_8tpw3",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x4j16_8wnr6",
+      "to": "1F_EDIT_N_mx2x4hvz_jr5d3",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          576.524,
+          1790.156
+        ],
+        [
+          576.524,
+          1812.247
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x4ok8_9adx2",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x4j16_8wnr6",
+      "to": "1F_EDIT_N_mx2x4gni_ri0l1",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          576.524,
+          1790.156
+        ],
+        [
+          576.524,
+          1731.692
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x4z06_y9vzu",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x4qtp_67ao8",
+      "to": "1F_EDIT_N_mx2x4svs_lk1o2",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          482.6,
+          1790.156
+        ],
+        [
+          482.6,
+          1812.247
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x4zzd_tn118",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x4qtp_67ao8",
+      "to": "1F_EDIT_N_mx2x4j16_8wnr6",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          482.6,
+          1790.156
+        ],
+        [
+          576.524,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x552m_nngav",
+      "floor": 1,
+      "from": "1F_SK_N020",
+      "to": "1F_EDIT_N_mx2x4971_3iezd",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          958.85,
+          1790.156
+        ],
+        [
+          992.94,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_USER_E_elevatorB_front",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x5ejg_h5pmk",
+      "to": "1F_USER_N_elevatorB_front",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          984.25,
+          1593.366
+        ],
+        [
+          1002.2,
+          1593.366
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x5glw_cxpl2__S1",
+      "floor": 1,
+      "from": "1F_SK_N018",
+      "to": "1F_EDIT_N_mx2yv6dp_gjxo8",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          946.15,
+          1593.366
+        ],
+        [
+          963.667,
+          1593.366
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2x5glw_cxpl2__S2",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2yv6dp_gjxo8",
+      "to": "1F_EDIT_N_mx2x5ejg_h5pmk",
+      "type": "SKELETON",
+      "geometry": [
+        [
+          963.667,
+          1593.366
+        ],
+        [
+          984.25,
+          1593.366
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2yv9xf_pg1iq",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2yv6dp_gjxo8",
+      "to": "1F_EDIT_N_mx2yv9xf_wg9ae",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          963.667,
+          1593.366
+        ],
+        [
+          963.667,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EDIT_E_mx2yv9xf_h4474",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2yv9xf_wg9ae",
+      "to": "1F_SK_N020",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          963.667,
+          1790.156
+        ],
+        [
+          958.85,
+          1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    }
+  ]
+}

@@ -1,11 +1,9 @@
 /* eslint-disable no-continue, @typescript-eslint/prefer-destructuring */
 import graphData from '@/data/navigation/graph.generated.json';
-import localLinkData from '@/data/navigation/local-links.generated.json';
 
 import { countMeaningfulTurns, optimizeFloorGeometry, turnAngleDegrees } from './geometry';
 import { buildNavigationInstructions, type InstructionStep } from './instructions';
-import { metersPerUnit, polylineWalkability,
-  type VerificationStatus } from './spatial';
+import { metersPerUnit, polylineWalkability, type VerificationStatus } from './spatial';
 import type { MapPoint } from './types';
 
 export type TravelMode = 'NORMAL' | 'ACCESSIBLE';
@@ -17,10 +15,16 @@ interface GraphEdge {
   id: string;
   source: string;
   target: string;
+  type: 'SKELETON' | 'ACCESS';
+  /** Facility (group id) an ACCESS edge enters at its end. */
+  accessTarget: string | null;
+  /** Step-free status for wheelchair/stroller users. UNKNOWN until surveyed. */
+  accessibility?: 'ACCESSIBLE' | 'NOT_ACCESSIBLE' | 'UNKNOWN';
   geometrySvg: MapPoint[];
   routingEnabled: boolean;
   distanceM: number;
   timeSeconds: number;
+  verificationStatus: VerificationStatus;
 }
 interface GraphFloor { nodes: GraphNode[]; edges: GraphEdge[] }
 interface VerticalLink {
@@ -29,8 +33,8 @@ interface VerticalLink {
   direction: string;
   routingEnabled: boolean;
   connectionStatus: string;
-  from: { sourceFloor: string; sourceGraphNodeId: string; sourceApproachDistanceM: number };
-  to: { targetFloor: string; targetGraphNodeId: string; targetApproachDistanceM: number };
+  from: { sourceFloor: string; sourceGraphNodeId: string | null; sourceApproachDistanceM: number };
+  to: { targetFloor: string; targetGraphNodeId: string | null; targetApproachDistanceM: number };
   distanceMIncludingApproach: number;
   transferTimeSeconds: { up: number; down: number };
   dijkstraWeightSeconds: { sourceToTarget: number; targetToSource: number };
@@ -50,12 +54,14 @@ interface Arc {
   id: string;
   from: string;
   to: string;
-  kind: 'floor' | 'transfer' | 'local';
+  kind: 'floor' | 'transfer';
   floor: string;
   points: MapPoint[];
   meters: number;
   seconds: number;
   verificationStatus: VerificationStatus;
+  accessTarget?: string | null;
+  accessibility?: 'ACCESSIBLE' | 'NOT_ACCESSIBLE' | 'UNKNOWN';
   connector?: VerticalLink;
 }
 
@@ -172,15 +178,16 @@ function addArc(arc: Arc, bothDirections = true): void {
   }
 }
 
+// Same-floor walking uses only the skeleton centerlines and their facility access edges.
+// Edges the build marked blocked stay out; graphValidation reports them instead of hiding them.
 Object.entries(graph.floors).forEach(([floor, data]) => data.edges.forEach((edge) => {
   if (!edge.routingEnabled) return;
-  const walkability = polylineWalkability(floor, edge.geometrySvg);
-  if (walkability === 'FAIL') return;
   addArc({
     id: `${floor}:${edge.id}`, from: `${floor}:${edge.source}`, to: `${floor}:${edge.target}`,
     kind: 'floor', floor, points: edge.geometrySvg, meters: edge.distanceM,
-    seconds: edge.timeSeconds,
-    verificationStatus: walkability === 'PASS' ? 'ESTIMATED' : 'UNVERIFIED',
+    seconds: edge.timeSeconds, verificationStatus: edge.verificationStatus,
+    accessTarget: edge.accessTarget,
+    accessibility: edge.accessibility ?? 'UNKNOWN',
   });
 }));
 
@@ -200,22 +207,6 @@ graph.verticalLinks.forEach((link) => {
     addArc({ ...arc, from: to, to: from, floor: link.to.targetFloor,
       seconds: link.dijkstraWeightSeconds.targetToSource }, false);
   }
-});
-
-interface LocalLink {
-  floor: string; source: string; target: string; points: MapPoint[]; distanceM: number;
-}
-if (localLinkData.graphSourceSha256 !== graph.sourceSha256) {
-  throw new Error('Local routing links were generated from another graph version');
-}
-(localLinkData.links as unknown as LocalLink[]).forEach((link) => {
-  addArc({
-    id: `${link.floor}:LOS:${link.source}:${link.target}`,
-    from: `${link.floor}:${link.source}`, to: `${link.floor}:${link.target}`,
-    kind: 'local', floor: link.floor, points: link.points,
-    meters: link.distanceM, seconds: link.distanceM / speedMetersPerSecond,
-    verificationStatus: 'ESTIMATED',
-  });
 });
 
 interface RoutingState {
@@ -261,8 +252,11 @@ function sourceTree(startId: string, mode: TravelMode,
     const current = heap.pop()!;
     if (best.get(current.key) !== current) continue;
     if (!targetStates.has(current.node)) targetStates.set(current.node, current);
-    const outgoing = (adjacency.get(current.node) ?? []).filter((arc) =>
-      mode !== 'ACCESSIBLE' || arc.kind !== 'transfer' || arc.connector?.kind === 'elevator');
+    // Accessible travel: elevators only between floors, and no same-floor edge known to be
+    // inaccessible. Unverified links are never in the adjacency to begin with.
+    const outgoing = (adjacency.get(current.node) ?? []).filter((arc) => mode !== 'ACCESSIBLE'
+      || (arc.kind === 'transfer' ? arc.connector?.kind === 'elevator'
+        : arc.accessibility !== 'NOT_ACCESSIBLE'));
     outgoing.forEach((arc) => {
       const turns = arcTurns(current.incoming, arc);
       const decision = turns > 0 && outgoing.length > 2 ? 1 : 0;
@@ -316,11 +310,15 @@ function toSegments(arcs: Arc[], startId: string): RouteSegment[] {
     const optimized = optimizeFloorGeometry(floor, originalPoints);
     const scale = metersPerUnit(floor);
     const distanceMeters = scale === null ? NaN : optimized.finalLengthUnits * scale;
+    // Each arc is checked with its own access target, so a facility entrance may end inside it.
+    const clear = floorArcs.every((arc) =>
+      polylineWalkability(floor, arc.points, 0, arc.accessTarget ?? null) === 'PASS'
+      && arc.verificationStatus !== 'UNVERIFIED');
     segments.push({
       kind: 'floor', floor, points: optimized.points,
       originalPoints, edgeIds: floorArcs.map((arc) => arc.id),
       distanceMeters, estimatedSeconds: distanceMeters / speedMetersPerSecond,
-      verificationStatus: optimized.status === 'PASS' ? 'ESTIMATED' : 'UNVERIFIED',
+      verificationStatus: clear ? 'ESTIMATED' : 'UNVERIFIED',
     });
     floorArcs = [];
   };
@@ -356,14 +354,20 @@ function assemble(startId: string, destinationId: string, arcs: Arc[], mode: Tra
   const floorSegments = toSegments(arcs, startId);
   const errors: string[] = [];
   const warnings: string[] = [];
-  floorSegments.forEach((segment) => {
-    if (segment.kind === 'floor' && polylineWalkability(segment.floor, segment.points) === 'FAIL') {
-      errors.push(`${segment.floor}: 경로가 보행 불가 도형을 통과합니다.`);
+  arcs.filter((arc) => arc.kind === 'floor').forEach((arc) => {
+    if (polylineWalkability(arc.floor, arc.points, 0, arc.accessTarget ?? null) === 'FAIL') {
+      errors.push(`${arc.id}: 경로가 보행 불가 도형을 통과합니다.`);
     }
+  });
+  floorSegments.forEach((segment) => {
     if (segment.verificationStatus === 'UNVERIFIED') {
       warnings.push(`${segment.kind === 'floor' ? segment.floor : segment.id}: 통행 가능성 확인 필요`);
     }
   });
+  if (mode === 'ACCESSIBLE' && arcs.some((arc) => arc.kind === 'floor'
+    && arc.accessibility !== 'ACCESSIBLE')) {
+    warnings.push('같은 층 통로의 단차·경사로 정보가 아직 확인되지 않았어요.');
+  }
   const distanceMeters = floorSegments.reduce((sum, segment) => sum + segment.distanceMeters, 0);
   const walkingSeconds = floorSegments.filter((segment) => segment.kind === 'floor')
     .reduce((sum, segment) => sum + segment.estimatedSeconds, 0);
@@ -416,11 +420,17 @@ export function navigationNode(id: string): { floor: string; point: MapPoint } |
   return nodes.get(id) ?? null;
 }
 
-export function graphSummary(): { nodes: number; edges: number; localEdges: number } {
+export function graphSummary(): { nodes: number; edges: number; transfers: number } {
   return {
     nodes: nodes.size,
     edges: Object.values(graph.floors).reduce((sum, floor) => sum
       + floor.edges.filter((edge) => edge.routingEnabled).length, 0),
-    localEdges: [...adjacency.values()].flat().filter((arc) => arc.kind === 'local').length / 2,
+    transfers: [...adjacency.values()].flat().filter((arc) => arc.kind === 'transfer').length,
   };
+}
+
+/** Every same-floor edge id the router can traverse (debug and reuse audits). */
+export function routingEdgeIds(): string[] {
+  return [...new Set([...adjacency.values()].flat()
+    .filter((arc) => arc.kind === 'floor').map((arc) => arc.id))];
 }

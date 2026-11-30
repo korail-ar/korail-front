@@ -111,17 +111,28 @@ function segmentDistance(a: MapPoint, b: MapPoint, c: MapPoint, d: MapPoint): nu
     distancePointToSegment(c, a, b), distancePointToSegment(d, a, b));
 }
 
+/** Connector sub-rooms (V18, V18s, V18e) share one footprint id (V18). */
+export function areaGroupId(id: string): string {
+  return id.replace(/(?<=\d)[se]$/, '');
+}
+
+/**
+ * `allowedTarget` names the one facility (group id) an access edge may enter at its end.
+ * Every other obstacle still fails the check.
+ */
 export function segmentWalkability(
   floor: string,
   from: MapPoint,
   to: MapPoint,
   clearanceUnits = 0,
+  allowedTarget: string | null = null,
 ): 'PASS' | 'FAIL' | 'UNVERIFIED' {
   const data = floorSpatialData(floor);
   if (!data) return 'UNVERIFIED';
   const walkable = data.areas.filter((area) =>
     area.type === 'WALKABLE_AREA' || area.type === 'OPEN_AREA' || area.type === 'CORRIDOR');
-  const blocked = data.areas.filter((area) => blockingTypes.has(area.type));
+  const blocked = data.areas.filter((area) => blockingTypes.has(area.type)
+    && (allowedTarget === null || areaGroupId(area.id) !== allowedTarget));
   const parameters = [...new Set([
     0, 1,
     ...data.areas.flatMap((area) => intersectionParameters(from, to, area.polygon)),
@@ -147,12 +158,22 @@ export function segmentWalkability(
 
 export function polylineWalkability(
   floor: string, points: readonly MapPoint[], clearanceUnits = 0,
+  allowedTarget: string | null = null,
 ): 'PASS' | 'FAIL' | 'UNVERIFIED' {
   let result: 'PASS' | 'FAIL' | 'UNVERIFIED' = 'PASS';
   points.slice(1).forEach((point, index) => {
-    const status = segmentWalkability(floor, points[index], point, clearanceUnits);
+    const status = segmentWalkability(floor, points[index], point, clearanceUnits, allowedTarget);
     if (status === 'FAIL') result = 'FAIL';
     else if (status === 'UNVERIFIED' && result === 'PASS') result = 'UNVERIFIED';
   });
   return result;
+}
+
+/** True when a point lies strictly inside an obstacle (facility, connector, wall or outside area). */
+export function isInsideObstacle(floor: string, point: MapPoint): boolean {
+  const data = floorSpatialData(floor);
+  return !!data?.areas.some((area) => blockingTypes.has(area.type)
+    && pointInPolygon(point, area.polygon)
+    && !area.polygon.some((vertex, index) =>
+      onSegment(point, vertex, area.polygon[(index + 1) % area.polygon.length])));
 }
