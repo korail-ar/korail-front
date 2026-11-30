@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { STATION } from './data';
 import { normalize, searchPlaces } from './search';
 
 const names = (query: string) => searchPlaces(query).map((place) => place.name);
@@ -35,5 +36,21 @@ describe('searchPlaces', () => {
 
   it('지도 이름으로 바꾼 시설은 원래 이름으로도 찾는다', () => {
     expect(names('승강장 연결통로(지도 상단)')).toContain('11–12번 홈');
+  });
+
+  it('1·2·4층 시설명도 찾는다', () => {
+    expect(names('섬섬옥수')).toContain('섬섬옥수');
+    expect(names('성심당')).toContain('성심당 대전역점');
+    expect(names('틈새라면')).toContain('틈새라면');
+  });
+
+  it('층 이름만 입력하거나 시설명 앞에 층을 붙여도 해당 층에서 찾는다', () => {
+    ['1F', '2F', '4F'].forEach((floor) => {
+      const result = searchPlaces(`${floor[0]}층`);
+      expect(result).toHaveLength(STATION.places.filter((place) => place.floor === floor).length);
+      expect(result.every((place) => place.floor === floor)).toBe(true);
+    });
+    expect(searchPlaces('4층 틈새라면').map((place) => place.name)).toContain('틈새라면');
+    expect(searchPlaces('2F 성심당').map((place) => place.name)).toContain('성심당 대전역점');
   });
 });
