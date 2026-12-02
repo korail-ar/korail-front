@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { detectStep, pathMeters, pathUntilMeters, pointAtMeters } from './walking';
+import {
+  detectStep, gateDirection, oppositeGateHeading, pathMeters, pathUntilMeters, pointAtMeters,
+  updateReverseSteps,
+} from './walking';
 
 describe('walking progress', () => {
   it('keeps the marker on the path and stops at the end', () => {
@@ -22,5 +25,22 @@ describe('walking progress', () => {
     expect(detectStep(13, 1200, state)).toBe(false);
     detectStep(9, 1400, state);
     expect(detectStep(13, 1500, state)).toBe(true);
+  });
+
+  it('only flags a clear reversed east/west heading', () => {
+    const east = [1070, 417] as const;
+    const west = [1012, 1748] as const;
+    expect(gateDirection([[1000, 1000], [1000, 800]], east, west)).toBe('east');
+    expect(gateDirection([[1000, 800], [1000, 1000]], east, west)).toBe('west');
+    expect(gateDirection([[800, 1000], [1000, 1000]], east, west)).toBeNull();
+    expect(oppositeGateHeading('east', 270)).toBe(true);
+    expect(oppositeGateHeading('east', 100)).toBe(false);
+    expect(oppositeGateHeading('west', 90)).toBe(true);
+    const state = { reverseSteps: 0, forwardSteps: 0, blocked: false };
+    expect(updateReverseSteps(state, true)).toBe(false);
+    expect(updateReverseSteps(state, true)).toBe(false);
+    expect(updateReverseSteps(state, true)).toBe(true);
+    expect(updateReverseSteps(state, false)).toBe(true);
+    expect(updateReverseSteps(state, false)).toBe(false);
   });
 });

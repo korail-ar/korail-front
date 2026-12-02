@@ -223,6 +223,16 @@ export default function GuideScreen() {
         <p className="mt-2 text-note text-ink-sub" aria-live="polite">
           {walkingMessage}
         </p>
+        {walking.direction && (
+          <p className="text-note text-ink-sub">
+            {`${walking.direction === 'east' ? '동광장' : '서광장'} 쪽으로 이동해요. 휴대폰 윗부분을 걷는 방향으로 향해 주세요.`}
+          </p>
+        )}
+        {walking.reverseWarning && (
+          <p role="alert" className="mt-2 rounded-md bg-amber-100 px-3 py-2 text-note text-ink">
+            반대 방향으로 걷는 것 같아요. 동광장·서광장 표지판과 이동 방향을 확인해 주세요.
+          </p>
+        )}
         {walking.status === 'walking' && walking.meters >= walking.total && (
           <p className="text-note text-ink-sub">예상 확인 지점에 왔어요. 시설과 표지판을 확인해 주세요.</p>
         )}
