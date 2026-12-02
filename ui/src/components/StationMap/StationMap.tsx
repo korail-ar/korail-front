@@ -62,6 +62,8 @@ export interface StationMapProps {
   floorPoint?: LabeledPoint;
   /** 지금 단계가 시작되는 지점(W07) */
   stepPoint?: { point: MapPoint; step: number };
+  currentPoint?: { point: MapPoint; floor: MapFloor };
+  walked?: readonly MapPoint[];
   /** 처음 보여줄 범위(없으면 route → start 순). 다시 맞추기 버튼도 이 범위로 돌아간다. */
   focus?: readonly MapPoint[];
   /** 지도 위에 겹쳐 놓은 요소(카드·패널)를 피해서 맞추기 위한 여백(px) */
@@ -158,6 +160,8 @@ export default function StationMap({
   destination,
   floorPoint,
   stepPoint,
+  currentPoint,
+  walked,
   focus,
   focusInsets,
   caption,
@@ -383,6 +387,11 @@ export default function StationMap({
                   nonScaling
                 />
               ))}
+              {currentPoint?.floor === floor && walked && walked.length > 1 && (
+                <polyline points={walked.map(([x, y]) => `${x},${y}`).join(' ')}
+                  fill="none" stroke="#16836b" strokeWidth="5" strokeLinecap="round"
+                  strokeLinejoin="round" />
+              )}
             </svg>
             {isRouteFloor && (
               <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -413,6 +422,10 @@ export default function StationMap({
                   >
                     <MapMarker type="step" step={stepPoint.step} />
                   </span>
+                )}
+                {currentPoint?.floor === floor && (
+                  <span className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-blue-600 p-2 shadow-md"
+                    style={toScreen(currentPoint.point)} />
                 )}
                 {destination && showDestination && (
                   // 도착: 파란 원형 점, 이름은 점 오른쪽(W06~W08)

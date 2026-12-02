@@ -15,6 +15,7 @@ import Tag from '@/components/Tag/Tag';
 import cn from '@/lib/cn';
 import { FLOOR_LABELS, ROUTE_MAP_CAPTION } from '@/lib/station/data';
 import withJosa from '@/lib/station/josa';
+import useWalking from '@/lib/station/useWalking';
 import { modeOptions } from '@/lib/station/journeyOptions';
 import useGuideViewModel from '@/view-models/useGuideViewModel';
 
@@ -161,6 +162,7 @@ export default function GuideScreen() {
   const vm = useGuideViewModel();
   const [narrationEnabled, setNarrationEnabled] = useState(true);
   const { destinationLabel, stepIndex, steps } = vm.journey;
+  const walking = useWalking(vm.step, `${vm.journey.start.id}|${destinationLabel}|${vm.journey.mode}|${stepIndex}`);
 
   if (!vm.canGuide || !vm.step) {
     return <RouteError journey={vm.journey} returnPath="/route" />;
@@ -180,6 +182,13 @@ export default function GuideScreen() {
       narrationAction={narrationAction} />;
   }
 
+  let walkingMessage = '센서 데이터를 확인하는 중이에요.';
+  if (walking.status === 'walking') {
+    walkingMessage = `추정 이동 ${Math.round(walking.meters)}m · 이 구간 약 ${Math.max(0, Math.ceil(walking.total - walking.meters))}m 남음`;
+  } else if (walking.status === 'unavailable') {
+    walkingMessage = '동작 센서를 사용할 수 없어요. 현장 지점을 확인하며 진행해 주세요.';
+  }
+
   return (
     <>
       <AppBar
@@ -192,6 +201,8 @@ export default function GuideScreen() {
         {...vm.mapLayers}
         floor={step.floor}
         stepPoint={vm.stepPoint}
+        currentPoint={walking.point ? { point: walking.point, floor: step.floor } : undefined}
+        walked={walking.walked}
         focus={vm.focus}
         focusInsets={{ top: 110, bottom: 48, left: 24, right: 24 }}
         showFloorControl={false}
@@ -209,6 +220,12 @@ export default function GuideScreen() {
       <ScreenBody variant="panel" className="rounded-t-xl border-t border-line bg-surface pt-4">
         <OptionGroup label="이동 옵션" options={modeOptions(vm.journey, '/guide')}
           value={vm.journey.mode} />
+        <p className="mt-2 text-note text-ink-sub" aria-live="polite">
+          {walkingMessage}
+        </p>
+        {walking.status === 'walking' && walking.meters >= walking.total && (
+          <p className="text-note text-ink-sub">예상 확인 지점에 왔어요. 시설과 표지판을 확인해 주세요.</p>
+        )}
         <p className="text-note text-ink-sub">
           {step.kind === 'arrive' ? '마지막 확인 지점' : '다음 확인 지점'}
         </p>
