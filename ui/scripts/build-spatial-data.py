@@ -115,6 +115,10 @@ def floor_areas(floor_id):
         area_type = next((value for pattern, value in TYPES if re.match(pattern, suffix)), None)
         if area_type is None:
             continue
+        # ponytail: 1F-OUT2 is the drawn outdoor approach to exit 5; field verification may
+        # narrow this walkable area, so replace this exception with surveyed walkway geometry.
+        if identifier == '1F-OUT2':
+            area_type = 'WALKABLE_AREA'
         polygon = rectangle(element) if tag == 'rect' else path_polygon(element.get('d'))
         areas.append({
             'id': identifier, 'floor': floor_id, 'type': area_type, 'polygon': polygon,

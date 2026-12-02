@@ -14,6 +14,6 @@ describe('user skeleton graph validation', () => {
     const disabled = report.issues.filter((issue) => issue.code === 'DISABLED_EDGE')
       .map((issue) => issue.reference);
     expect(disabled).toEqual([]);
-    expect(report.enabledConnectorCount).toBe(8);
+    expect(report.enabledConnectorCount).toBe(9);
   });
 });

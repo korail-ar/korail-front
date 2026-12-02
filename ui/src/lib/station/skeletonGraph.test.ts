@@ -134,7 +134,8 @@ describe('vertical links on the user skeleton', () => {
     });
     expect(graph.verticalLinks.filter((link) => link.routingEnabled).map((link) => link.id).sort())
       .toEqual([
-        'VF-1F-2F-ANTIE-STAIRS', 'VF-1F-3F-ELEVATOR-B', 'VF-2F-3F-CENTRAL-STAIRS', 'VF-2F-3F-WEST-ESCALATOR', 'VF-2F-3F-WEST-STAIRS',
+        'VF-1F-2F-ANTIE-STAIRS', 'VF-1F-3F-EAST-LEFT-STAIRS', 'VF-1F-3F-ELEVATOR-B',
+        'VF-2F-3F-CENTRAL-STAIRS', 'VF-2F-3F-WEST-ESCALATOR', 'VF-2F-3F-WEST-STAIRS',
         'VF-3F-4F-ELEVATOR-D', 'VF-3F-4F-NORTH-STAIRS', 'VF-3F-4F-SOUTH-STAIRS',
       ]);
   });

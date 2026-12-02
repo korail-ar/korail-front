@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
 import AppBar from '@/components/AppBar/AppBar';
+import IconButton from '@/components/IconButton/IconButton';
 import StationMap from '@/components/StationMap/StationMap';
 import OptionGroup from '@/components/JourneyOptions/JourneyOptions';
 import { buttonClassNames } from '@/components/Button/Button';
@@ -17,9 +18,9 @@ import withJosa from '@/lib/station/josa';
 import { modeOptions } from '@/lib/station/journeyOptions';
 import useGuideViewModel from '@/view-models/useGuideViewModel';
 
-function StepNarration({ text }: { text: string }) {
+function StepNarration({ text, enabled }: { text: string; enabled: boolean }) {
   useEffect(() => {
-    if (!('speechSynthesis' in window)) return undefined;
+    if (!enabled || !('speechSynthesis' in window)) return undefined;
     const speech = window.speechSynthesis;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'ko-KR';
@@ -48,13 +49,17 @@ function StepNarration({ text }: { text: string }) {
       speech.removeEventListener('voiceschanged', speak);
       speech.cancel();
     };
-  }, [text]);
+  }, [text, enabled]);
 
   return null;
 }
 
 /** W09 · 경로 중간의 층 이동(계단·에스컬레이터·엘리베이터) */
-function TransferView({ vm }: { vm: ReturnType<typeof useGuideViewModel> }) {
+function TransferView({ vm, narrationEnabled, narrationAction }: {
+  vm: ReturnType<typeof useGuideViewModel>;
+  narrationEnabled: boolean;
+  narrationAction: ReactNode;
+}) {
   const { destinationLabel, stepIndex, steps } = vm.journey;
   const { step } = vm;
   const { transfer } = step;
@@ -67,6 +72,7 @@ function TransferView({ vm }: { vm: ReturnType<typeof useGuideViewModel> }) {
       <AppBar
         title={`${destinationLabel}까지 · ${stepIndex + 1} / ${steps.length}`}
         backHref={vm.backHref}
+        action={narrationAction}
       />
       <StationMap
         fill
@@ -81,7 +87,7 @@ function TransferView({ vm }: { vm: ReturnType<typeof useGuideViewModel> }) {
         <Tag label={step.sub} variant="info" className="mt-5 self-start bg-transparent" />
         <h2 className="mt-4 text-title text-ink">{`${withJosa(to, '으로')} 이동해 주세요`}</h2>
         <p className="mt-3 text-body text-ink-sub">{step.detail}</p>
-        <StepNarration text={step.detail} />
+        <StepNarration text={step.detail} enabled={narrationEnabled} />
         <p className="mt-4 rounded-md border border-line bg-surface px-3 py-3 text-note text-ink-sub">
           {`${from}에서 타고 ${to}에서 내린 뒤, 지도에서 ${to} 경로를 이어서 확인해요.`}
         </p>
@@ -97,15 +103,21 @@ function TransferView({ vm }: { vm: ReturnType<typeof useGuideViewModel> }) {
 }
 
 /** W09 · 층 이동이 필요할 때(승강장 경로의 마지막 단계) */
-function FloorChangeView({ vm }: { vm: ReturnType<typeof useGuideViewModel> }) {
+function FloorChangeView({ vm, narrationEnabled, narrationAction }: {
+  vm: ReturnType<typeof useGuideViewModel>;
+  narrationEnabled: boolean;
+  narrationAction: ReactNode;
+}) {
   const { destination, destinationLabel } = vm.journey;
   const { step } = vm;
-  if (step?.transfer) return <TransferView vm={vm} />;
+  if (step?.transfer) return <TransferView vm={vm} narrationEnabled={narrationEnabled}
+    narrationAction={narrationAction} />;
   const connector = destination?.name ?? '승강장 연결통로';
 
   return (
     <>
-      <AppBar title="층 이동이 필요해요" backHref={vm.floorBackHref} />
+      <AppBar title="층 이동이 필요해요" backHref={vm.floorBackHref}
+        action={narrationAction} />
       <StationMap
         fill
         routeByFloor={vm.mapLayers.routeByFloor}
@@ -131,6 +143,7 @@ function FloorChangeView({ vm }: { vm: ReturnType<typeof useGuideViewModel> }) {
         </p>
         <StepNarration
           text={`${connector}의 계단이나 에스컬레이터, 또는 승강기로 승강장에 내려가 주세요.`}
+          enabled={narrationEnabled}
         />
         <p className="mt-4 rounded-md border border-line bg-surface px-3 py-3 text-note whitespace-pre-line text-ink-sub">
           {'타는 곳 표지판을 확인한 뒤 계속해 주세요.\n승강기 C: 재확인 필요 · 경로 제외'}
@@ -146,15 +159,25 @@ function FloorChangeView({ vm }: { vm: ReturnType<typeof useGuideViewModel> }) {
 /** W07 · 지도 길안내 */
 export default function GuideScreen() {
   const vm = useGuideViewModel();
+  const [narrationEnabled, setNarrationEnabled] = useState(true);
   const { destinationLabel, stepIndex, steps } = vm.journey;
 
   if (!vm.canGuide || !vm.step) {
     return <RouteError journey={vm.journey} returnPath="/route" />;
   }
 
+  const narrationAction = (
+    <IconButton
+      icon={narrationEnabled ? 'megaphone' : 'megaphone-off'}
+      label={narrationEnabled ? '음성 안내 끄기' : '음성 안내 켜기'}
+      aria-pressed={narrationEnabled}
+      onClick={() => setNarrationEnabled((enabled) => !enabled)}
+    />
+  );
   const { step } = vm;
   if (step.kind === 'floor') {
-    return <FloorChangeView vm={vm} />;
+    return <FloorChangeView vm={vm} narrationEnabled={narrationEnabled}
+      narrationAction={narrationAction} />;
   }
 
   return (
@@ -162,6 +185,7 @@ export default function GuideScreen() {
       <AppBar
         title={`${destinationLabel}까지 · ${stepIndex + 1} / ${steps.length}`}
         backHref={vm.backHref}
+        action={narrationAction}
       />
       <StationMap
         fill
@@ -202,7 +226,7 @@ export default function GuideScreen() {
             <p className="text-note text-ink-sub">다음 구간이 화면 위쪽으로 정렬돼요.</p>
           </>
         )}
-        <StepNarration text={step.detail} />
+        <StepNarration text={step.detail} enabled={narrationEnabled} />
         <Link href={vm.next.href} className={cn(buttonClassNames('primary', true), 'mt-4')}>
           {step.kind === 'arrive' ? '도착했어요' : vm.next.label}
         </Link>

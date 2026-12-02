@@ -198,6 +198,34 @@
       "x": 963.667,
       "y": 1790.156,
       "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EXIT_W4",
+      "floor": 1,
+      "x": 870.0,
+      "y": 1869.0,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EAST_STAIR",
+      "floor": 1,
+      "x": 833.7,
+      "y": 205.4,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EXIT_E1",
+      "floor": 1,
+      "x": 849.4,
+      "y": 112.0,
+      "verification": "UNVERIFIED"
+    },
+    {
+      "id": "1F_EXIT_W5",
+      "floor": 1,
+      "x": 430.2,
+      "y": 1868.0,
+      "verification": "UNVERIFIED"
     }
   ],
   "edges": [
@@ -755,6 +783,98 @@
         [
           958.85,
           1790.156
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EXIT_W4_PATH",
+      "floor": 1,
+      "from": "1F_SK_N012",
+      "to": "1F_EXIT_W4",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          825.5,
+          1790.156
+        ],
+        [
+          870.0,
+          1790.156
+        ],
+        [
+          870.0,
+          1869.0
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EXIT_E1_PATH",
+      "floor": 1,
+      "from": "1F_EXIT_E1",
+      "to": "1F_EAST_STAIR",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          849.4,
+          112.0
+        ],
+        [
+          870.0,
+          112.0
+        ],
+        [
+          870.0,
+          220.0
+        ],
+        [
+          833.7,
+          220.0
+        ],
+        [
+          833.7,
+          205.4
+        ]
+      ],
+      "distanceM": null,
+      "verification": "UNVERIFIED",
+      "bidirectional": true
+    },
+    {
+      "id": "1F_EXIT_W5_PATH",
+      "floor": 1,
+      "from": "1F_EDIT_N_mx2x4j16_8wnr6",
+      "to": "1F_EXIT_W5",
+      "type": "SKELETON_CANDIDATE",
+      "geometry": [
+        [
+          576.524,
+          1790.156
+        ],
+        [
+          460.0,
+          1790.156
+        ],
+        [
+          460.0,
+          1731.692
+        ],
+        [
+          400.0,
+          1731.692
+        ],
+        [
+          400.0,
+          1868.0
+        ],
+        [
+          430.2,
+          1868.0
         ]
       ],
       "distanceM": null,

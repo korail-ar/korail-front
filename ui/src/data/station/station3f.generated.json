@@ -205,7 +205,7 @@
     {
       "id": "3F_SK_N035",
       "name": "",
-      "type": "approach",
+      "type": "corridor",
       "x": 1070.11,
       "y": 263.266
     },
@@ -658,6 +658,20 @@
       "y": 1179.018
     },
     {
+      "id": "3F_EXIT_W4",
+      "name": "4번 출구 안쪽",
+      "type": "approach",
+      "x": 1012.4,
+      "y": 1805.0
+    },
+    {
+      "id": "3F_EAST_STAIR",
+      "name": "동측 계단 입구",
+      "type": "approach",
+      "x": 1039.39,
+      "y": 251.16
+    },
+    {
       "id": "3F_LINK_J_3F-P40",
       "name": "",
       "type": "corridor",
@@ -684,6 +698,20 @@
       "type": "approach",
       "x": 1194.58,
       "y": 1623.99
+    },
+    {
+      "id": "3F_LINK_J_3F-I14",
+      "name": "",
+      "type": "corridor",
+      "x": 1012.4,
+      "y": 1748.495
+    },
+    {
+      "id": "3F_LINK_3F-I14",
+      "name": "",
+      "type": "approach",
+      "x": 1042.58,
+      "y": 1748.495
     }
   ],
   "edges": [
@@ -1252,6 +1280,12 @@
       "length": 28.1
     },
     {
+      "id": "3F_USER_EAST_STAIR_PATH",
+      "source": "3F_SK_N035",
+      "target": "3F_EAST_STAIR",
+      "length": 42.8
+    },
+    {
       "id": "3F_SK_E020__L1",
       "source": "3F_SK_N021",
       "target": "3F_LINK_J_3F-P40",
@@ -1286,6 +1320,24 @@
       "source": "3F_LINK_J_3F-P16",
       "target": "3F_LINK_3F-P16",
       "length": 124.5
+    },
+    {
+      "id": "3F_USER_EXIT_W4_PATH__L1",
+      "source": "3F_EDIT_N_mx1isq0n_oi23x",
+      "target": "3F_LINK_J_3F-I14",
+      "length": 181.0
+    },
+    {
+      "id": "3F_USER_EXIT_W4_PATH__L2",
+      "source": "3F_LINK_J_3F-I14",
+      "target": "3F_EXIT_W4",
+      "length": 56.5
+    },
+    {
+      "id": "3F_LINK_E_3F-I14",
+      "source": "3F_LINK_J_3F-I14",
+      "target": "3F_LINK_3F-I14",
+      "length": 30.2
     }
   ],
   "places": [
@@ -1336,7 +1388,7 @@
       "onMap": true,
       "x": 1036.4,
       "y": 285.8,
-      "routeNodeId": "3F_SK_N035",
+      "routeNodeId": "3F_SK_N021",
       "isApproximate": false,
       "floor": "3F"
     },
@@ -2060,7 +2112,6 @@
       "sourceName": "서광장・지하철 방향(4번 출구)",
       "category": "entrance",
       "aliases": [
-        "1번 출구",
         "서광장",
         "서문",
         "지하철",
@@ -2070,8 +2121,8 @@
       "onMap": true,
       "x": 1012.4,
       "y": 1825.0,
-      "routeNodeId": null,
-      "isApproximate": false,
+      "routeNodeId": "3F_EXIT_W4",
+      "isApproximate": true,
       "floor": "3F"
     },
     {
@@ -2131,7 +2182,7 @@
       "onMap": true,
       "x": 1050.4,
       "y": 1761.8,
-      "routeNodeId": null,
+      "routeNodeId": "3F_LINK_3F-I14",
       "isApproximate": false,
       "floor": "3F"
     },
@@ -2446,15 +2497,17 @@
       "sourceName": "4번 출구 (서광장)",
       "category": "entrance",
       "aliases": [
-        "1층"
+        "1층",
+        "지하철",
+        "도시철도"
       ],
       "nameStatus": "labeled",
       "floor": "1F",
       "onMap": true,
       "x": 870.0,
       "y": 1883.7,
-      "routeNodeId": null,
-      "isApproximate": false
+      "routeNodeId": "1F_EXIT_W4",
+      "isApproximate": true
     },
     {
       "id": 1012,
@@ -2469,8 +2522,8 @@
       "onMap": true,
       "x": 849.4,
       "y": 102.8,
-      "routeNodeId": null,
-      "isApproximate": false
+      "routeNodeId": "1F_EXIT_E1",
+      "isApproximate": true
     },
     {
       "id": 1013,
@@ -2597,7 +2650,7 @@
       "onMap": true,
       "x": 833.7,
       "y": 140.2,
-      "routeNodeId": null,
+      "routeNodeId": "1F_EAST_STAIR",
       "isApproximate": false
     },
     {
@@ -2629,7 +2682,7 @@
       "onMap": true,
       "x": 429.9,
       "y": 1781.0,
-      "routeNodeId": null,
+      "routeNodeId": "1F_LINK_1F-P25",
       "isApproximate": false
     },
     {
@@ -2645,7 +2698,7 @@
       "onMap": true,
       "x": 414.8,
       "y": 1802.0,
-      "routeNodeId": null,
+      "routeNodeId": "1F_LINK_1F-P25",
       "isApproximate": false
     },
     {
@@ -2661,7 +2714,7 @@
       "onMap": true,
       "x": 445.4,
       "y": 1802.0,
-      "routeNodeId": null,
+      "routeNodeId": "1F_LINK_1F-P25",
       "isApproximate": false
     },
     {
@@ -2677,8 +2730,8 @@
       "onMap": true,
       "x": 430.2,
       "y": 1888.0,
-      "routeNodeId": null,
-      "isApproximate": false
+      "routeNodeId": "1F_EXIT_W5",
+      "isApproximate": true
     },
     {
       "id": 2000,
@@ -2821,7 +2874,7 @@
       "onMap": true,
       "x": 154.8,
       "y": 414.3,
-      "routeNodeId": "2F_SK_N003",
+      "routeNodeId": "2F_EXIT_W5",
       "isApproximate": false
     },
     {
@@ -2837,7 +2890,7 @@
       "onMap": true,
       "x": 139.6,
       "y": 435.3,
-      "routeNodeId": "2F_SK_N003",
+      "routeNodeId": "2F_EXIT_W5",
       "isApproximate": false
     },
     {
@@ -2853,7 +2906,7 @@
       "onMap": true,
       "x": 170.3,
       "y": 393.3,
-      "routeNodeId": "2F_SK_N003",
+      "routeNodeId": "2F_EXIT_W5",
       "isApproximate": false
     },
     {
@@ -2869,8 +2922,8 @@
       "onMap": true,
       "x": 142.4,
       "y": 481.4,
-      "routeNodeId": null,
-      "isApproximate": false
+      "routeNodeId": "2F_EXIT_W5",
+      "isApproximate": true
     },
     {
       "id": 4000,

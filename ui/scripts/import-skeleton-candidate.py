@@ -429,6 +429,11 @@ def marker_group(floor, marker_id):
 
 def facility_entrance(floor, marker_id):
     """Existing entrance node(s) for a marker, or the reason none is confirmed."""
+    approach = EDITS.get('exitApproaches', {}).get(marker_id)
+    if approach:
+        if approach not in floor.nodes:
+            raise ValueError(f'{marker_id}: exit approach node {approach} is missing')
+        return [approach], None
     if marker_id in INACTIVE:
         return [], '운행하지 않는 승강장(사용자 그래프에 없음)'
     if marker_id in LABELLED_STUBS:
@@ -531,6 +536,9 @@ def main():
             reasons.append(f'층 격자 정렬 {aligned:.1f} 단위 불일치')
         if not legacy['routingEnabled']:
             reasons.append(f'기존 데이터에서 비활성(direction={legacy["direction"]})')
+        if link['id'] == 'VF-1F-2F-TMO-STAIRS':
+            # Outdoor exit 5 is estimated walkable; its adjacent stair is not field-verified.
+            reasons.append('TMO 옆 실외 계단은 현장 연결 미확인')
         up = int(fb[0]) > int(fa[0])
         times = link['transferTimeSeconds']
         link['from'] = {'sourceFloor': fa, 'sourceMarkerId': source_marker,
@@ -618,9 +626,12 @@ def main():
                 'kind': 'SHARED_ENTRANCE' if n in shared else 'APPROACH_POINT_NOT_VERIFIED_ENTRANCE',
             } for i, n in enumerate(nodes)],
         })
-        places.append({**place, 'floor': '3F', 'x': position[0] if position else None,
+        aliases = [alias for alias in place['aliases']
+                   if not (place['id'] == 47 and alias == '1번 출구')]
+        places.append({**place, 'aliases': aliases, 'floor': '3F', 'x': position[0] if position else None,
                        'y': position[1] if position else None, 'onMap': marker is not None,
-                       'routeNodeId': nodes[0] if nodes else None, 'isApproximate': False})
+                       'routeNodeId': nodes[0] if nodes else None,
+                       'isApproximate': marker_id in EDITS.get('exitApproaches', {})})
 
     # Other floors: every named marker on the revised plan becomes a searchable destination.
     for floor_name, base_id in OTHER_FLOOR_PLACE_BASE.items():
@@ -653,9 +664,13 @@ def main():
             })
             places.append({
                 'id': place_id, 'name': name, 'sourceName': web.get(marker_id, {}).get('name') or name,
-                'category': category, 'aliases': [f'{floor_name[0]}층'], 'nameStatus': 'labeled',
+                'category': category,
+                'aliases': [f'{floor_name[0]}층'] + (['지하철', '도시철도']
+                                               if marker_id == '1F-P12' else []),
+                'nameStatus': 'labeled',
                 'floor': floor_name, 'onMap': True, 'x': position[0], 'y': position[1],
-                'routeNodeId': nodes[0] if nodes else None, 'isApproximate': False,
+                'routeNodeId': nodes[0] if nodes else None,
+                'isApproximate': marker_id in EDITS.get('exitApproaches', {}),
             })
 
     # QR starts: nearest existing 3F node to the legacy start (no node is added).

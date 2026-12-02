@@ -90,6 +90,22 @@ describe('3층 그래프 데이터', () => {
     });
   });
 
+  it('평면도 안쪽의 출구 접근점과 동측 1·3층 계단까지 연결한다', () => {
+    [47, 1011, 1012, 1025, 2011].forEach((id) => {
+      const place = findPlace(id)!;
+      expect(place.routeNodeId, place.name).not.toBeNull();
+      expect(place.isApproximate).toBe(true);
+      const route = findRoute(START_POINTS[0].nodeId, place.routeNodeId!, place.floor);
+      expect(route, place.name).not.toBeNull();
+      expect(route?.floorPaths.at(-1)?.floor).toBe(place.floor);
+      expect(route?.nodeIds.at(-1)).toBe(place.routeNodeId);
+    });
+    const east = findPlace(1012)!;
+    const eastRoute = findRoute(START_POINTS[0].nodeId, east.routeNodeId!, east.floor)!;
+    expect(eastRoute.nodeIds).toContain('1F_EAST_STAIR');
+    expect(eastRoute.nodeIds.at(-1)).toBe('1F_EXIT_E1');
+  });
+
   it('모든 QR 출발 위치에서 위치를 아는 모든 시설까지 길이 있다', () => {
     const routable = STATION.places.filter((place) => place.routeNodeId
       && !UNREACHABLE_PLACE_IDS.has(place.id));
