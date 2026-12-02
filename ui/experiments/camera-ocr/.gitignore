@@ -1,0 +1,5 @@
+.clova-secret
+bin/
+node_modules/
+tests/e2e/shots/
+deploy/init-script.sh
