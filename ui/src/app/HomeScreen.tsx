@@ -2,7 +2,6 @@
 
 import AppBar from '@/components/AppBar/AppBar';
 import StationMap from '@/components/StationMap/StationMap';
-import StationMap3D from '@/components/StationMap3D/StationMap3D';
 import useHomeViewModel from '@/view-models/useHomeViewModel';
 
 import EntryLoading from './EntryLoading';
@@ -23,7 +22,11 @@ export default function HomeScreen() {
       <div className="relative flex min-h-0 flex-1 flex-col">
         {vm.view === '3d' ? (
           <div className="relative min-h-40 flex-1 basis-0 overflow-hidden bg-[#e2f6f2]">
-            <StationMap3D className="absolute inset-0" start={vm.startMarker} />
+            <iframe
+              src="/3d-reference.html?homeEmbed=1"
+              title="대전역 3D 층별 지도"
+              className="absolute inset-0 h-full w-full border-0"
+            />
           </div>
         ) : (
           <StationMap

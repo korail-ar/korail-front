@@ -288,6 +288,17 @@ function runRoute(){const a=pois[$('#from').value],b=pois[$('#to').value];const 
   cur='all';applyVis();const box=new T.Box3();routeG.children.forEach(m=>box.expandByObject(m));const c=box.getCenter(new T.Vector3()),s=box.getSize(new T.Vector3());
   fly(c,Math.max(s.x,s.z,s.y*2)*1.3+400,.85);hideCard()}
 $('#go').onclick=runRoute;$('#lift').onchange=()=>route&&runRoute();
+window.addEventListener('message',e=>{
+  if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='korail:route')return;
+  const path=e.data.path;
+  if(!Array.isArray(path)||path.length<2)return;
+  const points=path.filter(p=>FL.includes(p.f)&&Number.isFinite(p.x)&&Number.isFinite(p.y));
+  if(points.length<2)return;
+  route=points;drawRoute(points);cur='all';applyVis();
+  const box=new T.Box3();routeG.children.forEach(m=>box.expandByObject(m));
+  const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
+  fly(center,Math.max(size.x,size.z,size.y*2)*1.3+400,.85);
+});
 $('#swap').onclick=()=>{const t=$('#from').value;$('#from').value=$('#to').value;$('#to').value=t;if(route)runRoute()};
 $('#clr').onclick=()=>{routeG.clear();route=null;curve=null;$('#steps').innerHTML=''};
 // --- overlay projection with collision culling ---
