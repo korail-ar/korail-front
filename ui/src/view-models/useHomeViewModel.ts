@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
-import { FLOOR_PLANS, findNode } from '@/lib/station/data';
+import { FLOOR_PLANS } from '@/lib/station/data';
+import { navigationNode } from '@/lib/station/navigation';
 import type { MapPoint } from '@/lib/station/types';
 import useJourney from '@/lib/station/useJourney';
 
@@ -62,8 +63,7 @@ export default function useHomeViewModel() {
   const { start, href } = useJourney();
   const phase = useEntryPhase(start.id);
   const [view, setView] = useState<'3d' | '2d'>('3d');
-  const startNode = findNode(start.nodeId);
-  const startPoint: MapPoint | null = startNode ? [startNode.x, startNode.y] : null;
+  const startPoint: MapPoint | null = navigationNode(`${start.floor ?? '3F'}:${start.nodeId}`)?.point ?? null;
   const startMarker = startPoint ? { point: startPoint, label: 'QR 출발점' } : undefined;
 
   return {

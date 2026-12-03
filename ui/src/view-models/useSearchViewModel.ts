@@ -48,7 +48,8 @@ export default function useSearchViewModel() {
     results = searchPlaces(query);
   }
   const describe = (place: StationPlace) => {
-    const route = place.routeNodeId ? findRoute(start.nodeId, place.routeNodeId, place.floor) : null;
+    const route = place.routeNodeId
+      ? findRoute(start.nodeId, place.routeNodeId, place.floor, 'NORMAL', start.floor) : null;
     return `${FLOOR_LABELS[place.floor]} · ${route ? `약 ${route.minutes}분` : '위치 확인 필요'}`;
   };
 

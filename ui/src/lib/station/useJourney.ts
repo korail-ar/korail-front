@@ -97,7 +97,7 @@ export default function useJourney(): Journey {
     const platformNumber = findPlatform(params.get('platform'))?.number;
     const route = destination?.routeNodeId
       ? findRoute(start.nodeId, destination.routeNodeId, destination.floor,
-        mode === 'accessible' ? 'ACCESSIBLE' : 'NORMAL')
+        mode === 'accessible' ? 'ACCESSIBLE' : 'NORMAL', start.floor)
       : null;
     const steps =
       route && destination
