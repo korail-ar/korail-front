@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 
 import type { StationMapProps } from '@/components/StationMap/StationMap';
 import cn from '@/lib/cn';
-import { routeFloorPolylines } from '@/lib/station/floorCoordinates';
+import { toHtml3DRoute } from '@/lib/station/floorCoordinates';
 import type { NavigationRoute } from '@/lib/station/navigation';
 
 interface JourneyMapProps extends StationMapProps {
@@ -11,13 +11,13 @@ interface JourneyMapProps extends StationMapProps {
 
 /** Show the selected route on the same 3D scene used on the home screen. */
 export default function JourneyMap({ navigation, ...mapProps }: JourneyMapProps) {
-  const { overlay, fill, className } = mapProps;
+  const { overlay, fill, className, start, destination } = mapProps;
   const frame = useRef<HTMLIFrameElement>(null);
   const sendRoute = useCallback(() => {
-    const path = routeFloorPolylines(navigation).flatMap(({ floor, stationPoints }) =>
-      stationPoints.map(([x, y]) => ({ f: floor, x, y })));
-    frame.current?.contentWindow?.postMessage({ type: 'korail:route', path }, window.location.origin);
-  }, [navigation]);
+    const route = navigation && start && destination
+      ? toHtml3DRoute(navigation, start.label, destination.label) : null;
+    frame.current?.contentWindow?.postMessage({ type: 'korail:route', route }, window.location.origin);
+  }, [navigation, start, destination]);
 
   useEffect(sendRoute, [sendRoute]);
 
@@ -26,7 +26,7 @@ export default function JourneyMap({ navigation, ...mapProps }: JourneyMapProps)
       <iframe
         ref={frame}
         title="대전역 3D 경로 지도"
-        src="/3d-reference.html?homeEmbed=1"
+        src="/station-3d.html?embedded=1"
         onLoad={sendRoute}
         className="absolute inset-0 size-full border-0"
       />

@@ -23,7 +23,7 @@ export default function HomeScreen() {
         {vm.view === '3d' ? (
           <div className="relative min-h-40 flex-1 basis-0 overflow-hidden bg-[#e2f6f2]">
             <iframe
-              src="/3d-reference.html?homeEmbed=1"
+              src="/station-3d.html?embedded=1"
               title="대전역 3D 층별 지도"
               className="absolute inset-0 h-full w-full border-0"
             />
