@@ -162,7 +162,7 @@ export default function GuideScreen() {
   const vm = useGuideViewModel();
   const [narrationEnabled, setNarrationEnabled] = useState(true);
   const { destinationLabel, stepIndex, steps } = vm.journey;
-  const walking = useWalking(vm.step, `${vm.journey.start.id}|${destinationLabel}|${vm.journey.mode}|${stepIndex}`);
+  const walking = useWalking(vm.step, `${vm.journey.start?.id ?? ''}|${destinationLabel}|${vm.journey.mode}|${stepIndex}`);
 
   if (!vm.canGuide || !vm.step) {
     return <RouteError journey={vm.journey} returnPath="/route" />;

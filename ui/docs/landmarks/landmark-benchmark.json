@@ -1,0 +1,18 @@
+{
+  "evaluation": "alternate frames excluded from the 31-image gallery",
+  "galleryImages": 30,
+  "testFrames": 76,
+  "firstRecognitionMsIncludingGalleryLoad": 569.8,
+  "averageMs": 23.5,
+  "p50Ms": 23.0,
+  "p95Ms": 27.4,
+  "maxMs": 30.9,
+  "captureGroupTop1Accuracy": 0.8421,
+  "highConfidenceCount": 62,
+  "falseHighConfidenceCount": 0,
+  "falseHighConfidenceRate": 0.0,
+  "ocrApiCallsHybridWithUnverifiedLocations": 76,
+  "ocrApiCallsOcrOnly": 76,
+  "locationAccuracy": null,
+  "note": "All 106 photos remain unverified for physical floor/node mapping. Browser timing requires device testing."
+}

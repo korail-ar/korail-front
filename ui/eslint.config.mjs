@@ -16,7 +16,7 @@ const GITIGNORE_PATH = path.join(PROJECT_ROOT, '.gitignore');
 // 둘을 같이 쓰면 react·jsx-a11y·import 플러그인이 중복 등록되어 충돌한다.
 export default defineConfig([
   includeIgnoreFile(GITIGNORE_PATH),
-  globalIgnores(['.next/**', 'out/**', 'storybook-static/**', 'next-env.d.ts']),
+  globalIgnores(['.next/**', 'out/**', 'storybook-static/**', 'next-env.d.ts', 'public/vendor/**']),
 
   // JavaScript + Airbnb base
   { name: 'js/config', ...js.configs.recommended },

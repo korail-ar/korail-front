@@ -1,0 +1,1874 @@
+{
+  "schemaVersion": 1,
+  "format": "little-endian [uint16 x, uint16 y, uint8 descriptor[32]]",
+  "recordBytes": 36,
+  "images": [
+    {
+      "sha256": "034c45f79c63a3f30a06c13c903120d789db341ba185349ab351bec2d753f451",
+      "files": [
+        "alternate/KakaoTalk_20261203_210057329/frame_00006.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210057329",
+      "width": 540,
+      "height": 960,
+      "offset": 0,
+      "count": 600
+    },
+    {
+      "sha256": "07dc537437366da0d705afacb1fc54f18493f1b39b42ce18bd8a8d1e45bcf87b",
+      "files": [
+        "alternate/KakaoTalk_20261203_210035784/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210035784",
+      "width": 540,
+      "height": 960,
+      "offset": 21600,
+      "count": 600
+    },
+    {
+      "sha256": "095bda98253ecf81b516557110235089a0ab260d9b44ac1f8cc74cf65a975c98",
+      "files": [
+        "alternate/KakaoTalk_20261203_210040155/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210040155",
+      "width": 540,
+      "height": 960,
+      "offset": 43200,
+      "count": 600
+    },
+    {
+      "sha256": "098976cc4322b857f7ba25541edd665820964b49524e4c48447ff47542aab861",
+      "files": [
+        "alternate/KakaoTalk_20261203_210057329/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210057329",
+      "width": 540,
+      "height": 960,
+      "offset": 64800,
+      "count": 600
+    },
+    {
+      "sha256": "0a36d14519e69f12321d5bf6be4fccae870b1231fbb09298d514e45b4e615861",
+      "files": [
+        "alternate/KakaoTalk_20261203_210057329/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210057329",
+      "width": 540,
+      "height": 960,
+      "offset": 86400,
+      "count": 600
+    },
+    {
+      "sha256": "0ea776cbda01214b2b82110bd43817308f96a1ea3b5b1925ce07c0d5f0d64a01",
+      "files": [
+        "alternate/KakaoTalk_20261203_210213225/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210213225",
+      "width": 540,
+      "height": 960,
+      "offset": 108000,
+      "count": 600
+    },
+    {
+      "sha256": "11f1aad0c2c4f7eaaf71f0fdd1b1a7e3b9683757a4d253c4a1ddecfb4f459306",
+      "files": [
+        "alternate/KakaoTalk_20261203_210217182/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210217182",
+      "width": 540,
+      "height": 960,
+      "offset": 129600,
+      "count": 600
+    },
+    {
+      "sha256": "167c390b845e10012eae826c012532829b39adab3c7a723f9df65f358c041ecc",
+      "files": [
+        "primary/KakaoTalk_20261203_210217182/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210217182",
+      "width": 540,
+      "height": 960,
+      "offset": 151200,
+      "count": 600
+    },
+    {
+      "sha256": "1770d65898f2b05b4c493e2a1e9e0a4205010b403dba81f7026e82175c2125d3",
+      "files": [
+        "primary/KakaoTalk_20261203_210028534/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210028534",
+      "width": 540,
+      "height": 960,
+      "offset": 172800,
+      "count": 600
+    },
+    {
+      "sha256": "17eeb830a01b56c5776519acdc15b04496297e0dcd7a84101bdb9d0376421038",
+      "files": [
+        "alternate/KakaoTalk_20261203_210210105/frame_00006.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210210105",
+      "width": 540,
+      "height": 960,
+      "offset": 194400,
+      "count": 600
+    },
+    {
+      "sha256": "18b8b0b9e373e85447bc8e70528879d8c977a6d6c0a8bbc658769a4f2a1b9b2f",
+      "files": [
+        "alternate/KakaoTalk_20261203_210023740/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210023740",
+      "width": 540,
+      "height": 960,
+      "offset": 216000,
+      "count": 600
+    },
+    {
+      "sha256": "1b6a6164684f1cf4adba25889c5f57fbe75c59f2af699a58c354581547cef10e",
+      "files": [
+        "alternate/KakaoTalk_20261203_210153347/frame_00008.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210153347",
+      "width": 540,
+      "height": 960,
+      "offset": 237600,
+      "count": 600
+    },
+    {
+      "sha256": "1ceb3d49a7eb0ae103a9c12a11655006bd601c117331ad968644aba87f3c15db",
+      "files": [
+        "alternate/KakaoTalk_20261203_210014131/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210014131",
+      "width": 540,
+      "height": 960,
+      "offset": 259200,
+      "count": 600
+    },
+    {
+      "sha256": "225eb6c2609999819acb6dd51ed2a6eaa231483ea8415107515ae6b4d7edab3c",
+      "files": [
+        "alternate/KakaoTalk_20261203_210016735/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210016735",
+      "width": 540,
+      "height": 960,
+      "offset": 280800,
+      "count": 600
+    },
+    {
+      "sha256": "23a087ce29c83f23b1c96827505e5d09a49a3b3954e4be8dd678d8dd80158f4d",
+      "files": [
+        "primary/KakaoTalk_20261203_210043831/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210043831",
+      "width": 540,
+      "height": 960,
+      "offset": 302400,
+      "count": 600
+    },
+    {
+      "sha256": "24bdad12cb8dad862039e439fa0b59a2d6cb704b05316c517866cd9426f7db0c",
+      "files": [
+        "alternate/KakaoTalk_20261203_210225944/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210225944",
+      "width": 540,
+      "height": 960,
+      "offset": 324000,
+      "count": 600
+    },
+    {
+      "sha256": "255098c60434ec2e4714ce80f6154121b99b518cb15bb1d9fcf26f329636d381",
+      "files": [
+        "alternate/KakaoTalk_20261203_210139436/frame_00007.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210139436",
+      "width": 540,
+      "height": 960,
+      "offset": 345600,
+      "count": 600
+    },
+    {
+      "sha256": "267c6bccbe120569e8977941d6c573ac9a3297242f65f07346bd9ec1721b317a",
+      "files": [
+        "alternate/KakaoTalk_20261203_210035784/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210035784",
+      "width": 540,
+      "height": 960,
+      "offset": 367200,
+      "count": 600
+    },
+    {
+      "sha256": "2843a0a3d6af429016ccfa924779f76b890ad4cd2d328a1b4d3d1906a794d230",
+      "files": [
+        "primary/KakaoTalk_20261203_210244027/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210244027",
+      "width": 540,
+      "height": 960,
+      "offset": 388800,
+      "count": 600
+    },
+    {
+      "sha256": "285f1b2cc483b9f13547acda6eecdf7b0470a1d1ef9c44c70a37821ed0173a20",
+      "files": [
+        "alternate/KakaoTalk_20261203_210054116/frame_00006.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210054116",
+      "width": 540,
+      "height": 960,
+      "offset": 410400,
+      "count": 600
+    },
+    {
+      "sha256": "28755d9035f8a02b52762b3dc5cd9d3f127e37c6a20c1f7372dc5f50c47f8cb7",
+      "files": [
+        "alternate/KakaoTalk_20261203_210221581/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210221581",
+      "width": 540,
+      "height": 960,
+      "offset": 432000,
+      "count": 600
+    },
+    {
+      "sha256": "2f9bb857affa657f681573ed3b542f53e966852ed884a7326d0068e5296ff452",
+      "files": [
+        "alternate/KakaoTalk_20261203_210134444/frame_00007.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210134444",
+      "width": 540,
+      "height": 960,
+      "offset": 453600,
+      "count": 600
+    },
+    {
+      "sha256": "32dcee3f90313c56d73ff9e864e7b3256970b66fb683fd268a59c6670b1a372f",
+      "files": [
+        "primary/KakaoTalk_20261203_210057329/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210057329",
+      "width": 540,
+      "height": 960,
+      "offset": 475200,
+      "count": 600
+    },
+    {
+      "sha256": "37bcb83176339a5465312be2f84435ce13925ff20c08dd2e33b401f34e8f4853",
+      "files": [
+        "alternate/KakaoTalk_20261203_210139436/frame_00015.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210139436",
+      "width": 540,
+      "height": 960,
+      "offset": 496800,
+      "count": 600
+    },
+    {
+      "sha256": "3868babeeac3bf8b215b9b942ecaca230817e0dd737da1fbf20135355953bbd0",
+      "files": [
+        "alternate/KakaoTalk_20261203_210146462/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210146462",
+      "width": 540,
+      "height": 960,
+      "offset": 518400,
+      "count": 600
+    },
+    {
+      "sha256": "3889170a9c640e5dd4f967d33c144ece4445a55e3676fe4496ce35796a360c37",
+      "files": [
+        "alternate/KakaoTalk_20261203_210134444/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210134444",
+      "width": 540,
+      "height": 960,
+      "offset": 540000,
+      "count": 600
+    },
+    {
+      "sha256": "3b52011e92cb615eec0e9afa86572e74bf6ba39ac0c455f7150d01edefe1e9df",
+      "files": [
+        "alternate/KakaoTalk_20261203_210244027/frame_00004.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210244027",
+      "width": 540,
+      "height": 960,
+      "offset": 561600,
+      "count": 600
+    },
+    {
+      "sha256": "436255f8d5448d738b725fb40d58c1051ee50032328b4f2820f16e2c578d47d1",
+      "files": [
+        "primary/KakaoTalk_20261203_210139436/frame_00021.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210139436",
+      "width": 540,
+      "height": 960,
+      "offset": 583200,
+      "count": 600
+    },
+    {
+      "sha256": "445c855bec73e8b3aad320dbae290675426a0cd738e78570a25f569184e12cf9",
+      "files": [
+        "alternate/KakaoTalk_20261203_210234023/frame_00007.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210234023",
+      "width": 540,
+      "height": 960,
+      "offset": 604800,
+      "count": 600
+    },
+    {
+      "sha256": "4614066b5ec5d91e8968842a749277bd99ba2c58e6ea53e7391d9bb48e45dddf",
+      "files": [
+        "alternate/KakaoTalk_20261203_210054116/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210054116",
+      "width": 540,
+      "height": 960,
+      "offset": 626400,
+      "count": 600
+    },
+    {
+      "sha256": "485d7baee35cff112bffb6baf322effa1342af5110a4684889a6f9ba1ac15249",
+      "files": [
+        "alternate/KakaoTalk_20261203_210217182/frame_00016.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210217182",
+      "width": 540,
+      "height": 960,
+      "offset": 648000,
+      "count": 600
+    },
+    {
+      "sha256": "4efb068d3f9ba89207e031fa6c0238392afa28d164264df51409cb8712a4a857",
+      "files": [
+        "primary/KakaoTalk_20261203_210225944/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210225944",
+      "width": 540,
+      "height": 960,
+      "offset": 669600,
+      "count": 600
+    },
+    {
+      "sha256": "5157a9d9416ec9d3984ee3f78fe69efe75ed731c35da7ed4c424ff81e1ef2296",
+      "files": [
+        "primary/KakaoTalk_20261203_210247555/frame_00004.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210247555",
+      "width": 540,
+      "height": 960,
+      "offset": 691200,
+      "count": 600
+    },
+    {
+      "sha256": "52376be73a68db89b4d964b70d32d67ced8e68fe1226c5e6ac7be48d092a23eb",
+      "files": [
+        "alternate/KakaoTalk_20261203_210043831/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210043831",
+      "width": 540,
+      "height": 960,
+      "offset": 712800,
+      "count": 600
+    },
+    {
+      "sha256": "54716e8ff87cc191f9ea32a81cc2b9611e481d2b5c731e13417fb710a0e0808a",
+      "files": [
+        "alternate/KakaoTalk_20261203_210153347/frame_00017.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210153347",
+      "width": 540,
+      "height": 960,
+      "offset": 734400,
+      "count": 600
+    },
+    {
+      "sha256": "5534267b4fc9249ebefb1fd04bd157470c9bcf5aef98de77231e41176060e32f",
+      "files": [
+        "alternate/KakaoTalk_20261203_210217182/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210217182",
+      "width": 540,
+      "height": 960,
+      "offset": 756000,
+      "count": 600
+    },
+    {
+      "sha256": "57e3710a5a52414ec3bfe3d6354490eb7181713a42189219c590c374215fd725",
+      "files": [
+        "alternate/KakaoTalk_20261203_210139436/frame_00019.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210139436",
+      "width": 540,
+      "height": 960,
+      "offset": 777600,
+      "count": 600
+    },
+    {
+      "sha256": "586fe55fb4e85fb45c4cfc6aafc9c86b41c503364c9c8fc78f1940bbd0ea2f16",
+      "files": [
+        "primary/KakaoTalk_20261203_210048261/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210048261",
+      "width": 540,
+      "height": 960,
+      "offset": 799200,
+      "count": 600
+    },
+    {
+      "sha256": "58dbf5a5d7281c4b5b74fe2bc4f60c22aa135725e6fb201a0a40c040fe4bd232",
+      "files": [
+        "primary/KakaoTalk_20261203_210146462/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210146462",
+      "width": 540,
+      "height": 960,
+      "offset": 820800,
+      "count": 600
+    },
+    {
+      "sha256": "5acc19148966f35f6ad01d4b073f3845b84aaa09d1149d8df143f0a06abfafe5",
+      "files": [
+        "primary/KakaoTalk_20261203_210014131/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210014131",
+      "width": 540,
+      "height": 960,
+      "offset": 842400,
+      "count": 600
+    },
+    {
+      "sha256": "618defa12ef492d760e7408d73b66fb79ed3a795dea33cbe657becf3ba88c104",
+      "files": [
+        "alternate/KakaoTalk_20261203_210019434/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210019434",
+      "width": 540,
+      "height": 960,
+      "offset": 864000,
+      "count": 600
+    },
+    {
+      "sha256": "6426d87ef75332b3ea9e90d2d95af16978e072c4ffcd0ad482935e172b568001",
+      "files": [
+        "primary/KakaoTalk_20261203_210023740/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210023740",
+      "width": 540,
+      "height": 960,
+      "offset": 885600,
+      "count": 600
+    },
+    {
+      "sha256": "68c303667605a0ae924c551fa38fb33bad8c1337970aa0d882aa24ae621a09df",
+      "files": [
+        "alternate/KakaoTalk_20261203_210210105/frame_00008.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210210105",
+      "width": 540,
+      "height": 960,
+      "offset": 907200,
+      "count": 600
+    },
+    {
+      "sha256": "6f0970558a3494866673c9f529b393f4d702cd45395aaf6299ad13ddab5b6525",
+      "files": [
+        "primary/KakaoTalk_20261203_210040155/frame_00006.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210040155",
+      "width": 540,
+      "height": 960,
+      "offset": 928800,
+      "count": 600
+    },
+    {
+      "sha256": "7168d4f1d96e2063867eb06946ee1856ae6021f0c5e53196a9f168a85033d2c2",
+      "files": [
+        "alternate/KakaoTalk_20261203_210247555/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210247555",
+      "width": 540,
+      "height": 960,
+      "offset": 950400,
+      "count": 600
+    },
+    {
+      "sha256": "728c8cbe95cbea021e1273b4a063b0e7bb3344cfcea51cf99783b33456ebc5c1",
+      "files": [
+        "alternate/KakaoTalk_20261203_210202905/frame_00021.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210202905",
+      "width": 540,
+      "height": 960,
+      "offset": 972000,
+      "count": 600
+    },
+    {
+      "sha256": "749fcbba1f62947262c4cd9cd825b3f5f5e8d372fc434cda31f5393e56c6874b",
+      "files": [
+        "alternate/KakaoTalk_20261203_210048261/frame_00008.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210048261",
+      "width": 540,
+      "height": 960,
+      "offset": 993600,
+      "count": 600
+    },
+    {
+      "sha256": "7b9da6d7f707469c506f44fcda1119d592d0956d3ccf07cd6763cc3098ff35d3",
+      "files": [
+        "alternate/KakaoTalk_20261203_210035784/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210035784",
+      "width": 540,
+      "height": 960,
+      "offset": 1015200,
+      "count": 600
+    },
+    {
+      "sha256": "7c62d7848f493ae2e7c23bc663f994aa694ff0c8a689d2613c249120162aa47e",
+      "files": [
+        "alternate/KakaoTalk_20261203_210202905/frame_00007.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210202905",
+      "width": 540,
+      "height": 960,
+      "offset": 1036800,
+      "count": 600
+    },
+    {
+      "sha256": "7edb85b63e3190a501986ce8a498f6e01c7b208f6aa8819dc57256baa5ca8eb7",
+      "files": [
+        "alternate/KakaoTalk_20261203_210202905/frame_00024.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210202905",
+      "width": 540,
+      "height": 960,
+      "offset": 1058400,
+      "count": 600
+    },
+    {
+      "sha256": "80554bbdbb817c885ed40eeeba7c49e662e5d082ab9f1be22bca27c0e3b1e067",
+      "files": [
+        "alternate/KakaoTalk_20261203_210153347/frame_00019.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210153347",
+      "width": 540,
+      "height": 960,
+      "offset": 1080000,
+      "count": 600
+    },
+    {
+      "sha256": "816869bef971bf4de9afda56c1a6fdb770f34c2592d44b83e0ab57ad5ec31173",
+      "files": [
+        "alternate/KakaoTalk_20261203_210217182/frame_00017.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210217182",
+      "width": 540,
+      "height": 960,
+      "offset": 1101600,
+      "count": 600
+    },
+    {
+      "sha256": "8196d0b9dc9d0b67e8f75baba83a8519fd029cceb362ff4d2ac4e8132f192d41",
+      "files": [
+        "alternate/KakaoTalk_20261203_210101615/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210101615",
+      "width": 540,
+      "height": 960,
+      "offset": 1123200,
+      "count": 600
+    },
+    {
+      "sha256": "85014a2e37bc4463d036177e7cd094a38f59181bd2d242784b7c28216436ad9d",
+      "files": [
+        "primary/KakaoTalk_20261203_210234023/frame_00008.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210234023",
+      "width": 540,
+      "height": 960,
+      "offset": 1144800,
+      "count": 600
+    },
+    {
+      "sha256": "8c093100d82c7be6a3ed1880881594288c9a699df4a801094c9e3915631beec0",
+      "files": [
+        "alternate/KakaoTalk_20261203_210146462/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210146462",
+      "width": 540,
+      "height": 960,
+      "offset": 1166400,
+      "count": 600
+    },
+    {
+      "sha256": "8f9365da1b82cf0cf0e50b718fee0558db205eb74653f2838c1bb707bd1bc2da",
+      "files": [
+        "primary/KakaoTalk_20261203_210019434/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210019434",
+      "width": 540,
+      "height": 960,
+      "offset": 1188000,
+      "count": 600
+    },
+    {
+      "sha256": "912e40792bc1964196713c184cf53a928d4a08f4b772f8a40abc41e40ccc4cae",
+      "files": [
+        "alternate/KakaoTalk_20261203_210134444/frame_00014.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210134444",
+      "width": 540,
+      "height": 960,
+      "offset": 1209600,
+      "count": 600
+    },
+    {
+      "sha256": "91d8f36cf05075e03308d26da933d18b8e4ac201aaf35959b4f42c8bf061d834",
+      "files": [
+        "alternate/KakaoTalk_20261203_210146462/frame_00006.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210146462",
+      "width": 540,
+      "height": 960,
+      "offset": 1231200,
+      "count": 600
+    },
+    {
+      "sha256": "922499d3a7f3f88aa8251f4770307236671b4a42a140109d801224eff122fc22",
+      "files": [
+        "alternate/KakaoTalk_20261203_210025903/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210025903",
+      "width": 540,
+      "height": 960,
+      "offset": 1252800,
+      "count": 600
+    },
+    {
+      "sha256": "93150e4cbb09dc8a54f4461796bd858b3248efb72018aee5d9ffc166f40e236d",
+      "files": [
+        "alternate/KakaoTalk_20261203_210210105/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210210105",
+      "width": 540,
+      "height": 960,
+      "offset": 1274400,
+      "count": 600
+    },
+    {
+      "sha256": "99859cdab889edb89a026d0d9c7236c6a09b7e12a2784c5123d90bd6cd3ca0e4",
+      "files": [
+        "alternate/KakaoTalk_20261203_210213225/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210213225",
+      "width": 540,
+      "height": 960,
+      "offset": 1296000,
+      "count": 600
+    },
+    {
+      "sha256": "9bb6261f28a5ea61ee0e64d735a4cfbb33886f419a8c5c628056cff2efc94d82",
+      "files": [
+        "alternate/KakaoTalk_20261203_210221581/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210221581",
+      "width": 540,
+      "height": 960,
+      "offset": 1317600,
+      "count": 600
+    },
+    {
+      "sha256": "9bf51e0f80cf5c79cdd05b3368570318c9df1cdf3b1435c9ea385cfc377247fb",
+      "files": [
+        "primary/KakaoTalk_20261203_210237240/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210237240",
+      "width": 540,
+      "height": 960,
+      "offset": 1339200,
+      "count": 600
+    },
+    {
+      "sha256": "9d6c37bd0b4ea0d9de246ca3ea09880fe6958801ce7acc3a6adb08afc4bea017",
+      "files": [
+        "primary/KakaoTalk_20261203_210101615/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210101615",
+      "width": 540,
+      "height": 960,
+      "offset": 1360800,
+      "count": 600
+    },
+    {
+      "sha256": "a17e323545636dea2b7857deb81d42b66c8e1a2b5f28f1bdfaf39fc3e6b9e28e",
+      "files": [
+        "alternate/KakaoTalk_20261203_210146462/frame_00004.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210146462",
+      "width": 540,
+      "height": 960,
+      "offset": 1382400,
+      "count": 600
+    },
+    {
+      "sha256": "a1a25dbb786d9c6bc88b1384d9629b054d4a0cd71883e7151fdb651c729f7951",
+      "files": [
+        "alternate/KakaoTalk_20261203_210035784/frame_00006.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210035784",
+      "width": 540,
+      "height": 960,
+      "offset": 1404000,
+      "count": 600
+    },
+    {
+      "sha256": "a3dced833a830fcfd8c0b081a545f76c03dfa41e1751310132b125ffab0d7f80",
+      "files": [
+        "alternate/KakaoTalk_20261203_210202905/frame_00022.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210202905",
+      "width": 540,
+      "height": 960,
+      "offset": 1425600,
+      "count": 600
+    },
+    {
+      "sha256": "a66e16fe615ef0e671a21057f4b5478dfd37dd4c610837b432372574ca18d50e",
+      "files": [
+        "alternate/KakaoTalk_20261203_210230195/frame_00016.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210230195",
+      "width": 540,
+      "height": 960,
+      "offset": 1447200,
+      "count": 600
+    },
+    {
+      "sha256": "a7364d10d9343afdbbaeb6e884db0c946fe8ae764642ff6e8ecfe17cd1f429fe",
+      "files": [
+        "alternate/KakaoTalk_20261203_210237240/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210237240",
+      "width": 540,
+      "height": 960,
+      "offset": 1468800,
+      "count": 600
+    },
+    {
+      "sha256": "a76bc00743bf0af9eda5e3ce42e53b153f62975fdfb0f72b8f10e0f7bda06cd6",
+      "files": [
+        "primary/KakaoTalk_20261203_210025903/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210025903",
+      "width": 540,
+      "height": 960,
+      "offset": 1490400,
+      "count": 600
+    },
+    {
+      "sha256": "a9a23a6394f371fba0a2e8eea10671caefbff58f1cb7eae7b6ea3b12d4360c31",
+      "files": [
+        "alternate/KakaoTalk_20261203_210054116/frame_00007.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210054116",
+      "width": 540,
+      "height": 960,
+      "offset": 1512000,
+      "count": 600
+    },
+    {
+      "sha256": "aa2933add2340a27d7ea5d2236a13a7c0fada1fc256997a26ce6a6520bd85750",
+      "files": [
+        "primary/KakaoTalk_20261203_210210105/frame_00009.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210210105",
+      "width": 540,
+      "height": 960,
+      "offset": 1533600,
+      "count": 600
+    },
+    {
+      "sha256": "acccc5393b9aa19ca081d5ed36eb907feff832d1dcf0fbfe0aa12d7c265490ae",
+      "files": [
+        "alternate/KakaoTalk_20261203_210230195/frame_00012.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210230195",
+      "width": 540,
+      "height": 960,
+      "offset": 1555200,
+      "count": 600
+    },
+    {
+      "sha256": "adadbc5ebf80f400a8b4a1d6632003b8804d9ef10d19cd6867a68480e8576353",
+      "files": [
+        "alternate/KakaoTalk_20261203_210048261/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210048261",
+      "width": 540,
+      "height": 960,
+      "offset": 1576800,
+      "count": 600
+    },
+    {
+      "sha256": "ae018be4a674c27707fefe05825157536d5701bd43a717212a3bf4d94059aa90",
+      "files": [
+        "alternate/KakaoTalk_20261203_210237240/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210237240",
+      "width": 540,
+      "height": 960,
+      "offset": 1598400,
+      "count": 600
+    },
+    {
+      "sha256": "ae150cd27bac6e531a44b6fe9130316bde6e9c86584cfcbced19b0ab011eff00",
+      "files": [
+        "primary/KakaoTalk_20261203_210021731/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210021731",
+      "width": 540,
+      "height": 960,
+      "offset": 1620000,
+      "count": 600
+    },
+    {
+      "sha256": "ae1e98acc5551e5420c5f8847ff781e8da20bcc0f252a81c913771b8fdff3573",
+      "files": [
+        "primary/KakaoTalk_20261203_210035784/frame_00004.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210035784",
+      "width": 540,
+      "height": 960,
+      "offset": 1641600,
+      "count": 600
+    },
+    {
+      "sha256": "b46c4f656f60c1bc61a9e15729c9512b804dfb38f5ffb702e2da503c6cf976d4",
+      "files": [
+        "alternate/KakaoTalk_20261203_210247555/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210247555",
+      "width": 540,
+      "height": 960,
+      "offset": 1663200,
+      "count": 600
+    },
+    {
+      "sha256": "b55047e26c0a536e872d21e633b81e8297ef4e402758a1323c1aa287f2fa7ddb",
+      "files": [
+        "primary/KakaoTalk_20261203_210213225/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210213225",
+      "width": 540,
+      "height": 960,
+      "offset": 1684800,
+      "count": 600
+    },
+    {
+      "sha256": "baaa71bf6048b28a69f022876187cb9631f0625719d0d82640fef5d152dee76c",
+      "files": [
+        "primary/KakaoTalk_20261203_210134444/frame_00006.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210134444",
+      "width": 540,
+      "height": 960,
+      "offset": 1706400,
+      "count": 600
+    },
+    {
+      "sha256": "bc410cd5b5926b8a9dfe6ec9a5392b10b1509e0b37565acad2e4a1e758e1054c",
+      "files": [
+        "alternate/KakaoTalk_20261203_210213225/frame_00004.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210213225",
+      "width": 540,
+      "height": 960,
+      "offset": 1728000,
+      "count": 600
+    },
+    {
+      "sha256": "c07f9402420d9d9d92542f6c531e39772d029fb033fbfa7d069a354b62c1fb35",
+      "files": [
+        "alternate/KakaoTalk_20261203_210054116/frame_00016.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210054116",
+      "width": 540,
+      "height": 960,
+      "offset": 1749600,
+      "count": 600
+    },
+    {
+      "sha256": "c1a4b8f1d58f14805cbed53069888d7a23d7fe097705399b1597b9b4026983e8",
+      "files": [
+        "alternate/KakaoTalk_20261203_210234023/frame_00012.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210234023",
+      "width": 540,
+      "height": 960,
+      "offset": 1771200,
+      "count": 600
+    },
+    {
+      "sha256": "c39b7650f65b485936b4702db968c77e0f2236ca3d366b9a96422575798fc29d",
+      "files": [
+        "alternate/KakaoTalk_20261203_210247555/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210247555",
+      "width": 540,
+      "height": 960,
+      "offset": 1792800,
+      "count": 600
+    },
+    {
+      "sha256": "c45d051cd5771f8c9f2a0542a058938ed2920de452f0f6a1e70bef759c9e59a9",
+      "files": [
+        "alternate/KakaoTalk_20261203_210230195/frame_00014.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210230195",
+      "width": 540,
+      "height": 960,
+      "offset": 1814400,
+      "count": 600
+    },
+    {
+      "sha256": "c75c26ed345ee4a907c008091be26b41ca8cf593a36bfdc85c05f8e4f45857de",
+      "files": [
+        "alternate/KakaoTalk_20261203_210221581/frame_00020.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210221581",
+      "width": 540,
+      "height": 960,
+      "offset": 1836000,
+      "count": 600
+    },
+    {
+      "sha256": "c8d36607a6b3cafbf6f45cef968201039af4f73899fec986b1d0ca100dacff8c",
+      "files": [
+        "primary/KakaoTalk_20261203_210230195/frame_00015.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210230195",
+      "width": 540,
+      "height": 960,
+      "offset": 1857600,
+      "count": 600
+    },
+    {
+      "sha256": "cdaf51a9c1d6099798d44a901c1302532e58f78572ba88e83a5d2e54ebb74641",
+      "files": [
+        "alternate/KakaoTalk_20261203_210134444/frame_00015.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210134444",
+      "width": 540,
+      "height": 960,
+      "offset": 1879200,
+      "count": 600
+    },
+    {
+      "sha256": "d1c441416b533f5b22b4b8a4aa52e4dfe09352e23941a2393bc161037e384fee",
+      "files": [
+        "alternate/KakaoTalk_20261203_210225944/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210225944",
+      "width": 540,
+      "height": 960,
+      "offset": 1900800,
+      "count": 600
+    },
+    {
+      "sha256": "d2fd8ade1ed49ec02daed71984434969d9fcb0e905404b5a00061f12abe40b70",
+      "files": [
+        "primary/KakaoTalk_20261203_210202905/frame_00023.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210202905",
+      "width": 540,
+      "height": 960,
+      "offset": 1922400,
+      "count": 600
+    },
+    {
+      "sha256": "e230247dd3f0ddacb62b8da311dd2938f15acb3baf2cae55bc54bee7944f2e91",
+      "files": [
+        "alternate/KakaoTalk_20261203_210237240/frame_00006.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210237240",
+      "width": 540,
+      "height": 960,
+      "offset": 1944000,
+      "count": 600
+    },
+    {
+      "sha256": "e23ba6a71b4a2d0fe4779d7a16d2c807d0c1bb2666de1106ce8726e0889efbf0",
+      "files": [
+        "alternate/KakaoTalk_20261203_210031641/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210031641",
+      "width": 540,
+      "height": 960,
+      "offset": 1965600,
+      "count": 600
+    },
+    {
+      "sha256": "e2856fa4e5703f55489ef390e6e27861f1f59a3d1eda1f22606962418e602c51",
+      "files": [
+        "alternate/KakaoTalk_20261203_210153347/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210153347",
+      "width": 540,
+      "height": 960,
+      "offset": 1987200,
+      "count": 600
+    },
+    {
+      "sha256": "e6e90b2655754f750ff1588acd993c61971d145d9c481483357206b402700e90",
+      "files": [
+        "primary/KakaoTalk_20261203_210153347/frame_00018.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210153347",
+      "width": 540,
+      "height": 960,
+      "offset": 2008800,
+      "count": 600
+    },
+    {
+      "sha256": "e8fc3b80927e371e27d7a0c23eca698650a616c9613dfb5d4f2bd915f0d172fa",
+      "files": [
+        "primary/KakaoTalk_20261203_210054116/frame_00014.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210054116",
+      "width": 540,
+      "height": 960,
+      "offset": 2030400,
+      "count": 600
+    },
+    {
+      "sha256": "e9c24d050aef227b9f15b1ce51f3de223ec4fa7d226c1bf0637898ea5fcbd146",
+      "files": [
+        "primary/KakaoTalk_20261203_210016735/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210016735",
+      "width": 540,
+      "height": 960,
+      "offset": 2052000,
+      "count": 600
+    },
+    {
+      "sha256": "ee9fdea61a57ee0e72502a05ec3d98543d87f1209a73fe8dc183c8a4532a27dd",
+      "files": [
+        "primary/KakaoTalk_20261203_210221581/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210221581",
+      "width": 540,
+      "height": 960,
+      "offset": 2073600,
+      "count": 600
+    },
+    {
+      "sha256": "efa3668c4bb518f737e11db947866c09cee044308c856c223bb8e6d0e65775aa",
+      "files": [
+        "alternate/KakaoTalk_20261203_210139436/frame_00003.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210139436",
+      "width": 540,
+      "height": 960,
+      "offset": 2095200,
+      "count": 600
+    },
+    {
+      "sha256": "f04b058a0e3339c35816041c6c12d540ee74f2f697645445f159200b7b878df2",
+      "files": [
+        "alternate/KakaoTalk_20261203_210021731/frame_00004.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210021731",
+      "width": 540,
+      "height": 960,
+      "offset": 2116800,
+      "count": 600
+    },
+    {
+      "sha256": "f0d4e22362a819c16a7b1a4062ebacb7113544f38fe2ac82e4ae3b6367032d07",
+      "files": [
+        "primary/KakaoTalk_20261203_210031641/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210031641",
+      "width": 540,
+      "height": 960,
+      "offset": 2138400,
+      "count": 600
+    },
+    {
+      "sha256": "f11bd00ce8cd88100b17d342549916d420432e55add608d12c0ff4c33bf07e39",
+      "files": [
+        "alternate/KakaoTalk_20261203_210221581/frame_00011.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210221581",
+      "width": 540,
+      "height": 960,
+      "offset": 2160000,
+      "count": 600
+    },
+    {
+      "sha256": "f2824096c4a604baef6657b29829ec0a086f328fad6eb4a8214dbed9f37e597a",
+      "files": [
+        "alternate/KakaoTalk_20261203_210244027/frame_00002.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210244027",
+      "width": 540,
+      "height": 960,
+      "offset": 2181600,
+      "count": 600
+    },
+    {
+      "sha256": "f3f9d2808820f4e380fc77606a7e28172fd10c169aef2dfd3aed31a610acdbda",
+      "files": [
+        "alternate/KakaoTalk_20261203_210101615/frame_00005.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210101615",
+      "width": 540,
+      "height": 960,
+      "offset": 2203200,
+      "count": 600
+    },
+    {
+      "sha256": "fa4832f8a4c410b21f4ddb21a639174befd4c70351f9c3a4992b637915b4b923",
+      "files": [
+        "alternate/KakaoTalk_20261203_210048261/frame_00011.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210048261",
+      "width": 540,
+      "height": 960,
+      "offset": 2224800,
+      "count": 600
+    },
+    {
+      "sha256": "faf3bda4eb28a718e06912e7693a94e3631032a5b502d4d680837329321ee0ea",
+      "files": [
+        "alternate/KakaoTalk_20261203_210043831/frame_00006.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": false,
+      "captureGroup": "KakaoTalk_20261203_210043831",
+      "width": 540,
+      "height": 960,
+      "offset": 2246400,
+      "count": 600
+    },
+    {
+      "sha256": "fdd6811e5b1bf1b69d9e65180cf2def825b895eab32a68aa9dfd143835e4f705",
+      "files": [
+        "alternate/KakaoTalk_20261203_210244027/frame_00001.jpg"
+      ],
+      "landmarkId": null,
+      "floor": null,
+      "nodeId": null,
+      "verificationStatus": "UNVERIFIED",
+      "ocrPriority": true,
+      "captureGroup": "KakaoTalk_20261203_210244027",
+      "width": 540,
+      "height": 960,
+      "offset": 2268000,
+      "count": 600
+    }
+  ],
+  "groups": {},
+  "captureGroups": {
+    "KakaoTalk_20261203_210057329": [
+      "034c45f79c63a3f30a06c13c903120d789db341ba185349ab351bec2d753f451",
+      "098976cc4322b857f7ba25541edd665820964b49524e4c48447ff47542aab861",
+      "0a36d14519e69f12321d5bf6be4fccae870b1231fbb09298d514e45b4e615861",
+      "32dcee3f90313c56d73ff9e864e7b3256970b66fb683fd268a59c6670b1a372f"
+    ],
+    "KakaoTalk_20261203_210035784": [
+      "07dc537437366da0d705afacb1fc54f18493f1b39b42ce18bd8a8d1e45bcf87b",
+      "267c6bccbe120569e8977941d6c573ac9a3297242f65f07346bd9ec1721b317a",
+      "7b9da6d7f707469c506f44fcda1119d592d0956d3ccf07cd6763cc3098ff35d3",
+      "a1a25dbb786d9c6bc88b1384d9629b054d4a0cd71883e7151fdb651c729f7951",
+      "ae1e98acc5551e5420c5f8847ff781e8da20bcc0f252a81c913771b8fdff3573"
+    ],
+    "KakaoTalk_20261203_210040155": [
+      "095bda98253ecf81b516557110235089a0ab260d9b44ac1f8cc74cf65a975c98",
+      "6f0970558a3494866673c9f529b393f4d702cd45395aaf6299ad13ddab5b6525"
+    ],
+    "KakaoTalk_20261203_210213225": [
+      "0ea776cbda01214b2b82110bd43817308f96a1ea3b5b1925ce07c0d5f0d64a01",
+      "99859cdab889edb89a026d0d9c7236c6a09b7e12a2784c5123d90bd6cd3ca0e4",
+      "b55047e26c0a536e872d21e633b81e8297ef4e402758a1323c1aa287f2fa7ddb",
+      "bc410cd5b5926b8a9dfe6ec9a5392b10b1509e0b37565acad2e4a1e758e1054c"
+    ],
+    "KakaoTalk_20261203_210217182": [
+      "11f1aad0c2c4f7eaaf71f0fdd1b1a7e3b9683757a4d253c4a1ddecfb4f459306",
+      "167c390b845e10012eae826c012532829b39adab3c7a723f9df65f358c041ecc",
+      "485d7baee35cff112bffb6baf322effa1342af5110a4684889a6f9ba1ac15249",
+      "5534267b4fc9249ebefb1fd04bd157470c9bcf5aef98de77231e41176060e32f",
+      "816869bef971bf4de9afda56c1a6fdb770f34c2592d44b83e0ab57ad5ec31173"
+    ],
+    "KakaoTalk_20261203_210028534": [
+      "1770d65898f2b05b4c493e2a1e9e0a4205010b403dba81f7026e82175c2125d3"
+    ],
+    "KakaoTalk_20261203_210210105": [
+      "17eeb830a01b56c5776519acdc15b04496297e0dcd7a84101bdb9d0376421038",
+      "68c303667605a0ae924c551fa38fb33bad8c1337970aa0d882aa24ae621a09df",
+      "93150e4cbb09dc8a54f4461796bd858b3248efb72018aee5d9ffc166f40e236d",
+      "aa2933add2340a27d7ea5d2236a13a7c0fada1fc256997a26ce6a6520bd85750"
+    ],
+    "KakaoTalk_20261203_210023740": [
+      "18b8b0b9e373e85447bc8e70528879d8c977a6d6c0a8bbc658769a4f2a1b9b2f",
+      "6426d87ef75332b3ea9e90d2d95af16978e072c4ffcd0ad482935e172b568001"
+    ],
+    "KakaoTalk_20261203_210153347": [
+      "1b6a6164684f1cf4adba25889c5f57fbe75c59f2af699a58c354581547cef10e",
+      "54716e8ff87cc191f9ea32a81cc2b9611e481d2b5c731e13417fb710a0e0808a",
+      "80554bbdbb817c885ed40eeeba7c49e662e5d082ab9f1be22bca27c0e3b1e067",
+      "e2856fa4e5703f55489ef390e6e27861f1f59a3d1eda1f22606962418e602c51",
+      "e6e90b2655754f750ff1588acd993c61971d145d9c481483357206b402700e90"
+    ],
+    "KakaoTalk_20261203_210014131": [
+      "1ceb3d49a7eb0ae103a9c12a11655006bd601c117331ad968644aba87f3c15db",
+      "5acc19148966f35f6ad01d4b073f3845b84aaa09d1149d8df143f0a06abfafe5"
+    ],
+    "KakaoTalk_20261203_210016735": [
+      "225eb6c2609999819acb6dd51ed2a6eaa231483ea8415107515ae6b4d7edab3c",
+      "e9c24d050aef227b9f15b1ce51f3de223ec4fa7d226c1bf0637898ea5fcbd146"
+    ],
+    "KakaoTalk_20261203_210043831": [
+      "23a087ce29c83f23b1c96827505e5d09a49a3b3954e4be8dd678d8dd80158f4d",
+      "52376be73a68db89b4d964b70d32d67ced8e68fe1226c5e6ac7be48d092a23eb",
+      "faf3bda4eb28a718e06912e7693a94e3631032a5b502d4d680837329321ee0ea"
+    ],
+    "KakaoTalk_20261203_210225944": [
+      "24bdad12cb8dad862039e439fa0b59a2d6cb704b05316c517866cd9426f7db0c",
+      "4efb068d3f9ba89207e031fa6c0238392afa28d164264df51409cb8712a4a857",
+      "d1c441416b533f5b22b4b8a4aa52e4dfe09352e23941a2393bc161037e384fee"
+    ],
+    "KakaoTalk_20261203_210139436": [
+      "255098c60434ec2e4714ce80f6154121b99b518cb15bb1d9fcf26f329636d381",
+      "37bcb83176339a5465312be2f84435ce13925ff20c08dd2e33b401f34e8f4853",
+      "436255f8d5448d738b725fb40d58c1051ee50032328b4f2820f16e2c578d47d1",
+      "57e3710a5a52414ec3bfe3d6354490eb7181713a42189219c590c374215fd725",
+      "efa3668c4bb518f737e11db947866c09cee044308c856c223bb8e6d0e65775aa"
+    ],
+    "KakaoTalk_20261203_210244027": [
+      "2843a0a3d6af429016ccfa924779f76b890ad4cd2d328a1b4d3d1906a794d230",
+      "3b52011e92cb615eec0e9afa86572e74bf6ba39ac0c455f7150d01edefe1e9df",
+      "f2824096c4a604baef6657b29829ec0a086f328fad6eb4a8214dbed9f37e597a",
+      "fdd6811e5b1bf1b69d9e65180cf2def825b895eab32a68aa9dfd143835e4f705"
+    ],
+    "KakaoTalk_20261203_210054116": [
+      "285f1b2cc483b9f13547acda6eecdf7b0470a1d1ef9c44c70a37821ed0173a20",
+      "4614066b5ec5d91e8968842a749277bd99ba2c58e6ea53e7391d9bb48e45dddf",
+      "a9a23a6394f371fba0a2e8eea10671caefbff58f1cb7eae7b6ea3b12d4360c31",
+      "c07f9402420d9d9d92542f6c531e39772d029fb033fbfa7d069a354b62c1fb35",
+      "e8fc3b80927e371e27d7a0c23eca698650a616c9613dfb5d4f2bd915f0d172fa"
+    ],
+    "KakaoTalk_20261203_210221581": [
+      "28755d9035f8a02b52762b3dc5cd9d3f127e37c6a20c1f7372dc5f50c47f8cb7",
+      "9bb6261f28a5ea61ee0e64d735a4cfbb33886f419a8c5c628056cff2efc94d82",
+      "c75c26ed345ee4a907c008091be26b41ca8cf593a36bfdc85c05f8e4f45857de",
+      "ee9fdea61a57ee0e72502a05ec3d98543d87f1209a73fe8dc183c8a4532a27dd",
+      "f11bd00ce8cd88100b17d342549916d420432e55add608d12c0ff4c33bf07e39"
+    ],
+    "KakaoTalk_20261203_210134444": [
+      "2f9bb857affa657f681573ed3b542f53e966852ed884a7326d0068e5296ff452",
+      "3889170a9c640e5dd4f967d33c144ece4445a55e3676fe4496ce35796a360c37",
+      "912e40792bc1964196713c184cf53a928d4a08f4b772f8a40abc41e40ccc4cae",
+      "baaa71bf6048b28a69f022876187cb9631f0625719d0d82640fef5d152dee76c",
+      "cdaf51a9c1d6099798d44a901c1302532e58f78572ba88e83a5d2e54ebb74641"
+    ],
+    "KakaoTalk_20261203_210146462": [
+      "3868babeeac3bf8b215b9b942ecaca230817e0dd737da1fbf20135355953bbd0",
+      "58dbf5a5d7281c4b5b74fe2bc4f60c22aa135725e6fb201a0a40c040fe4bd232",
+      "8c093100d82c7be6a3ed1880881594288c9a699df4a801094c9e3915631beec0",
+      "91d8f36cf05075e03308d26da933d18b8e4ac201aaf35959b4f42c8bf061d834",
+      "a17e323545636dea2b7857deb81d42b66c8e1a2b5f28f1bdfaf39fc3e6b9e28e"
+    ],
+    "KakaoTalk_20261203_210234023": [
+      "445c855bec73e8b3aad320dbae290675426a0cd738e78570a25f569184e12cf9",
+      "85014a2e37bc4463d036177e7cd094a38f59181bd2d242784b7c28216436ad9d",
+      "c1a4b8f1d58f14805cbed53069888d7a23d7fe097705399b1597b9b4026983e8"
+    ],
+    "KakaoTalk_20261203_210247555": [
+      "5157a9d9416ec9d3984ee3f78fe69efe75ed731c35da7ed4c424ff81e1ef2296",
+      "7168d4f1d96e2063867eb06946ee1856ae6021f0c5e53196a9f168a85033d2c2",
+      "b46c4f656f60c1bc61a9e15729c9512b804dfb38f5ffb702e2da503c6cf976d4",
+      "c39b7650f65b485936b4702db968c77e0f2236ca3d366b9a96422575798fc29d"
+    ],
+    "KakaoTalk_20261203_210048261": [
+      "586fe55fb4e85fb45c4cfc6aafc9c86b41c503364c9c8fc78f1940bbd0ea2f16",
+      "749fcbba1f62947262c4cd9cd825b3f5f5e8d372fc434cda31f5393e56c6874b",
+      "adadbc5ebf80f400a8b4a1d6632003b8804d9ef10d19cd6867a68480e8576353",
+      "fa4832f8a4c410b21f4ddb21a639174befd4c70351f9c3a4992b637915b4b923"
+    ],
+    "KakaoTalk_20261203_210019434": [
+      "618defa12ef492d760e7408d73b66fb79ed3a795dea33cbe657becf3ba88c104",
+      "8f9365da1b82cf0cf0e50b718fee0558db205eb74653f2838c1bb707bd1bc2da"
+    ],
+    "KakaoTalk_20261203_210202905": [
+      "728c8cbe95cbea021e1273b4a063b0e7bb3344cfcea51cf99783b33456ebc5c1",
+      "7c62d7848f493ae2e7c23bc663f994aa694ff0c8a689d2613c249120162aa47e",
+      "7edb85b63e3190a501986ce8a498f6e01c7b208f6aa8819dc57256baa5ca8eb7",
+      "a3dced833a830fcfd8c0b081a545f76c03dfa41e1751310132b125ffab0d7f80",
+      "d2fd8ade1ed49ec02daed71984434969d9fcb0e905404b5a00061f12abe40b70"
+    ],
+    "KakaoTalk_20261203_210101615": [
+      "8196d0b9dc9d0b67e8f75baba83a8519fd029cceb362ff4d2ac4e8132f192d41",
+      "9d6c37bd0b4ea0d9de246ca3ea09880fe6958801ce7acc3a6adb08afc4bea017",
+      "f3f9d2808820f4e380fc77606a7e28172fd10c169aef2dfd3aed31a610acdbda"
+    ],
+    "KakaoTalk_20261203_210025903": [
+      "922499d3a7f3f88aa8251f4770307236671b4a42a140109d801224eff122fc22",
+      "a76bc00743bf0af9eda5e3ce42e53b153f62975fdfb0f72b8f10e0f7bda06cd6"
+    ],
+    "KakaoTalk_20261203_210237240": [
+      "9bf51e0f80cf5c79cdd05b3368570318c9df1cdf3b1435c9ea385cfc377247fb",
+      "a7364d10d9343afdbbaeb6e884db0c946fe8ae764642ff6e8ecfe17cd1f429fe",
+      "ae018be4a674c27707fefe05825157536d5701bd43a717212a3bf4d94059aa90",
+      "e230247dd3f0ddacb62b8da311dd2938f15acb3baf2cae55bc54bee7944f2e91"
+    ],
+    "KakaoTalk_20261203_210230195": [
+      "a66e16fe615ef0e671a21057f4b5478dfd37dd4c610837b432372574ca18d50e",
+      "acccc5393b9aa19ca081d5ed36eb907feff832d1dcf0fbfe0aa12d7c265490ae",
+      "c45d051cd5771f8c9f2a0542a058938ed2920de452f0f6a1e70bef759c9e59a9",
+      "c8d36607a6b3cafbf6f45cef968201039af4f73899fec986b1d0ca100dacff8c"
+    ],
+    "KakaoTalk_20261203_210021731": [
+      "ae150cd27bac6e531a44b6fe9130316bde6e9c86584cfcbced19b0ab011eff00",
+      "f04b058a0e3339c35816041c6c12d540ee74f2f697645445f159200b7b878df2"
+    ],
+    "KakaoTalk_20261203_210031641": [
+      "e23ba6a71b4a2d0fe4779d7a16d2c807d0c1bb2666de1106ce8726e0889efbf0",
+      "f0d4e22362a819c16a7b1a4062ebacb7113544f38fe2ac82e4ae3b6367032d07"
+    ]
+  },
+  "priorityCount": 42,
+  "version": "b1653b043d4d158e"
+}

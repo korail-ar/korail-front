@@ -7,9 +7,9 @@ import GuideScreen from './GuideScreen';
 vi.mock('@/components/StationMap/StationMap', () => ({ default: () => <div>지도</div> }));
 vi.mock('@/view-models/useGuideViewModel', () => ({ default: () => ({
   canGuide: true,
-  journey: { destinationLabel: '목적지', stepIndex: 0, steps: [{}], mode: 'normal',
+  journey: { destinationLabel: '목적지', stepIndex: 0, steps: [{}], mode: 'normal', start: { id: 'test-start' },
     href: (path: string) => path },
-  step: { kind: 'arrive', floor: '3F', text: '도착', detail: '목적지에 도착했어요.' },
+  step: { kind: 'arrive', floor: '3F', text: '도착', detail: '목적지에 도착했어요.', points: [] },
   mapLayers: {},
   backHref: '/route',
   next: { href: '/arrive', label: '도착' },
