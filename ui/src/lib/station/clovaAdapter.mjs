@@ -101,7 +101,14 @@ export function createClovaHandler({ env = process.env, fetchImpl = globalThis.f
     let text = '';
     fields.forEach((f) => { text += (f.inferText || '') + (f.lineBreak ? '\n' : ' '); });
     const confs = fields.map((f) => f.inferConfidence).filter((x) => typeof x === 'number');
-    return { status: 200, body: { ok: true, engine: 'clova', text: text.replace(/ +\n/g, '\n').trim(), confidence: confs.length ? Math.round((confs.reduce((a, b) => a + b, 0) / confs.length) * 100) : null, fieldCount: fields.length, upstreamMs: Date.now() - tUp } };
+    const textFields = fields.map((f) => ({
+      text: String(f.inferText || ''),
+      confidence: typeof f.inferConfidence === 'number' ? f.inferConfidence : null,
+      vertices: Array.isArray(f.boundingPoly?.vertices)
+        ? f.boundingPoly.vertices.map((p) => ({ x: Number(p.x), y: Number(p.y) })) : [],
+      lineBreak: Boolean(f.lineBreak),
+    }));
+    return { status: 200, body: { ok: true, engine: 'clova', text: text.replace(/ +\n/g, '\n').trim(), confidence: confs.length ? Math.round((confs.reduce((a, b) => a + b, 0) / confs.length) * 100) : null, fieldCount: fields.length, fields: textFields, upstreamMs: Date.now() - tUp } };
   }
 
   return { handle, status, config: { ...cfg, secret: undefined, invokeUrl: cfg.invokeUrl ? '(set)' : '' }, configured };
