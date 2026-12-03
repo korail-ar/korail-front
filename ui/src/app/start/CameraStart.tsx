@@ -9,14 +9,17 @@ import type { FloorId } from '@/lib/station/types';
 
 interface CameraStartProps {
   onSelect: (id: string) => void;
+  variant?: 'inline' | 'fullscreen';
+  onClose?: () => void;
 }
 
-export default function CameraStart({ onSelect }: CameraStartProps) {
+export default function CameraStart({ onSelect, variant = 'inline', onClose }: CameraStartProps) {
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const worker = useRef<Worker | null>(null);
   const workerBusy = useRef(false);
   const lastImage = useRef('');
+  const autoStarted = useRef(false);
   const lastOcr = useRef(0);
   const ocrBusy = useRef(false);
   const ocrReferences = useRef<Record<string, OcrReference>>({});
@@ -113,6 +116,13 @@ export default function CameraStart({ onSelect }: CameraStartProps) {
     if (open && video.current && stream.current) video.current.srcObject = stream.current;
   }, [open]);
 
+  useEffect(() => {
+    if (variant === 'fullscreen' && configured && !autoStarted.current) {
+      autoStarted.current = true;
+      start();
+    }
+  }, [configured, variant]);
+
   const recognize = async () => {
     const source = video.current;
     if (!source?.videoWidth || ocrBusy.current) return;
@@ -146,6 +156,58 @@ export default function CameraStart({ onSelect }: CameraStartProps) {
       setBusy(false);
     }
   };
+
+  if (variant === 'fullscreen') {
+    return (
+      <main className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-gradient-to-b from-[#4b5563] to-[#1f2937] text-white" aria-label="현위치 찾기 카메라">
+        <video ref={video} autoPlay playsInline muted
+          className={`absolute inset-0 h-full w-full object-cover ${open ? '' : 'opacity-0'}`} />
+        <div className="pointer-events-none absolute inset-0 bg-black/20" aria-hidden="true" />
+        <header className="relative z-10 flex items-center gap-3 px-4 pt-4">
+          <button type="button" onClick={() => { stop(); onClose?.(); }} aria-label="카메라 닫기"
+            className="flex size-10 items-center justify-center rounded-xl bg-[#1f2937]/80 text-white">
+            <span aria-hidden="true" className="text-[28px] leading-none">×</span>
+          </button>
+          <h1 className="text-[16px] font-bold">현위치 찾기</h1>
+        </header>
+        <div className="pointer-events-none absolute inset-x-10 top-[22%] h-[38%]" aria-hidden="true">
+          <span className="absolute top-0 left-0 h-7 w-7 border-t-[3px] border-l-[3px] border-white" />
+          <span className="absolute top-0 right-0 h-7 w-7 border-t-[3px] border-r-[3px] border-white" />
+          <span className="absolute bottom-0 left-0 h-7 w-7 border-b-[3px] border-l-[3px] border-white" />
+          <span className="absolute right-0 bottom-0 h-7 w-7 border-r-[3px] border-b-[3px] border-white" />
+          <span className="absolute top-[26%] left-1/2 -translate-x-1/2 rounded-lg bg-brand px-2.5 py-1 text-[12px] font-bold whitespace-nowrap">
+            {busy ? '글자 읽는 중…' : '글자 찾는 중…'}
+          </span>
+          <span className="absolute top-[38%] left-1/2 h-[70px] w-[235px] -translate-x-1/2 rounded-[10px] border-[3px] border-dashed border-white bg-brand/15" />
+        </div>
+        <button id="camera-start-ocr" type="button" onClick={recognize}
+          disabled={busy || configured !== true} className="sr-only">간판 글자 읽기</button>
+        <section className="relative z-10 mt-auto rounded-t-[24px] bg-surface px-5 pt-2.5 pb-[max(34px,env(safe-area-inset-bottom))] text-ink shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" aria-label="카메라 안내">
+          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d5dae3]" aria-hidden="true" />
+          <h2 className="text-[20px] leading-[28px] font-bold">주변 간판을 비춰주세요</h2>
+          <p className="mt-2 text-[14px] text-ink-sub">글자가 보이면 자동으로 현위치를 찾아요.</p>
+          {message && <p aria-live="polite" className="mt-3 text-[13px] text-ink-sub">{message}</p>}
+          {!open && configured && <button type="button" onClick={start}
+            className="mt-3 text-[14px] font-bold text-brand-press">카메라 다시 켜기</button>}
+          {!workerReady && open && <button type="button" onClick={recognize} disabled={busy}
+            className="mt-3 text-[14px] font-bold text-brand-press">지금 간판 읽기</button>}
+          {imageMatch && STATION.places.filter((place) =>
+            imageMatch.landmarkId === `facility:${place.id}` && imageMatch.nodeId === place.routeNodeId
+          ).map((place) => <button key={place.id} type="button" onClick={() => onSelect(`facility:${place.id}`)}
+            className="mt-3 min-h-12 w-full rounded-md border border-brand px-3 text-left text-brand-press">
+            {FLOOR_LABELS[place.floor]} · {place.name}에서 출발하기
+          </button>)}
+          {text && match.candidates.length > 0 && <ul className="mt-3 max-h-36 overflow-y-auto">
+            {match.candidates.filter((item) => item.routeReady).slice(0, 3).map(({ place }) =>
+              <li key={place.id}><button type="button" onClick={() => onSelect(`facility:${place.id}`)}
+                className="min-h-11 w-full border-t border-line text-left text-[14px] text-brand-press">
+                {FLOOR_LABELS[place.floor]} · {place.name} 근처에 있다면 선택
+              </button></li>)}
+          </ul>}
+        </section>
+      </main>
+    );
+  }
 
   return (
     <section className="mt-5 rounded-lg border border-line bg-surface p-4" aria-label="카메라로 출발지 찾기">

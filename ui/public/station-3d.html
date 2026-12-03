@@ -546,7 +546,13 @@ new ResizeObserver(()=>{place();if(embedded&&RT)fitPreview();dirty=true}).observ
 build();fitAll();place();
 if(embedded){
   addEventListener('message',e=>{
-    if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='korail:route')return;
+    if(e.source!==parent||e.origin!==location.origin)return;
+    if(e.data?.type==='korail:focus-floor'){
+      const floor=e.data.floor;
+      if(!['all','1F','2F','3F','4F'].includes(floor))return;
+      setFocus(floor);flyTo(()=>fitAll(floor==='all'?null:floor));dirty=true;return;
+    }
+    if(e.data?.type!=='korail:route')return;
     const route=e.data.route;
     if(!route){RT=null;markRail();setFocus('all');dirty=true;return}
     RT={...route,floors:new Set(route.floors),room:null,toDoor:false,t0:performance.now()};
