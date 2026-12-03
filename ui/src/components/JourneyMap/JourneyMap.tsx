@@ -9,7 +9,7 @@ interface JourneyMapProps extends StationMapProps {
   navigation?: NavigationRoute | null;
 }
 
-const HTML_MAP = '/대전역_3D_지도_길찾기.html?embedded=1&v=7';
+const HTML_MAP = '/route-3d.html?embedded=1&v=7';
 
 function Html3DMap({ navigation, mapProps }: {
   navigation?: NavigationRoute | null;
