@@ -50,7 +50,7 @@ export default function HomeScreen() {
           <span aria-hidden="true" className="text-[26px] leading-none">⛶</span>
         </Link>
       </section>
-      <section className="relative z-10 min-h-[300px] shrink-0 rounded-t-[24px] bg-surface px-5 pt-2.5 pb-[max(50px,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" aria-label="현위치 찾기">
+      <section className="relative z-10 shrink-0 rounded-t-[24px] bg-surface px-5 pt-2.5 pb-[max(20px,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" aria-label="현위치 찾기">
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d5dae3]" aria-hidden="true" />
         <h1 className="text-[20px] leading-[28px] font-bold text-ink">먼저 현위치를 찾을게요</h1>
         <p className="mt-2 text-[14px] leading-[21px] text-ink-sub">
