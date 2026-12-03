@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { FLOOR_LABELS } from '@/lib/station/data';
 import matchOcrStart from '@/lib/station/ocrStart';
-import type { FloorId, StationPlace } from '@/lib/station/types';
+import type { FloorId } from '@/lib/station/types';
 
 interface CameraStartProps {
   onSelect: (id: string) => void;
@@ -17,9 +17,9 @@ export default function CameraStart({ onSelect }: CameraStartProps) {
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [floor, setFloor] = useState<FloorId | ''>('');
   const [text, setText] = useState('');
-  const [candidates, setCandidates] = useState<StationPlace[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const match = useMemo(() => matchOcrStart(text, floor || undefined), [text, floor]);
 
   useEffect(() => {
     fetch('/api/ocr/clova', { cache: 'no-store' })
@@ -71,9 +71,7 @@ export default function CameraStart({ onSelect }: CameraStartProps) {
       if (!response.ok || !result.ok) throw new Error(result.message ?? '글자를 읽지 못했어요.');
       const readText = result.text ?? '';
       setText(readText);
-      const found = matchOcrStart(readText, floor || undefined);
-      setCandidates(found);
-      setMessage(found.length ? '실제로 서 있는 시설 근처를 확인하고 선택해 주세요.' : '경로에 연결된 시설을 찾지 못했어요. 다른 간판을 비춰 주세요.');
+      setMessage('읽은 글자를 장소 데이터와 비교했어요. 현재 서 있는 시설 근처를 확인해 주세요.');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : '인식에 실패했어요.');
     } finally {
@@ -111,15 +109,23 @@ export default function CameraStart({ onSelect }: CameraStartProps) {
       </div>
       {configured === false && <p className="mt-2 text-note text-ink-sub">CLOVA OCR 서버 연결을 준비 중이에요.</p>}
       {message && <p aria-live="polite" className="mt-2 text-note text-ink-sub">{message}</p>}
-      {text && <p className="mt-2 whitespace-pre-wrap text-note text-ink-sub">읽은 글자: {text}</p>}
-      {candidates.length > 0 && <ul className="mt-2">
-        {candidates.map((place) => <li key={place.id}>
-          <button type="button" onClick={() => onSelect(`facility:${place.id}`)}
-            className="min-h-11 w-full border-t border-line py-2 text-left text-body text-brand-press">
-            {FLOOR_LABELS[place.floor]} · {place.name} 근처를 출발지로 설정
-          </button>
-        </li>)}
-      </ul>}
+      {text && <>
+        <p className="mt-3 text-note text-ink-sub">읽은 글자 · 잘못 읽힌 부분은 수정할 수 있어요</p>
+        <textarea aria-label="OCR이 읽은 글자 수정" value={text} onChange={(event) => setText(event.target.value)}
+          rows={3} className="mt-1 w-full rounded-md border border-line bg-surface p-2 text-body text-ink" />
+        <p className="mt-2 text-note text-ink-sub">장소 데이터 비교 결과</p>
+        {match.status === 'NO_MATCH_ON_FLOOR' && <p className="text-note text-ink-sub">선택한 층에는 일치하는 장소가 없어요. 층을 다시 확인해 주세요.</p>}
+        {match.status === 'NO_MATCH' && <p className="text-note text-ink-sub">일치하는 장소가 없어요. 간판을 다시 읽거나 글자를 수정해 주세요.</p>}
+        {match.candidates.length > 0 && <ul className="mt-2">
+          {match.candidates.map(({ place, matchedTerm, how, routeReady }) => <li key={place.id}>
+            <button type="button" disabled={!routeReady} onClick={() => onSelect(`facility:${place.id}`)}
+              className="min-h-12 w-full border-t border-line py-2 text-left text-body text-brand-press disabled:text-ink-mute">
+              <span className="block">{FLOOR_LABELS[place.floor]} · {place.name}</span>
+              <span className="block text-note">{how === 'exact' ? '일치' : '비슷한 글자'}: {matchedTerm} · {routeReady ? '이 근처를 출발지로 설정' : '경로 연결 정보 없음'}</span>
+            </button>
+          </li>)}
+        </ul>}
+      </>}
     </section>
   );
 }

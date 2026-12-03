@@ -9,8 +9,9 @@ describe('camera OCR departure', () => {
     const place = STATION.places.find((item) => item.routeNodeId && item.floor !== '3F'
       && item.name.length >= 3);
     expect(place).toBeDefined();
-    const candidates = matchOcrStart(place!.name, place!.floor);
-    expect(candidates.some((item) => item.id === place!.id)).toBe(true);
+    const matched = matchOcrStart(place!.name, place!.floor);
+    expect(matched.status).toBe('CANDIDATES');
+    expect(matched.candidates.some((item) => item.place.id === place!.id && item.routeReady)).toBe(true);
     const start = findStartPoint(`facility:${place!.id}`);
     expect(start.floor).toBe(place!.floor);
     expect(start.nodeId).toBe(place!.routeNodeId);
@@ -19,7 +20,21 @@ describe('camera OCR departure', () => {
   });
 
   it('does not turn unrelated OCR text into a departure', () => {
-    expect(matchOcrStart('없는 간판 12345')).toEqual([]);
+    expect(matchOcrStart('없는 간판 12345').candidates).toEqual([]);
     expect(findStartPoint('facility:not-a-place').id).toBe('concourse');
+  });
+
+  it('keeps an OCR match visible when its place has no route node', () => {
+    const place = STATION.places.find((item) => !item.routeNodeId && item.name.length >= 3);
+    expect(place).toBeDefined();
+    const matched = matchOcrStart(place!.name, place!.floor);
+    expect(matched.candidates.some((item) => item.place.id === place!.id && !item.routeReady)).toBe(true);
+  });
+
+  it('matches a place alias from the canonical station data', () => {
+    const place = STATION.places.find((item) => item.aliases.some((alias) => alias.length >= 3));
+    expect(place).toBeDefined();
+    const alias = place!.aliases.find((item) => item.length >= 3)!;
+    expect(matchOcrStart(alias, place!.floor).candidates.some((item) => item.place.id === place!.id)).toBe(true);
   });
 });
