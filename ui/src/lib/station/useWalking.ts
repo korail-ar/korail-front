@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { findStartPoint } from './data';
 import { findRouteNode } from './route';
 import {
-  detectStep, gateDirection, oppositeGateHeading, pathMeters, pathUntilMeters, pointAtMeters,
+  detectStep, gateDirection, oppositeGateHeading, oppositeRelativeHeading,
+  pathMeters, pathUntilMeters, pointAtMeters,
   updateReverseSteps,
 } from './walking';
 import type { GuideStep, MapPoint } from './types';
@@ -14,7 +15,7 @@ type MotionPermission = typeof DeviceMotionEvent & {
   requestPermission?: () => Promise<'granted' | 'denied'>;
 };
 type OrientationPermission = typeof DeviceOrientationEvent & {
-  requestPermission?: () => Promise<'granted' | 'denied'>;
+  requestPermission?: (absolute?: boolean) => Promise<'granted' | 'denied'>;
 };
 type CompassEvent = DeviceOrientationEvent & {
   webkitCompassHeading?: number;
@@ -34,7 +35,7 @@ export async function requestWalkingPermission(): Promise<void> {
     }
     if ('DeviceOrientationEvent' in window) {
       const orientation = DeviceOrientationEvent as OrientationPermission;
-      if (orientation.requestPermission) requests.push(orientation.requestPermission());
+      if (orientation.requestPermission) requests.push(orientation.requestPermission(true));
     }
     await Promise.allSettled(requests);
   } catch { /* Guide reports missing sensor data. */ }
@@ -44,8 +45,10 @@ export default function useWalking(step: GuideStep | undefined, key: string) {
   const [status, setStatus] = useState<'checking' | 'walking' | 'unavailable'>('checking');
   const [meters, setMeters] = useState(0);
   const [reverseWarning, setReverseWarning] = useState(false);
+  const [headingSource, setHeadingSource] = useState<'checking' | 'absolute' | 'relative' | 'unavailable'>('checking');
   const sensor = useRef({ baseline: 0, high: false, lastStep: 0, samples: 0,
-    heading: NaN, headingAt: 0, reverseSteps: 0, forwardSteps: 0, blocked: false });
+    heading: NaN, headingAt: 0, relativeStart: NaN, source: 'checking',
+    reverseSteps: 0, forwardSteps: 0, blocked: false });
   const total = step?.points.length ? pathMeters(step.points, step.floor) : 0;
   const direction = step?.floor === '3F' && eastGate && westGate
     ? gateDirection(step.points, eastGate, westGate) : null;
@@ -56,29 +59,44 @@ export default function useWalking(step: GuideStep | undefined, key: string) {
 
   useEffect(() => {
     sensor.current = { baseline: 0, high: false, lastStep: 0, samples: 0,
-      heading: NaN, headingAt: 0, reverseSteps: 0, forwardSteps: 0, blocked: false };
+      heading: NaN, headingAt: 0, relativeStart: NaN, source: 'checking',
+      reverseSteps: 0, forwardSteps: 0, blocked: false };
     // Reset only when the confirmed guide step changes.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMeters(0);
     setStatus('checking');
     setReverseWarning(false);
+    setHeadingSource('checking');
   }, [key]);
 
   useEffect(() => {
     if (status !== 'checking' && status !== 'walking') return undefined;
     const timeout = window.setTimeout(() => {
       if (sensor.current.samples < 8) setStatus('unavailable');
+      if (sensor.current.source === 'checking') setHeadingSource('unavailable');
     }, 3500);
     const onOrientation = (event: DeviceOrientationEvent) => {
       if (!direction || !window.matchMedia('(orientation: portrait)').matches
         || window.screen.orientation?.angle === 180) return;
       const compass = event as CompassEvent;
       let heading = compass.webkitCompassHeading;
-      if (typeof heading === 'number' && (compass.webkitCompassAccuracy ?? 0) > 45) return;
-      if (typeof heading !== 'number' && event.absolute && typeof event.alpha === 'number') {
+      const poorCompass = typeof heading === 'number' && (compass.webkitCompassAccuracy ?? 0) > 60;
+      if (poorCompass) {
+        heading = undefined;
+      }
+      if (!poorCompass && typeof heading !== 'number' && event.absolute
+        && typeof event.alpha === 'number') {
         heading = (360 - event.alpha) % 360;
       }
-      if (typeof heading !== 'number' || !Number.isFinite(heading)) return;
+      if (typeof heading === 'number' && Number.isFinite(heading)) {
+        sensor.current.source = 'absolute';
+        setHeadingSource('absolute');
+      } else if (sensor.current.source !== 'absolute' && typeof event.alpha === 'number'
+        && Number.isFinite(event.alpha)) {
+        heading = event.alpha;
+        sensor.current.source = 'relative';
+        setHeadingSource('relative');
+      } else return;
       sensor.current.heading = heading;
       sensor.current.headingAt = performance.now();
     };
@@ -91,8 +109,17 @@ export default function useWalking(step: GuideStep | undefined, key: string) {
       if (sensor.current.samples >= 8) setStatus('walking');
       if (sensor.current.samples < 8 || !step || step.kind === 'floor') return;
       if (detectStep(magnitude, event.timeStamp, sensor.current)) {
-        const opposite = direction && performance.now() - sensor.current.headingAt < 2000
-          ? oppositeGateHeading(direction, sensor.current.heading) : null;
+        let opposite: boolean | null = null;
+        if (direction && performance.now() - sensor.current.headingAt < 2000) {
+          if (sensor.current.source === 'absolute') {
+            opposite = oppositeGateHeading(direction, sensor.current.heading);
+          } else if (Number.isFinite(sensor.current.relativeStart)) {
+            // ponytail: relative heading cannot catch a wrong first direction; use a confirmed landmark bearing when available.
+            opposite = oppositeRelativeHeading(sensor.current.relativeStart, sensor.current.heading);
+          } else {
+            sensor.current.relativeStart = sensor.current.heading;
+          }
+        }
         if (updateReverseSteps(sensor.current, opposite)) {
           setReverseWarning(true);
           return;
@@ -112,5 +139,5 @@ export default function useWalking(step: GuideStep | undefined, key: string) {
     };
   }, [status, step, total, direction]);
 
-  return { status, meters: progress, total, point, walked, direction, reverseWarning };
+  return { status, meters: progress, total, point, walked, direction, reverseWarning, headingSource };
 }

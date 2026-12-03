@@ -228,6 +228,16 @@ export default function GuideScreen() {
             {`${walking.direction === 'east' ? '동광장' : '서광장'} 쪽으로 이동해요. 휴대폰 윗부분을 걷는 방향으로 향해 주세요.`}
           </p>
         )}
+        {walking.direction && walking.headingSource === 'relative' && (
+          <p className="text-note text-ink-sub">
+            방향 기준을 출발할 때 휴대폰을 향한 쪽으로 잡았어요. 반대편으로 돌리면 경고해요.
+          </p>
+        )}
+        {walking.direction && walking.headingSource === 'unavailable' && (
+          <p className="text-note text-ink-sub">
+            방향 센서 신호가 없어 반대 방향을 자동으로 확인할 수 없어요.
+          </p>
+        )}
         {walking.reverseWarning && (
           <p role="alert" className="mt-2 rounded-md bg-amber-100 px-3 py-2 text-note text-ink">
             반대 방향으로 걷는 것 같아요. 동광장·서광장 표지판과 이동 방향을 확인해 주세요.

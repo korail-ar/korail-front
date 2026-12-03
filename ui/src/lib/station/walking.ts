@@ -66,6 +66,12 @@ export function oppositeGateHeading(direction: 'east' | 'west', heading: number)
   return difference >= 120;
 }
 
+export function oppositeRelativeHeading(start: number, current: number): boolean {
+  if (!Number.isFinite(start) || !Number.isFinite(current)) return false;
+  const difference = Math.abs(((current - start + 540) % 360) - 180);
+  return difference >= 120;
+}
+
 export function updateReverseSteps(state: {
   reverseSteps: number; forwardSteps: number; blocked: boolean;
 }, opposite: boolean | null): boolean {

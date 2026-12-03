@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  detectStep, gateDirection, oppositeGateHeading, pathMeters, pathUntilMeters, pointAtMeters,
+  detectStep, gateDirection, oppositeGateHeading, oppositeRelativeHeading,
+  pathMeters, pathUntilMeters, pointAtMeters,
   updateReverseSteps,
 } from './walking';
+import { DEFAULT_START, findPlace, findStartPoint } from './data';
+import { findRouteNode, findRoute } from './route';
+import { buildSteps } from './steps';
 
 describe('walking progress', () => {
   it('keeps the marker on the path and stops at the end', () => {
@@ -36,11 +40,26 @@ describe('walking progress', () => {
     expect(oppositeGateHeading('east', 270)).toBe(true);
     expect(oppositeGateHeading('east', 100)).toBe(false);
     expect(oppositeGateHeading('west', 90)).toBe(true);
+    expect(oppositeRelativeHeading(350, 170)).toBe(true);
+    expect(oppositeRelativeHeading(350, 10)).toBe(false);
     const state = { reverseSteps: 0, forwardSteps: 0, blocked: false };
     expect(updateReverseSteps(state, true)).toBe(false);
     expect(updateReverseSteps(state, true)).toBe(false);
     expect(updateReverseSteps(state, true)).toBe(true);
     expect(updateReverseSteps(state, false)).toBe(true);
     expect(updateReverseSteps(state, false)).toBe(false);
+  });
+
+  it('classifies the actual east and west gate routes', () => {
+    const east = findRouteNode(findStartPoint('east-gate').nodeId)!;
+    const west = findRouteNode(findStartPoint('west-gate').nodeId)!;
+    [3, 47].forEach((id) => {
+      const destination = findPlace(id)!;
+      const route = findRoute(DEFAULT_START.nodeId, destination.routeNodeId!, destination.floor)!;
+      const directions = buildSteps(route, { startName: DEFAULT_START.name, destination })
+        .filter((step) => step.kind === 'walk')
+        .map((step) => gateDirection(step.points, east, west));
+      expect(directions, destination.name).toContain(id === 3 ? 'east' : 'west');
+    });
   });
 });
