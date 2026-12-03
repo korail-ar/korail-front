@@ -96,13 +96,21 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
     return () => window.clearInterval(timer);
   }, [open, workerReady]);
 
-  // OCR runs independently of image matching, including when every frame is marked blurry.
+  // Retry while the camera is warming up; a missed first frame must not wait 12 seconds.
   useEffect(() => {
     if (!open || !configured || recognizedPlace) return undefined;
-    const trigger = () => document.getElementById('camera-start-ocr')?.click();
-    const initial = window.setTimeout(trigger, 900);
-    const timer = window.setInterval(trigger, 12_000);
-    return () => { window.clearTimeout(initial); window.clearInterval(timer); };
+    const trigger = () => {
+      if (!video.current?.videoWidth || ocrBusy.current || Date.now() - lastOcr.current < 11_000) return;
+      document.getElementById('camera-start-ocr')?.click();
+    };
+    video.current?.addEventListener('loadeddata', trigger);
+    const timer = window.setInterval(trigger, 750);
+    trigger();
+    const currentVideo = video.current;
+    return () => {
+      window.clearInterval(timer);
+      currentVideo?.removeEventListener('loadeddata', trigger);
+    };
   }, [open, configured, recognizedPlace]);
 
   useEffect(() => {
@@ -169,10 +177,13 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
       if (!response.ok || !result.ok) throw new Error(result.message ?? '글자를 읽지 못했어요.');
       const readText = result.text ?? '';
       setText(readText);
-      if (matchOcrReference(readText, ocrReferences.current)) {
+      const placeMatch = matchOcrStart(readText, floorRef.current || undefined);
+      if (placeMatch.candidates.some((candidate) => candidate.routeReady)) {
+        setMessage('시설을 찾았습니다. 표시된 현위치가 맞는지 확인해 주세요.');
+      } else if (matchOcrReference(readText, ocrReferences.current)) {
         setMessage('사전 사진의 글자와 비슷해요. 표시된 현위치를 확인해 주세요.');
       } else if (readText) {
-        setMessage('글자를 읽었습니다. 표시된 현위치가 맞는지 확인해 주세요.');
+        setMessage('글자는 읽었지만 위치와 일치하는 시설을 찾지 못했어요. 간판을 다시 비춰 주세요.');
       } else {
         setMessage('글자가 보이지 않습니다. 간판을 화면 중앙에 맞춰 주세요.');
       }
