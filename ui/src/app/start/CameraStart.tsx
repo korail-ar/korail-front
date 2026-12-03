@@ -1,11 +1,17 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 
-import { FLOOR_LABELS, STATION } from '@/lib/station/data';
+import Icon from '@/components/Icon/Icon';
+import ResultItem from '@/components/ResultItem/ResultItem';
+import SearchField from '@/components/SearchField/SearchField';
+import { CATEGORY_INFO, FLOOR_LABELS, QUICK_FILTERS, STATION } from '@/lib/station/data';
 import matchOcrStart from '@/lib/station/ocrStart';
 import { matchOcrReference, type OcrReference } from '@/lib/station/ocrReference';
+import { searchPlaces } from '@/lib/station/search';
 import type { FloorId } from '@/lib/station/types';
+import useJourney from '@/lib/station/useJourney';
 
 interface CameraStartProps {
   onSelect: (id: string) => void;
@@ -14,6 +20,8 @@ interface CameraStartProps {
 }
 
 export default function CameraStart({ onSelect, variant = 'inline', onClose }: CameraStartProps) {
+  const router = useRouter();
+  const { href } = useJourney();
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const worker = useRef<Worker | null>(null);
@@ -31,7 +39,18 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<(typeof QUICK_FILTERS)[number]['id'] | null>(null);
   const match = useMemo(() => matchOcrStart(text, floor || undefined), [text, floor]);
+  const recognizedPlace = STATION.places.find((place) =>
+    imageMatch?.landmarkId === `facility:${place.id}` && imageMatch.nodeId === place.routeNodeId)
+    ?? match.candidates.find((candidate) => candidate.routeReady)?.place;
+  const filter = QUICK_FILTERS.find((item) => item.id === category);
+  let destinations = [] as ReturnType<typeof searchPlaces>;
+  if (filter) destinations = STATION.places.filter(filter.matches);
+  else if (query.trim()) destinations = searchPlaces(query);
+  let recognitionLabel = busy ? '글자 읽는 중…' : '글자 찾는 중…';
+  if (recognizedPlace) recognitionLabel = `${recognizedPlace.name} · ${FLOOR_LABELS[recognizedPlace.floor]}`;
   const floorRef = useRef(floor);
   useEffect(() => { floorRef.current = floor; }, [floor]);
 
@@ -51,10 +70,6 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
           setImageMatch(candidate);
           setMessage('사진으로 시설을 찾았어요. 출발 위치를 확인해 주세요.');
         }
-      } else if (data.status !== 'BLURRY' && Date.now() - lastOcr.current > 12_000) {
-        setImageMatch(null);
-        lastOcr.current = Date.now();
-        document.getElementById('camera-start-ocr')?.click();
       }
     };
     imageWorker.postMessage({ type: 'init' });
@@ -80,6 +95,15 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
     }, 650);
     return () => window.clearInterval(timer);
   }, [open, workerReady]);
+
+  // OCR runs independently of image matching, including when every frame is marked blurry.
+  useEffect(() => {
+    if (!open || !configured || recognizedPlace) return undefined;
+    const trigger = () => document.getElementById('camera-start-ocr')?.click();
+    const initial = window.setTimeout(trigger, 900);
+    const timer = window.setInterval(trigger, 12_000);
+    return () => { window.clearTimeout(initial); window.clearInterval(timer); };
+  }, [open, configured, recognizedPlace]);
 
   useEffect(() => {
     fetch('/landmarks/ocr-cache.json').then((response) => response.json())
@@ -146,9 +170,12 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
       const readText = result.text ?? '';
       setText(readText);
       if (matchOcrReference(readText, ocrReferences.current)) {
-        queueMicrotask(() => setMessage('사전 사진의 글자와 비슷해요. 간판의 목적지와 실제 위치를 구분해 확인해 주세요.'));
+        setMessage('사전 사진의 글자와 비슷해요. 표시된 현위치를 확인해 주세요.');
+      } else if (readText) {
+        setMessage('글자를 읽었습니다. 표시된 현위치가 맞는지 확인해 주세요.');
+      } else {
+        setMessage('글자가 보이지 않습니다. 간판을 화면 중앙에 맞춰 주세요.');
       }
-      setMessage('읽은 글자를 장소 데이터와 비교했어요. 현재 서 있는 시설 근처를 확인해 주세요.');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : '인식에 실패했어요.');
     } finally {
@@ -175,29 +202,62 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
           <span className="absolute top-0 right-0 h-7 w-7 border-t-[3px] border-r-[3px] border-white" />
           <span className="absolute bottom-0 left-0 h-7 w-7 border-b-[3px] border-l-[3px] border-white" />
           <span className="absolute right-0 bottom-0 h-7 w-7 border-r-[3px] border-b-[3px] border-white" />
-          <span className="absolute top-[26%] left-1/2 -translate-x-1/2 rounded-lg bg-brand px-2.5 py-1 text-[12px] font-bold whitespace-nowrap">
-            {busy ? '글자 읽는 중…' : '글자 찾는 중…'}
+          <span className={`absolute top-[26%] left-1/2 -translate-x-1/2 rounded-lg px-2.5 py-1 text-[12px] font-bold whitespace-nowrap ${recognizedPlace ? 'bg-[#16a34a]' : 'bg-brand'}`}>
+            {recognitionLabel}
           </span>
-          <span className="absolute top-[38%] left-1/2 h-[70px] w-[235px] -translate-x-1/2 rounded-[10px] border-[3px] border-dashed border-white bg-brand/15" />
+          <span className={`absolute top-[38%] left-1/2 h-[70px] w-[235px] -translate-x-1/2 rounded-[10px] border-[3px] ${recognizedPlace ? 'border-[#22c55e] bg-[#22c55e]/15' : 'border-dashed border-white bg-brand/15'}`} />
         </div>
         <button id="camera-start-ocr" type="button" onClick={recognize}
           disabled={busy || configured !== true} className="sr-only">간판 글자 읽기</button>
         <section className="relative z-10 mt-auto rounded-t-[24px] bg-surface px-5 pt-2.5 pb-[max(34px,env(safe-area-inset-bottom))] text-ink shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" aria-label="카메라 안내">
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d5dae3]" aria-hidden="true" />
-          <h2 className="text-[20px] leading-[28px] font-bold">주변 간판을 비춰주세요</h2>
-          <p className="mt-2 text-[14px] text-ink-sub">글자가 보이면 자동으로 현위치를 찾아요.</p>
+          {recognizedPlace && (
+            <div className="mb-3 rounded-[14px] bg-[#fff8db] px-3.5 py-3">
+              <p className="text-[11px] font-medium text-[#8a6d00]">현위치</p>
+              <div className="flex items-center justify-between gap-2">
+                <strong className="text-[16px] text-ink">{recognizedPlace.name} · {FLOOR_LABELS[recognizedPlace.floor]}</strong>
+                <button type="button" onClick={() => { setText(''); setImageMatch(null); setMessage(''); }}
+                  className="shrink-0 text-[13px] font-bold text-brand">다시 비추기</button>
+              </div>
+            </div>
+          )}
+          {recognizedPlace && (
+            <div>
+              <h2 className="mb-2 text-[20px] font-bold">목적지 검색</h2>
+              <SearchField label="목적지 검색" placeholder="목적지나 시설 이름 검색" value={query}
+                onChange={(event) => { setQuery(event.target.value); setCategory(null); }}
+                onClear={() => setQuery('')} />
+              {!query && <div role="group" aria-label="바로가기" className="mt-3 flex gap-2">
+                {QUICK_FILTERS.map((item) => <button key={item.id} type="button"
+                  onClick={() => setCategory(item.id)}
+                  className="flex min-w-0 flex-1 items-center justify-center gap-1 rounded-[14px] bg-[#f3f5f9] py-3.5 text-[14px] font-bold">
+                  <Icon name={item.icon} size={20} />{item.label}
+                </button>)}
+              </div>}
+              {(query || filter) && <ul className="mt-2 max-h-44 overflow-y-auto">
+                {destinations.map((place) => <li key={place.id}>
+                  <ResultItem icon={CATEGORY_INFO[place.category].icon} name={place.name}
+                    meta={FLOOR_LABELS[place.floor]}
+                    onClick={() => router.push(href('/route', { start: `facility:${recognizedPlace.id}`, to: place.id }))} />
+                </li>)}
+                {destinations.length === 0 && <li className="py-3 text-[14px] text-ink-sub">검색 결과가 없습니다.</li>}
+              </ul>}
+            </div>
+          )}
+          {!recognizedPlace && <h2 className="text-[20px] leading-[28px] font-bold">주변 간판을 비춰주세요</h2>}
+          {!recognizedPlace && <p className="mt-2 text-[14px] text-ink-sub">글자가 보이면 자동으로 현위치를 찾아요.</p>}
           {message && <p aria-live="polite" className="mt-3 text-[13px] text-ink-sub">{message}</p>}
           {!open && configured && <button type="button" onClick={start}
             className="mt-3 text-[14px] font-bold text-brand-press">카메라 다시 켜기</button>}
           {!workerReady && open && <button type="button" onClick={recognize} disabled={busy}
             className="mt-3 text-[14px] font-bold text-brand-press">지금 간판 읽기</button>}
-          {imageMatch && STATION.places.filter((place) =>
+          {!recognizedPlace && imageMatch && STATION.places.filter((place) =>
             imageMatch.landmarkId === `facility:${place.id}` && imageMatch.nodeId === place.routeNodeId
           ).map((place) => <button key={place.id} type="button" onClick={() => onSelect(`facility:${place.id}`)}
             className="mt-3 min-h-12 w-full rounded-md border border-brand px-3 text-left text-brand-press">
             {FLOOR_LABELS[place.floor]} · {place.name}에서 출발하기
           </button>)}
-          {text && match.candidates.length > 0 && <ul className="mt-3 max-h-36 overflow-y-auto">
+          {!recognizedPlace && text && match.candidates.length > 0 && <ul className="mt-3 max-h-36 overflow-y-auto">
             {match.candidates.filter((item) => item.routeReady).slice(0, 3).map(({ place }) =>
               <li key={place.id}><button type="button" onClick={() => onSelect(`facility:${place.id}`)}
                 className="min-h-11 w-full border-t border-line text-left text-[14px] text-brand-press">
