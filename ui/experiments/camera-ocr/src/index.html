@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>대전역 · 주변 간판으로 위치 확인</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<svg class="visually-hidden" xmlns="http://www.w3.org/2000/svg"><symbol id="camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3v.1"/></symbol></svg>
+<div class="shell"><header class="top"><div class="brand"><span class="logo">↗</span>대전역 길안내</div><div class="tag">CAMERA OCR · FACILITY MATCH</div></header>
+<main class="layout"><aside class="intro"><div class="eyebrow">FIND YOUR WAY, AGAIN</div><h1>길을 놓쳤을 땐,<br>주변을 비춰보세요.</h1>
+<p>눈앞의 간판 글자를 읽어 대전역 시설 후보를 찾고,<br>그 시설 앞이 맞는지 직접 확인해요.</p>
+<div class="steps"><div class="step active" data-step="0"><b>01</b>멈추고 비추기</div><div class="step" data-step="1"><b>02</b>글자 인식</div><div class="step" data-step="2"><b>03</b>시설 후보</div><div class="step" data-step="3"><b>04</b>앞인지 확인</div></div>
+<section class="notes"><label>이 화면에서 실제로 하는 일</label>
+<ul class="flowlist"><li><b>OCR</b><span>선택한 엔진으로 실제 글자를 읽어요. 모의 입력은 ‘모의’로 표시돼요.</span></li><li><b>매칭</b><span>대전역 시설 <span id="facCount">37</span>곳의 이름·별칭과 비교해요. 기준에 못 미치면 ‘결과 없음’.</span></li><li><b>결과</b><span>사용자가 확인한 ‘시설 근처(NEAR_FACILITY)’만 내보내요. 좌표가 아니에요.</span></li></ul>
+<p class="fine sub">시설 데이터: <span id="srcDate">2026-11-22</span> 평면도 기준 검증용. 현재 매장명·층·영업 여부는 다시 확인이 필요해요. 보행 노드(routeNodeId)가 아직 연결되지 않아 길안내는 시작할 수 없어요.</p></section></aside>
+<section class="phone" aria-label="주변 간판으로 위치 확인"><div class="status"><span>9:41</span><div class="island"></div><span>▮▮▮ &nbsp; 100%</span></div>
+<header class="appbar"><button class="iconbtn" id="backButton" aria-label="처음 화면"></button><b>현재 위치 찾기</b><span style="margin-left:auto;display:flex;gap:6px"><button class="minibtn" id="settingsBtn" data-action="settings">설정·테스트</button></span></header>
+<div class="content" id="content" aria-live="polite"></div><div class="homebar"></div></section></main></div>
+<input type="file" id="photoInput" accept="image/*" capture="environment" class="visually-hidden" tabindex="-1">
+<input type="file" id="pickInput" accept="image/*" class="visually-hidden" tabindex="-1">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
+<script src="matcher.js"></script>
+<script src="ocr-engines.js"></script>
+<script src="app.js"></script>
+</body></html>

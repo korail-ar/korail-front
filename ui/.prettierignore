@@ -10,3 +10,6 @@ next-env.d.ts
 # 원본 데이터 복사본은 그대로 두고, 생성 데이터는 스크립트 출력 그대로 둔다.
 src/data/station/source/
 src/data/station/*.generated.json
+
+# 앱과 분리된 단독 실험
+experiments/
