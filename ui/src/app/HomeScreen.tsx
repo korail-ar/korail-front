@@ -26,8 +26,8 @@ export default function HomeScreen() {
   };
 
   return (
-    <main className="home-enter relative flex min-h-0 flex-1 flex-col bg-[#f8fafc]">
-      <section className="relative h-[50%] min-h-[300px] shrink-0 overflow-hidden bg-surface" aria-label="대전역 층별 지도">
+    <main className="home-enter relative flex min-h-0 flex-1 flex-col bg-surface">
+      <section className="relative min-h-0 flex-1 overflow-hidden bg-surface" aria-label="대전역 층별 지도">
         {vm.view === '3d' ? (
           <iframe ref={mapFrame} src="/station-3d.html?embedded=1" title="대전역 3D 층별 지도"
             onLoad={() => chooseFloor(floor)} className="absolute inset-0 h-full w-full border-0" />
@@ -50,8 +50,7 @@ export default function HomeScreen() {
           <span aria-hidden="true" className="text-[26px] leading-none">⛶</span>
         </Link>
       </section>
-      <div className="min-h-0 flex-1" aria-hidden="true" />
-      <section className="relative z-10 min-h-[300px] rounded-t-[24px] bg-surface px-5 pt-2.5 pb-[max(50px,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" aria-label="현위치 찾기">
+      <section className="relative z-10 min-h-[300px] shrink-0 rounded-t-[24px] bg-surface px-5 pt-2.5 pb-[max(50px,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" aria-label="현위치 찾기">
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d5dae3]" aria-hidden="true" />
         <h1 className="text-[20px] leading-[28px] font-bold text-ink">먼저 현위치를 찾을게요</h1>
         <p className="mt-2 text-[14px] leading-[21px] text-ink-sub">
