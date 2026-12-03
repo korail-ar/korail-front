@@ -229,7 +229,7 @@ export default function GuideScreen() {
           </p>
         )}
         {walking.reverseWarning && (
-          <p role="alert" className="mt-2 rounded-md bg-amber-100 px-3 py-2 text-note text-ink">
+          <p role="alert" className="mt-2 rounded-md bg-amber-100 px-3 py-2 text-note text-danger">
             반대 방향으로 걷는 것 같아요. 동광장·서광장 표지판과 이동 방향을 확인해 주세요.
           </p>
         )}
