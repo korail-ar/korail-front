@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { findStartPoint } from './data';
 import { findRouteNode } from './route';
 import {
-  detectStep, gateDirection, oppositeGateHeading, pathMeters, pathUntilMeters, pointAtMeters,
+  detectStep, gateDirection, oppositeRouteHeading, pathMeters, pathUntilMeters, pointAtMeters,
+  routeBearing,
   updateReverseSteps,
 } from './walking';
 import type { GuideStep, MapPoint } from './types';
@@ -49,6 +50,8 @@ export default function useWalking(step: GuideStep | undefined, key: string) {
   const total = step?.points.length ? pathMeters(step.points, step.floor) : 0;
   const direction = step?.floor === '3F' && eastGate && westGate
     ? gateDirection(step.points, eastGate, westGate) : null;
+  const expectedBearing = step && eastGate && westGate
+    ? routeBearing(step.points, eastGate, westGate) : null;
   const progress = Math.min(meters, total);
   const point: MapPoint | undefined = step?.points.length
     ? pointAtMeters(step.points, step.floor, progress) : undefined;
@@ -70,8 +73,7 @@ export default function useWalking(step: GuideStep | undefined, key: string) {
       if (sensor.current.samples < 8) setStatus('unavailable');
     }, 3500);
     const onOrientation = (event: DeviceOrientationEvent) => {
-      if (!direction || !window.matchMedia('(orientation: portrait)').matches
-        || window.screen.orientation?.angle === 180) return;
+      if (expectedBearing === null) return;
       const compass = event as CompassEvent;
       let heading = compass.webkitCompassHeading;
       if (typeof heading === 'number' && (compass.webkitCompassAccuracy ?? 0) > 45) return;
@@ -91,8 +93,8 @@ export default function useWalking(step: GuideStep | undefined, key: string) {
       if (sensor.current.samples >= 8) setStatus('walking');
       if (sensor.current.samples < 8 || !step || step.kind === 'floor') return;
       if (detectStep(magnitude, event.timeStamp, sensor.current)) {
-        const opposite = direction && performance.now() - sensor.current.headingAt < 2000
-          ? oppositeGateHeading(direction, sensor.current.heading) : null;
+        const opposite = expectedBearing !== null && performance.now() - sensor.current.headingAt < 2000
+          ? oppositeRouteHeading(expectedBearing, sensor.current.heading) : null;
         if (updateReverseSteps(sensor.current, opposite)) {
           setReverseWarning(true);
           return;
@@ -110,7 +112,7 @@ export default function useWalking(step: GuideStep | undefined, key: string) {
       window.removeEventListener('deviceorientationabsolute', onOrientation);
       window.removeEventListener('devicemotion', onMotion);
     };
-  }, [status, step, total, direction]);
+  }, [status, step, total, expectedBearing]);
 
   return { status, meters: progress, total, point, walked, direction, reverseWarning };
 }

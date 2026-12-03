@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  detectStep, gateDirection, oppositeGateHeading, pathMeters, pathUntilMeters, pointAtMeters,
+  detectStep, gateDirection, oppositeGateHeading, oppositeRouteHeading, pathMeters,
+  pathUntilMeters, pointAtMeters, routeBearing,
   updateReverseSteps,
 } from './walking';
 
@@ -42,5 +43,17 @@ describe('walking progress', () => {
     expect(updateReverseSteps(state, true)).toBe(true);
     expect(updateReverseSteps(state, false)).toBe(true);
     expect(updateReverseSteps(state, false)).toBe(false);
+  });
+
+  it('uses measured plaza compass directions for route bearings', () => {
+    const east = [1070, 417] as const;
+    const west = [1012, 1748] as const;
+    const towardEast = routeBearing([west, east], east, west);
+    const towardWest = routeBearing([east, west], east, west);
+    expect(towardEast).toBeCloseTo(84.5);
+    expect(towardWest).toBeCloseTo(264.5);
+    expect(oppositeRouteHeading(towardEast!, 267)).toBe(true);
+    expect(oppositeRouteHeading(towardWest!, 82)).toBe(true);
+    expect(oppositeRouteHeading(towardEast!, 82)).toBe(false);
   });
 });
