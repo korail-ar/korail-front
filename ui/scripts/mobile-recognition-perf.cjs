@@ -1,7 +1,8 @@
 /* Capture ORB worker timing in Android Chrome through an ADB forwarded DevTools port. */
-const WebSocket = require('ws');
+/* eslint-disable no-await-in-loop -- camera readiness requires sequential polling */
+const { WebSocket } = globalThis;
 
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const delay = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 async function main() {
   const pages = await fetch('http://127.0.0.1:9222/json').then((response) => response.json());
@@ -18,7 +19,8 @@ async function main() {
   });
   await new Promise((resolve, reject) => { ws.once('open', resolve); ws.once('error', reject); });
   const send = (method, params = {}) => new Promise((resolve) => {
-    const id = ++nextId;
+    nextId += 1;
+    const id = nextId;
     pending.set(id, resolve);
     ws.send(JSON.stringify({ id, method, params }));
   });
@@ -73,8 +75,9 @@ async function main() {
     baselineMedianMs: median(baseline), consentedMedianMs: median(consented),
     collectionRequests: await evaluate("performance.getEntriesByType('resource').filter((entry) => entry.name.includes('/api/recognition-collection')).length"),
     cameraReady };
-  process.stdout.write(`${JSON.stringify(result)}\n`);
+  globalThis.process.stdout.write(`${JSON.stringify(result)}\n`);
   ws.close();
 }
 
-main().catch((error) => { process.stderr.write(`${error.stack}\n`); process.exitCode = 1; });
+main().catch((error) => { globalThis.process.stderr.write(`${error.stack}\n`); globalThis.process.exitCode = 1; });
+
