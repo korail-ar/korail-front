@@ -16,6 +16,18 @@ interface CameraStartProps {
   onClose?: () => void;
 }
 
+function frameAsJpeg(canvas: HTMLCanvasElement): Promise<string> {
+  return new Promise((resolve, reject) => {
+    window.setTimeout(() => canvas.toBlob((blob) => {
+      if (!blob) { reject(new Error('Frame encoding failed')); return; }
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');
+      reader.onerror = () => reject(new Error('Frame reading failed'));
+      reader.readAsDataURL(blob);
+    }, 'image/jpeg', 0.6), 0);
+  });
+}
+
 export default function CameraStart({ onSelect, variant = 'inline', recovering = false, onClose }: CameraStartProps) {
   const { href, params } = useJourney();
   const video = useRef<HTMLVideoElement>(null);
@@ -27,6 +39,15 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
   const lastOcr = useRef(0);
   const ocrBusy = useRef(false);
   const ocrReferences = useRef<Record<string, OcrReference>>({});
+  const capturedSample = useRef<{ id: string; token: string } | null>(null);
+  const capturedOrb = useRef<{ id: string; token: string } | null>(null);
+  const chosenFacility = useRef<number | null>(null);
+  const captureSequence = useRef(0);
+  const orbSequence = useRef(0);
+  const latestOrbSampleId = useRef(0);
+  const lastOrbCollection = useRef(0);
+  const orbFrames = useRef(new Map<number, Promise<string>>());
+  const collectionConsentRef = useRef(false);
   const [workerReady, setWorkerReady] = useState(false);
   const [imageMatch, setImageMatch] = useState<{ landmarkId: string; nodeId: string; sha256: string } | null>(null);
   const [open, setOpen] = useState(false);
@@ -35,6 +56,8 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [collectionConsent, setCollectionConsent] = useState(false);
+  useEffect(() => { collectionConsentRef.current = collectionConsent; }, [collectionConsent]);
   const match = useMemo(() => matchOcrStart(text, floor || undefined), [text, floor]);
   const recognizedPlace = STATION.places.find((place) =>
     imageMatch?.landmarkId === `facility:${place.id}` && imageMatch.nodeId === place.routeNodeId)
@@ -50,6 +73,32 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
     imageWorker.onmessage = ({ data }) => {
       if (data.type === 'ready') { setWorkerReady(true); return; }
       workerBusy.current = false;
+      const frame = orbFrames.current.get(data.id);
+      if (frame) {
+        orbFrames.current.delete(data.id);
+        if (collectionConsentRef.current) {
+          frame.then((image) => image && collectionConsentRef.current ? fetch('/api/recognition-collection', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ consent: true, image, engine: 'ORB',
+              status: data.status === 'MATCH' ? 'SUCCESS' : 'FAILURE',
+              candidateIds: (data.candidates ?? []).flatMap((candidate: { landmarkId?: string; verificationStatus?: string }) => {
+                const id = candidate.verificationStatus === 'VERIFIED' ? /^facility:(\d+)$/.exec(candidate.landmarkId ?? '')?.[1] : null;
+                return id ? [Number(id)] : [];
+              }), text: '', confidence: null, fields: [], error: data.type === 'error' ? data.message : null,
+              orbStatus: data.type === 'error' ? 'ERROR' : data.status, orbElapsedMs: data.elapsedMs ?? null,
+              orbCandidateHash: data.candidates?.[0]?.sha256 ?? null }),
+          }) : null).then((response) => response?.ok ? response.json() : null)
+            .then((saved: { id: string; confirmationToken: string } | null) => {
+              if (!saved || latestOrbSampleId.current !== data.id) return;
+              capturedOrb.current = { id: saved.id, token: saved.confirmationToken };
+              if (chosenFacility.current !== null) {
+                fetch(`/api/recognition-collection/${saved.id}/confirm`, { method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ token: saved.confirmationToken, facilityId: chosenFacility.current }) }).catch(() => {});
+              }
+            }).catch(() => {});
+        }
+      }
       if (data.type === 'error') { setWorkerReady(false); return; }
       const candidate = data.candidates?.[0];
       if (data.status === 'MATCH' && candidate?.verificationStatus === 'VERIFIED' &&
@@ -80,7 +129,15 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
       context.drawImage(source, 0, 0, canvas.width, canvas.height);
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data.buffer;
       workerBusy.current = true;
-      worker.current?.postMessage({ type: 'recognize', pixels, width: canvas.width,
+      orbSequence.current += 1;
+      const id = orbSequence.current;
+      if (collectionConsentRef.current && (lastOrbCollection.current === 0 || performance.now() - lastOrbCollection.current >= 30_000)) {
+        lastOrbCollection.current = performance.now();
+        latestOrbSampleId.current = id;
+        capturedOrb.current = null;
+        orbFrames.current.set(id, frameAsJpeg(canvas).catch(() => ''));
+      }
+      worker.current?.postMessage({ type: 'recognize', id, pixels, width: canvas.width,
         height: canvas.height, floor: floorRef.current || null }, [pixels]);
     }, 650);
     return () => window.clearInterval(timer);
@@ -90,7 +147,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
   useEffect(() => {
     if (!open || !configured || recognizedPlace) return undefined;
     const trigger = () => {
-      if (!video.current?.videoWidth || ocrBusy.current || Date.now() - lastOcr.current < 11_000) return;
+      if (!video.current?.videoWidth || ocrBusy.current || (lastOcr.current > 0 && performance.now() - lastOcr.current < 11_000)) return;
       document.getElementById('camera-start-ocr')?.click();
     };
     video.current?.addEventListener('loadeddata', trigger);
@@ -122,6 +179,17 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
     setOpen(false);
   };
 
+  const confirmChoice = (id: number) => {
+    chosenFacility.current = id;
+    [capturedSample.current, capturedOrb.current].filter((sample) => sample !== null).forEach((sample) => {
+      fetch(`/api/recognition-collection/${sample.id}/confirm`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: sample.token, facilityId: id }),
+      }).catch(() => {});
+    });
+    onSelect(`facility:${id}`);
+  };
+
   const start = async () => {
     setMessage('');
     try {
@@ -139,7 +207,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
   }, [open]);
 
   useEffect(() => {
-    if (variant === 'fullscreen' && configured && !autoStarted.current) {
+    if (variant === 'fullscreen' && configured !== null && !autoStarted.current) {
       autoStarted.current = true;
       start();
     }
@@ -149,21 +217,47 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
     const source = video.current;
     if (!source?.videoWidth || ocrBusy.current) return;
     ocrBusy.current = true;
-    lastOcr.current = Date.now();
+    captureSequence.current += 1;
+    const sequence = captureSequence.current;
+    capturedSample.current = null;
+    chosenFacility.current = null;
+    // eslint-disable-next-line react-hooks/purity -- this callback runs only on camera events
+    lastOcr.current = performance.now();
     setBusy(true);
     setMessage('간판 글자를 읽는 중이에요.');
+    let image = '';
     try {
       const scale = Math.min(1, 960 / Math.max(source.videoWidth, source.videoHeight));
       const canvas = document.createElement('canvas');
       canvas.width = Math.round(source.videoWidth * scale);
       canvas.height = Math.round(source.videoHeight * scale);
       canvas.getContext('2d')?.drawImage(source, 0, 0, canvas.width, canvas.height);
-      const image = canvas.toDataURL('image/jpeg', 0.7).split(',')[1];
+      [, image] = canvas.toDataURL('image/jpeg', 0.7).split(',');
       const response = await fetch('/api/ocr/clova', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ image, format: 'jpg' }),
       });
-      const result: { ok?: boolean; text?: string; message?: string } = await response.json();
+      const result: { ok?: boolean; text?: string; message?: string; confidence?: number | null; upstreamMs?: number;
+        fields?: { text: string; vertices: { x: number; y: number }[] }[] } = await response.json();
+      if (collectionConsent) {
+        const candidates = result.ok ? matchOcrStart(result.text ?? '', floorRef.current || undefined).candidates : [];
+        fetch('/api/recognition-collection', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ consent: true, image, status: result.ok && result.text ? 'SUCCESS' : 'FAILURE',
+            candidateIds: candidates.map((candidate) => candidate.place.id), text: result.text ?? '',
+            confidence: result.confidence ?? null, fields: result.fields ?? [], ocrUpstreamMs: result.upstreamMs ?? null,
+            error: result.ok ? null : result.message ?? 'OCR failed' }),
+        }).then((saved) => saved.ok ? saved.json() : null)
+          .then((saved: { id: string; confirmationToken: string } | null) => {
+            if (!saved || captureSequence.current !== sequence) return;
+            capturedSample.current = { id: saved.id, token: saved.confirmationToken };
+            if (chosenFacility.current !== null) {
+              fetch(`/api/recognition-collection/${saved.id}/confirm`, { method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token: saved.confirmationToken, facilityId: chosenFacility.current }) }).catch(() => {});
+            }
+          }).catch(() => {});
+      }
       if (!response.ok || !result.ok) throw new Error(result.message ?? '글자를 읽지 못했어요.');
       const readText = result.text ?? '';
       setText(readText);
@@ -178,6 +272,11 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
         setMessage('글자가 보이지 않습니다. 간판을 화면 중앙에 맞춰 주세요.');
       }
     } catch (error) {
+      if (collectionConsent && image && error instanceof TypeError) {
+        fetch('/api/recognition-collection', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ consent: true, image, status: 'FAILURE', candidateIds: [], text: '', fields: [],
+            confidence: null, error: error.message }) }).catch(() => {});
+      }
       setMessage(error instanceof Error ? error.message : '인식에 실패했어요.');
     } finally {
       ocrBusy.current = false;
@@ -212,6 +311,9 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
           disabled={busy || configured !== true} className="sr-only">간판 글자 읽기</button>
         <section className="relative z-10 mt-auto rounded-t-[24px] bg-surface px-5 pt-2.5 pb-[max(34px,env(safe-area-inset-bottom))] text-ink shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" aria-label="카메라 안내">
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d5dae3]" aria-hidden="true" />
+          <label htmlFor="recognition-consent-fullscreen" className="mb-3 flex items-start gap-2 text-xs text-ink-sub"><input id="recognition-consent-fullscreen" type="checkbox" checked={collectionConsent}
+            onChange={(event) => setCollectionConsent(event.target.checked)} className="mt-0.5" />
+            <span>인식 개선용 OCR·사진 자료 수집에 동의합니다. 글자는 주변을 가리고, 글자가 없는 사진은 강하게 픽셀화합니다. 안전하지 않으면 이미지를 저장하지 않습니다. 동의하지 않아도 길안내를 사용할 수 있습니다.</span></label>
           {recognizedPlace && (
             <div className="mb-3 rounded-[14px] bg-[#fff8db] px-3.5 py-3">
               <p className="text-[11px] font-medium text-[#8a6d00]">{recovering ? '다시 찾은 위치' : '현위치'}</p>
@@ -223,13 +325,13 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
             </div>
           )}
           {recognizedPlace && (recovering ? (
-            <button type="button" onClick={() => { stop(); onSelect(`facility:${recognizedPlace.id}`); }}
+            <button type="button" onClick={() => { stop(); confirmChoice(recognizedPlace.id); }}
               className="flex min-h-11 w-full items-center justify-center rounded-[10px] bg-brand text-[15px] font-bold text-on-color">
               여기서 다시 안내받기
             </button>
           ) : (
             <Link href={href('/search', { start: `facility:${recognizedPlace.id}` })}
-              onClick={stop} className="flex min-h-11 w-full items-center justify-center rounded-[10px] bg-brand text-[15px] font-bold text-on-color">
+              onClick={() => { confirmChoice(recognizedPlace.id); stop(); }} className="flex min-h-11 w-full items-center justify-center rounded-[10px] bg-brand text-[15px] font-bold text-on-color">
               목적지 고르기
             </Link>
           ))}
@@ -240,19 +342,19 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
             className="mt-3 inline-flex min-h-11 items-center text-[14px] font-bold text-brand-press">
             출발지 직접 고르기
           </Link>}
-          {!open && configured && <button type="button" onClick={start}
+          {!open && <button type="button" onClick={start}
             className="mt-3 text-[14px] font-bold text-brand-press">카메라 다시 켜기</button>}
           {!workerReady && open && <button type="button" onClick={recognize} disabled={busy}
             className="mt-3 text-[14px] font-bold text-brand-press">지금 간판 읽기</button>}
           {!recognizedPlace && imageMatch && STATION.places.filter((place) =>
             imageMatch.landmarkId === `facility:${place.id}` && imageMatch.nodeId === place.routeNodeId
-          ).map((place) => <button key={place.id} type="button" onClick={() => onSelect(`facility:${place.id}`)}
+          ).map((place) => <button key={place.id} type="button" onClick={() => confirmChoice(place.id)}
             className="mt-3 min-h-12 w-full rounded-md border border-brand px-3 text-left text-brand-press">
             {FLOOR_LABELS[place.floor]} · {place.name}에서 출발하기
           </button>)}
           {!recognizedPlace && text && match.candidates.length > 0 && <ul className="mt-3 max-h-36 overflow-y-auto">
             {match.candidates.filter((item) => item.routeReady).slice(0, 3).map(({ place }) =>
-              <li key={place.id}><button type="button" onClick={() => onSelect(`facility:${place.id}`)}
+              <li key={place.id}><button type="button" onClick={() => confirmChoice(place.id)}
                 className="min-h-11 w-full border-t border-line text-left text-[14px] text-brand-press">
                 {FLOOR_LABELS[place.floor]} · {place.name} 근처에 있다면 선택
               </button></li>)}
@@ -266,6 +368,9 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
     <section className="mt-5 rounded-lg border border-line bg-surface p-4" aria-label="카메라로 출발지 찾기">
       <h3 className="text-heading text-ink">카메라로 출발지 찾기</h3>
       <p className="mt-1 text-note text-ink-sub">주변 시설 간판을 읽고, 현재 서 있는 곳을 직접 확인해 주세요.</p>
+      <label htmlFor="recognition-consent-inline" className="mt-3 flex items-start gap-2 text-note text-ink-sub"><input id="recognition-consent-inline" type="checkbox" checked={collectionConsent}
+        onChange={(event) => setCollectionConsent(event.target.checked)} className="mt-1" />
+        <span>인식 개선용 OCR·사진 자료 수집에 동의합니다. 글자는 주변을 가리고, 글자가 없는 사진은 강하게 픽셀화합니다. 안전하지 않으면 이미지를 저장하지 않습니다. 동의하지 않아도 길안내를 사용할 수 있습니다.</span></label>
       <label htmlFor="ocr-start-floor" className="mt-3 flex items-center gap-2 text-note text-ink-sub">
         알고 있는 층
         <select id="ocr-start-floor" value={floor} onChange={(event) => setFloor(event.target.value as FloorId | '')}
@@ -286,15 +391,15 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
             <button type="button" onClick={stop} className="min-h-11 rounded-md border border-line px-3 text-ink">닫기</button>
           </>
         ) : (
-          <button type="button" onClick={start} disabled={configured !== true}
-            className="min-h-11 rounded-md bg-brand px-4 text-on-color disabled:opacity-50">카메라 켜기</button>
+          <button type="button" onClick={start}
+            className="min-h-11 rounded-md bg-brand px-4 text-on-color">카메라 켜기</button>
         )}
       </div>
-      {configured === false && <p className="mt-2 text-note text-ink-sub">CLOVA OCR 서버 연결을 준비 중이에요.</p>}
+      {configured === false && <p className="mt-2 text-note text-ink-sub">CLOVA OCR 서버 연결을 준비 중이에요. 사진 인식은 사용할 수 있어요.</p>}
       {message && <p aria-live="polite" className="mt-2 text-note text-ink-sub">{message}</p>}
       {imageMatch && STATION.places.filter((place) =>
         imageMatch.landmarkId === `facility:${place.id}` && imageMatch.nodeId === place.routeNodeId
-      ).map((place) => <button key={place.id} type="button" onClick={() => onSelect(`facility:${place.id}`)}
+      ).map((place) => <button key={place.id} type="button" onClick={() => confirmChoice(place.id)}
         className="mt-3 min-h-12 w-full rounded-md border border-brand p-2 text-left text-brand-press">
         사진 인식: {FLOOR_LABELS[place.floor]} · {place.name} — 이곳을 출발지로 설정
       </button>)}
@@ -307,7 +412,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
         {match.status === 'NO_MATCH' && <p className="text-note text-ink-sub">일치하는 장소가 없어요. 간판을 다시 읽거나 글자를 수정해 주세요.</p>}
         {match.candidates.length > 0 && <ul className="mt-2">
           {match.candidates.map(({ place, matchedTerm, how, routeReady }) => <li key={place.id}>
-            <button type="button" disabled={!routeReady} onClick={() => onSelect(`facility:${place.id}`)}
+            <button type="button" disabled={!routeReady} onClick={() => confirmChoice(place.id)}
               className="min-h-12 w-full border-t border-line py-2 text-left text-body text-brand-press disabled:text-ink-mute">
               <span className="block">{FLOOR_LABELS[place.floor]} · {place.name}</span>
               <span className="block text-note">{how === 'exact' ? '일치' : '비슷한 글자'}: {matchedTerm} · {routeReady ? '이 근처를 출발지로 설정' : '경로 연결 정보 없음'}</span>

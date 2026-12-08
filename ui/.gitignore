@@ -30,3 +30,6 @@ Thumbs.db
 # testing
 coverage/
 reports/
+
+# consented recognition samples (private local storage)
+.local/recognition/

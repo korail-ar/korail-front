@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 export default function AppViewport({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const immersive = pathname === '/' || pathname === '/camera';
+  const admin = pathname.startsWith('/admin/recognition');
   useEffect(() => {
     const viewport = window.visualViewport;
     const updateHeight = () => {
@@ -25,7 +26,7 @@ export default function AppViewport({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className={`mx-auto flex h-[var(--app-viewport-height,100dvh)] w-full max-w-md flex-col overflow-hidden pt-[env(safe-area-inset-top)] ${immersive ? 'bg-surface pb-0' : 'bg-bg pb-[env(safe-area-inset-bottom)]'}`}>
+    <div className={`mx-auto flex h-[var(--app-viewport-height,100dvh)] w-full ${admin ? 'max-w-none' : 'max-w-md'} flex-col overflow-hidden pt-[env(safe-area-inset-top)] ${immersive ? 'bg-surface pb-0' : 'bg-bg pb-[env(safe-area-inset-bottom)]'}`}>
       {children}
     </div>
   );
