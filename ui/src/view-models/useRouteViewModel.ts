@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { JOURNEY_KEYS } from '@/lib/station/data';
 import getJourneyMapLayers from '@/lib/station/mapLayers';
 import useJourney from '@/lib/station/useJourney';
+import { requestWalkingPermission } from '@/lib/station/useWalking';
 
 export default function useRouteViewModel() {
   const router = useRouter();
@@ -16,6 +17,9 @@ export default function useRouteViewModel() {
     canGuide: journey.status === 'ok' && Boolean(destination && route),
     mapLayers: getJourneyMapLayers(journey),
     backHref: href(platformNumber ? '/platform' : '/search', {}, JOURNEY_KEYS),
-    startGuide: () => router.push(href('/guide', { step: 0 }, JOURNEY_KEYS)),
+    startGuide: async () => {
+      await requestWalkingPermission();
+      router.push(href('/guide', { step: 0 }, JOURNEY_KEYS));
+    },
   };
 }

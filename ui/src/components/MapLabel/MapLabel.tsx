@@ -1,6 +1,6 @@
 import cn from '@/lib/cn';
 
-export type MapLabelVariant = 'facility' | 'strong' | 'start' | 'floor';
+export type MapLabelVariant = 'facility' | 'strong' | 'start' | 'floor' | 'route' | 'accessible';
 
 interface MapLabelProps {
   label: string;
@@ -13,7 +13,9 @@ const VARIANT_CLASS_NAMES: Record<MapLabelVariant, string> = {
   strong: 'bg-map-label-strong text-on-color',
   start: 'bg-start text-start-ink',
   // 층 이동 지점 이름(Figma W09 「2층 연결 지점」)
-  floor: 'bg-floor-marker text-ink',
+  floor: 'bg-brand text-on-color',
+  route: 'bg-brand text-on-color',
+  accessible: 'bg-route-accessible text-on-color',
 };
 
 /**

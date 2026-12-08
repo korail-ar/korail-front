@@ -23,7 +23,9 @@ import {
   ROUTE_FLOOR,
   type MapFloor,
 } from '@/lib/station/data';
-import { routeFloorPolylines } from '@/lib/station/floorCoordinates';
+import {
+  routeFloorPolylines, routeTransferPoints, toStationPoint, type TransferPoint,
+} from '@/lib/station/floorCoordinates';
 import type { NavigationRoute } from '@/lib/station/navigation';
 import type { MapPoint } from '@/lib/station/types';
 
@@ -35,7 +37,23 @@ interface StationMap3DProps {
   toolbarStart?: ReactNode;
   /** 2D 지도와 같은 경로. 층별 구간을 Floor Coordinate Adapter로 옮겨 각 바닥판에 그린다. */
   route?: NavigationRoute | null;
+  /** 목적지(층별 좌표) */
+  destination?: { point: MapPoint; label: string; floor: MapFloor };
+  /** 고를 층. 바뀌면 그 층으로 맞춘다(예: 안내 단계의 층). */
+  focusFloor?: MapFloor;
+  /** 지금 안내 중인 구간. 같은 층의 나머지 경로보다 진하게 그린다. */
+  highlight?: { floor: MapFloor; points: readonly MapPoint[] };
+  /** 'all': 모든 층의 경로, 'selected': 고른 층의 경로만 */
+  routeScope?: 'all' | 'selected';
 }
+
+// 층간 이동 기호(계단·에스컬레이터·엘리베이터를 글자와 색으로 구분)
+const CONNECTOR_GLYPHS: Record<TransferPoint['connector'], { text: string; color: string; name: string }> = {
+  stairs: { text: '계', color: '#7c3aed', name: '계단' },
+  escalator: { text: '에', color: '#0891b2', name: '에스컬레이터' },
+  elevator: { text: '승', color: '#16a34a', name: '엘리베이터' },
+  ramp: { text: '경', color: '#ca8a04', name: '경사로' },
+};
 
 // 처음 보기 각도(Figma 250:621 프로토타입 값).
 const DEFAULT_ROTATION = -31;
@@ -78,17 +96,28 @@ const FLOORS_BOTTOM_UP = [...MAP_FLOORS].reverse();
  * 층별 2D 지도를 쌓아 올린 3D 보기(Figma W01 · 250:621). 끌어서 돌리고 기울이며, 층을 눌러 고른다.
  * 실내 위치 추적이 아니라 QR 안내 시작 위치만 표시한다.
  */
-export default function StationMap3D({ className, start, toolbarStart, route }: StationMap3DProps) {
+export default function StationMap3D({
+  className, start, toolbarStart, route, destination, focusFloor, highlight, routeScope = 'all',
+}: StationMap3DProps) {
   const routeLines = routeFloorPolylines(route);
+  const transferPoints = routeTransferPoints(route);
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [rotation, setRotation] = useState(DEFAULT_ROTATION);
   const [tilt, setTilt] = useState(DEFAULT_TILT);
-  const [selectedFloor, setSelectedFloor] = useState<MapFloor>(ROUTE_FLOOR);
+  const [selectedFloor, setSelectedFloor] = useState<MapFloor>(focusFloor ?? ROUTE_FLOOR);
+  // 안내 단계가 다른 층으로 넘어가면 고른 층도 따라간다.
+  const [syncedFloor, setSyncedFloor] = useState(focusFloor);
+  if (focusFloor !== syncedFloor) {
+    setSyncedFloor(focusFloor);
+    if (focusFloor) setSelectedFloor(focusFloor);
+  }
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   // 3층 바닥판 위 출발 지점(크기 0)과, 그 화면 위치에 띄우는 출발 표시.
   const startAnchorRef = useRef<HTMLSpanElement>(null);
   const startMarkerRef = useRef<HTMLSpanElement>(null);
+  const destinationAnchorRef = useRef<HTMLSpanElement>(null);
+  const destinationMarkerRef = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
     const element = containerRef.current;
@@ -103,18 +132,22 @@ export default function StationMap3D({ className, start, toolbarStart, route }: 
   // 출발 표시는 3D 장면 밖의 평면 요소로 그린다. 장면 안에 두면 바닥판과 함께 기울어 옆에서 본 선처럼
   // 보이고 위층 바닥판에 가려지기 때문이다. 바닥판 위 기준점의 화면 위치를 읽어 DOM에 바로 적는다.
   useLayoutEffect(() => {
-    const anchor = startAnchorRef.current;
-    const marker = startMarkerRef.current;
     const container = containerRef.current;
-    if (!anchor || !marker || !container) {
+    if (!container) {
       return;
     }
-    const anchorRect = anchor.getBoundingClientRect();
     const containerRect = container.getBoundingClientRect();
-    marker.style.left = `${anchorRect.left - containerRect.left}px`;
-    marker.style.top = `${anchorRect.top - containerRect.top}px`;
-    marker.style.visibility = 'visible';
-  }, [rotation, tilt, width, selectedFloor, start]);
+    [[startAnchorRef, startMarkerRef], [destinationAnchorRef, destinationMarkerRef]]
+      .forEach(([anchorRef, markerRef]) => {
+        const anchor = anchorRef.current;
+        const marker = markerRef.current;
+        if (!anchor || !marker) return;
+        const anchorRect = anchor.getBoundingClientRect();
+        marker.style.left = `${anchorRect.left - containerRect.left}px`;
+        marker.style.top = `${anchorRect.top - containerRect.top}px`;
+        marker.style.visibility = 'visible';
+      });
+  }, [rotation, tilt, width, selectedFloor, start, destination]);
 
   const selectedIndex = FLOORS_BOTTOM_UP.indexOf(selectedFloor);
   const slabWidth = Math.min(MAX_SLAB_WIDTH, width * SLAB_WIDTH_RATIO);
@@ -257,7 +290,8 @@ export default function StationMap3D({ className, start, toolbarStart, route }: 
                       }}
                     />
                   </span>
-                  {routeLines.some((line) => line.floor === floor) && (
+                  {(routeScope === 'all' || floor === selectedFloor)
+                    && routeLines.some((line) => line.floor === floor) && (
                     <svg
                       aria-hidden
                       className="pointer-events-none absolute overflow-visible"
@@ -269,20 +303,56 @@ export default function StationMap3D({ className, start, toolbarStart, route }: 
                         height: `${(h / UNION.height) * 100}%`,
                       }}
                     >
-                      {routeLines
-                        .filter((line) => line.floor === floor)
-                        .map((line) => (
-                          <RouteLine
-                            key={line.stationPoints.join(';')}
-                            points={line.stationPoints}
-                            nonScaling
-                          />
-                        ))}
+                      <g opacity={highlight && highlight.floor === floor ? 0.45 : 1}>
+                        {routeLines
+                          .filter((line) => line.floor === floor)
+                          .map((line) => (
+                            <RouteLine
+                              key={line.stationPoints.join(';')}
+                              points={line.stationPoints}
+                              nonScaling
+                            />
+                          ))}
+                      </g>
+                      {highlight && highlight.floor === floor && highlight.points.length > 1 && (
+                        <RouteLine
+                          points={highlight.points.map((point) => toStationPoint(floor, point))}
+                          nonScaling
+                        />
+                      )}
+                      {transferPoints.filter((item) => item.floor === floor).map((item) => {
+                        const glyph = CONNECTOR_GLYPHS[item.connector];
+                        const [cx, cy] = item.stationPoint;
+                        const radius = UNION.width / 90;
+                        return (
+                          <g key={`${item.role}-${cx}-${cy}`}>
+                            <title>{`${glyph.name} ${item.role === 'board' ? '탑승' : '하차'} · ${FLOOR_LABELS[item.toFloor]}`}</title>
+                            <circle cx={cx} cy={cy} r={radius} fill={glyph.color} stroke="#fff"
+                              strokeWidth={radius / 4} />
+                            <text x={cx} y={cy} dy="0.35em" textAnchor="middle" fontSize={radius * 1.2}
+                              fontWeight={700} fill="#fff">{glyph.text}</text>
+                          </g>
+                        );
+                      })}
                     </svg>
                   )}
                   <span className="absolute top-1.5 right-1.5 rounded-xs bg-surface px-1.5 text-map-label text-brand-press shadow-float">
                     {floor}
                   </span>
+                  {destination && floor === destination.floor && (
+                    <span
+                      ref={destinationAnchorRef}
+                      aria-hidden
+                      className="absolute size-0"
+                      style={(() => {
+                        const [px, py] = toStationPoint(floor, destination.point);
+                        return {
+                          left: toPercent(px, UNION.x, UNION.width),
+                          top: toPercent(py, UNION.y, UNION.height),
+                        };
+                      })()}
+                    />
+                  )}
                   {start && floor === ROUTE_FLOOR && (
                     <span
                       ref={startAnchorRef}
@@ -310,6 +380,16 @@ export default function StationMap3D({ className, start, toolbarStart, route }: 
         >
           <RouteEndpoint type="start" />
           <MapLabel label={start.label} variant="start" />
+        </span>
+      )}
+      {destination && (
+        <span
+          ref={destinationMarkerRef}
+          aria-hidden
+          className="pointer-events-none invisible absolute flex -translate-x-3 -translate-y-1/2 items-center gap-1.5"
+        >
+          <RouteEndpoint type="end" />
+          <MapLabel label={destination.label} variant="strong" />
         </span>
       )}
       <p className="pointer-events-none absolute top-[78px] left-1/2 -translate-x-1/2 rounded-full bg-surface/90 px-2.5 py-1 text-note whitespace-nowrap text-ink-mute shadow-float">

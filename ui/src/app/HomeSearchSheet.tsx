@@ -131,7 +131,7 @@ export default function HomeSearchSheet({ view, onToggleView }: HomeSearchSheetP
               <ul>
                 {results.map((place) => {
                   const route = place.routeNodeId
-                    ? findRoute(start.nodeId, place.routeNodeId, place.floor)
+                    ? findRoute(start.nodeId, place.routeNodeId, place.floor, 'NORMAL', start.floor)
                     : null;
                   return (
                     <li key={place.id}>

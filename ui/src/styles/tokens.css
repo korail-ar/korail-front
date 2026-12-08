@@ -88,6 +88,7 @@
   --color-disabled-ink: var(--color-gray-400);
 
   --color-route: var(--color-blue-500);
+  --color-route-accessible: #489d72;
   --color-route-transfer: var(--color-blue-300);
   /* 경로 출발·도착 원형 점과 여정 표시(Figma Route/Endpoint · Route/Journey milestones) */
   --color-route-start: var(--color-sunflower-300);

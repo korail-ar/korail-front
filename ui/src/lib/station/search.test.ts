@@ -23,7 +23,10 @@ describe('searchPlaces', () => {
 
   it('별칭으로도 찾는다', () => {
     expect(names('약국')).toContain('대전역약국');
-    expect(names('지하철')).toContain('서광장・지하철 방향(4번 출구)');
+    expect(names('지하철')).toContain('서광장·지하철 방향 (4번 출구)');
+    expect(names('지하철')).toContain('서광장·지하철 방향 (4번 출구)');
+    expect(names('1번 출구')).not.toContain('서광장·지하철 방향 (4번 출구)');
+    expect(names('1번 출구')).toContain('동광장 방향 (1번 출구)');
   });
 
   it('띄어쓰기가 달라도 찾는다', () => {
@@ -31,11 +34,13 @@ describe('searchPlaces', () => {
   });
 
   it('초성만 입력해도 찾는다', () => {
-    expect(names('ㅁㅍㅅ')).toContain('매표소(매표실)');
+    expect(names('ㅁㅍㅅ')).toContain('매표소');
   });
 
   it('지도 이름으로 바꾼 시설은 원래 이름으로도 찾는다', () => {
     expect(names('승강장 연결통로(지도 상단)')).toContain('11–12번 홈');
+    expect(names('엘리베이터(2번 출구·동광장)')).toContain('승강기 A (1층↔3층)');
+    expect(names('에스컬레이터 (3·4층)')).toContain('에스컬레이터 (3층↔4층)');
   });
 
   it('1·2·4층 시설명도 찾는다', () => {

@@ -31,6 +31,14 @@ export const FLOOR_PLANS: Record<MapFloor, FloorPlan> = {
   '1F': { src: '/station-skeleton/1F/original.svg', width: 1270, height: 2039, offset: [205.7, 45.8] },
 };
 
+/** 12월 8일 전달된 최종 평면도. 홈의 층별 2D 보기에 사용한다. */
+export const LATEST_FLOOR_PLANS: Record<MapFloor, { src: string; viewBox: readonly [number, number, number, number] }> = {
+  '4F': { src: '/maps/latest/4F.svg', viewBox: [453, 359, 492, 743] },
+  '3F': { src: '/maps/latest/3F.svg', viewBox: [41, 125, 1885, 1851] },
+  '2F': { src: '/maps/latest/2F.svg', viewBox: [610, 1484, 657, 470] },
+  '1F': { src: '/maps/latest/1F.svg', viewBox: [454, 101, 1132, 1893] },
+};
+
 /** 지도에 보여 줄 범위(층별 평면도 좌표). 평면도의 머리말·범례는 뺐다. */
 export const MAP_VIEWBOXES: Record<MapFloor, readonly [number, number, number, number]> = {
   '4F': [126, 180, 365, 722],
@@ -128,6 +136,12 @@ export const START_POINTS: readonly StartPoint[] = [
 export const DEFAULT_START = START_POINTS[0];
 
 export function findStartPoint(id: string | null): StartPoint {
+  if (id?.startsWith('facility:')) {
+    const place = STATION.places.find((item) => item.id === Number(id.slice('facility:'.length)));
+    if (place?.routeNodeId) {
+      return { id, name: `${place.name} 근처`, nodeId: place.routeNodeId, floor: place.floor };
+    }
+  }
   return START_POINTS.find((point) => point.id === id) ?? DEFAULT_START;
 }
 

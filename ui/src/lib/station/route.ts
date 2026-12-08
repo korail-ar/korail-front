@@ -15,8 +15,8 @@ floorGraph.edges.filter((edge) => edge.routingEnabled).forEach((edge) => {
   ADJACENCY.get(edge.target)?.push({ to: edge.source, length: edge.distanceM });
 });
 
-export function findRouteNode(id: string): MapPoint | null {
-  return navigationNode(`3F:${id}`)?.point ?? null;
+export function findRouteNode(id: string, floor: FloorId = '3F'): MapPoint | null {
+  return navigationNode(`${floor}:${id}`)?.point ?? null;
 }
 
 /** 실제 보행 거리를 최소화한다. 노드가 77개라 우선순위 큐 없이 탐색한다. */
@@ -81,9 +81,10 @@ export function roundMeters(meters: number): number {
 /** QR 출발 위치(3층)에서 어느 층의 노드까지든 하나의 경로를 찾는다. 층 이동은 경로 안에 포함된다. */
 export function findRoute(
   fromNodeId: string, toNodeId: string, toFloor: FloorId = '3F', mode: TravelMode = 'NORMAL',
+  fromFloor: FloorId = '3F',
 ): Route | null {
   // The chosen travel mode is never swapped silently: no accessible route means no route.
-  const path = findNavigationRoute(`3F:${fromNodeId}`, `${toFloor}:${toNodeId}`, { mode });
+  const path = findNavigationRoute(`${fromFloor}:${fromNodeId}`, `${toFloor}:${toNodeId}`, { mode });
   if (!path?.validation.isValid) return null;
   const floorPaths = path.floorSegments.flatMap((segment) => (segment.kind === 'floor'
     ? [{ floor: segment.floor as FloorId, points: segment.points }] : []));

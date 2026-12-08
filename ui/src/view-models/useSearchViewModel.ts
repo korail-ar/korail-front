@@ -48,7 +48,8 @@ export default function useSearchViewModel() {
     results = searchPlaces(query);
   }
   const describe = (place: StationPlace) => {
-    const route = place.routeNodeId ? findRoute(start.nodeId, place.routeNodeId, place.floor) : null;
+    const route = place.routeNodeId
+      ? findRoute(start.nodeId, place.routeNodeId, place.floor, 'NORMAL', start.floor) : null;
     return `${FLOOR_LABELS[place.floor]} · ${route ? `약 ${route.minutes}분` : '위치 확인 필요'}`;
   };
 
@@ -63,7 +64,7 @@ export default function useSearchViewModel() {
     toggleCategory,
     describe,
     selectPlace: (place: StationPlace) => router.push(href('/route', { to: place.id })),
-    startHref: href('/start', { next: href('/search', { q: query, category }) }),
+    startHref: href('/start/manual', { q: query, category }),
     homeHref: href('/'),
     platformHref: href('/platform'),
   };

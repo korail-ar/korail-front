@@ -6,6 +6,7 @@ import type { NextConfig } from 'next';
 const PROJECT_ROOT = path.resolve(__dirname);
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ['127.0.0.1'],
   cacheComponents: true,
   partialPrefetching: true,
   outputFileTracingRoot: PROJECT_ROOT,

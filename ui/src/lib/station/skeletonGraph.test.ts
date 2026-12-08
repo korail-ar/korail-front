@@ -134,12 +134,14 @@ describe('vertical links on the user skeleton', () => {
     });
     expect(graph.verticalLinks.filter((link) => link.routingEnabled).map((link) => link.id).sort())
       .toEqual([
-        'VF-1F-2F-ANTIE-STAIRS', 'VF-1F-3F-ELEVATOR-B', 'VF-2F-3F-CENTRAL-STAIRS', 'VF-2F-3F-WEST-ESCALATOR', 'VF-2F-3F-WEST-STAIRS',
+        'VF-1F-2F-ANTIE-STAIRS', 'VF-1F-2F-TMO-ESCALATOR', 'VF-1F-2F-TMO-STAIRS',
+        'VF-1F-3F-EAST-LEFT-STAIRS', 'VF-1F-3F-ELEVATOR-B',
+        'VF-2F-3F-CENTRAL-STAIRS', 'VF-2F-3F-WEST-ESCALATOR', 'VF-2F-3F-WEST-STAIRS',
         'VF-3F-4F-ELEVATOR-D', 'VF-3F-4F-NORTH-STAIRS', 'VF-3F-4F-SOUTH-STAIRS',
       ]);
   });
 
-  it('keeps the two 2F walking groups apart on 2F and joins them only through 3F', () => {
+  it('keeps the two 2F walking groups apart on 2F and joins them through 1F', () => {
     const edges = graph.floors['2F'].edges.filter((edge) => edge.routingEnabled);
     const adjacency = new Map<string, string[]>();
     edges.forEach((edge) => {
@@ -159,7 +161,7 @@ describe('vertical links on the user skeleton', () => {
     const route = findNavigationRoute('2F:2F_SK_N003', '2F:2F_EDIT_N_mx2x0tsh_s364h')!;
     expect(route.validation.isValid).toBe(true);
     expect(route.floorSegments.filter((segment) => segment.kind === 'floor')
-      .map((segment) => segment.floor)).toEqual(['2F', '3F', '2F']);
+      .map((segment) => segment.floor)).toEqual(['2F', '1F', '2F']);
   });
 
   it('routes 3F to 1F through a verified connector and back', () => {
