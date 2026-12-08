@@ -16,6 +16,7 @@ import json
 import math
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
@@ -78,11 +79,18 @@ OTHER_FLOOR_PLACE_BASE = {'1F': 1000, '2F': 2000, '4F': 4000}
 
 
 def web_markers(floor):
-    """Names and roles of the same marker ids on the previous web map (labels only)."""
+    """Keep existing aliases while using names from the current plan."""
+    pattern = (r'<g id="([^"]+)" class="marker[^"]*" data-role="([^"]*)"'
+               r'[^>]*data-name="([^"]*)"')
     text = (ROOT / f'public/maps/web-{floor}-map.svg').read_text(encoding='utf-8')
-    return {m.group(1): {'role': m.group(2), 'name': m.group(3).replace('&amp;', '&')}
-            for m in re.finditer(r'<g id="([^"]+)" class="marker[^"]*" data-role="([^"]*)"'
-                                 r'[^>]*data-name="([^"]*)"', text)}
+    result = {m.group(1): {'role': m.group(2), 'name': m.group(3).replace('&amp;', '&')}
+              for m in re.finditer(pattern, text)}
+    text = (PLANS / floor / 'original.svg').read_text(encoding='utf-8')
+    for match in re.finditer(pattern, text):
+        previous = result.get(match.group(1), {}).get('name')
+        result[match.group(1)] = {'role': match.group(2), 'name': match.group(3).replace('&amp;', '&'),
+                                  'previousName': previous}
+    return result
 
 
 def plan_labels(floor):
@@ -111,6 +119,8 @@ def nearest_label(labels, point):
 
 def place_name(kind, web_name, label):
     """Stairs/escalators are named by their icon; the floor range comes from the nearby text."""
+    if web_name and re.search(r'\(\d층↔\d층\)', web_name):
+        return web_name
     if kind in ('stairs', 'escalator'):
         span = re.search(r'\(\d·\d층\)', f'{label or ""} {web_name or ""}')
         return f'{"계단" if kind == "stairs" else "에스컬레이터"}' + (f' {span.group(0)}' if span else '')
@@ -145,20 +155,16 @@ def group_id(room_id):
 
 
 def markers(floor):
-    text = re.sub(r'<metadata>.*?</metadata>', '',
-                  (PLANS / floor / 'original.svg').read_text(encoding='utf-8'), flags=re.S)
+    root = ET.parse(PLANS / floor / 'original.svg').getroot()
+    origin_x, origin_y = [float(value) for value in root.get('viewBox').split()[:2]]
     result = {}
-    for match in re.finditer(r'<g id="_마커_([^"]+)">(.*?)</g>\s*(?=<g id="_마커_|</g>)', text, re.S):
-        body = match.group(2)
-        shape = re.search(r'<(rect|circle)\b([^>]*)>', body)
-        attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', shape.group(2)))
-        point = ((float(attrs['x']) + float(attrs['width']) / 2,
-                  float(attrs['y']) + float(attrs['height']) / 2) if shape.group(1) == 'rect'
-                 else (float(attrs['cx']), float(attrs['cy'])))
-        kind = ('stairs' if 'h3.05v-3.05' in body else 'escalator' if 'l5.83-7.46' in body
-                else 'elevator' if 'rx="1.36"' in body else 'exit' if shape.group(1) == 'rect'
-                else 'facility')
-        result[match.group(1)] = {'point': point, 'kind': kind}
+    group = next(element for element in root if element.get('id') == 'markers')
+    for marker in group:
+        match = re.match(r'translate\(([-\d.]+)[, ]+([-\d.]+)\)', marker.get('transform', ''))
+        if not match:
+            raise ValueError(f'{floor}: marker {marker.get("id")} has no position')
+        point = (float(match.group(1)) - origin_x, float(match.group(2)) - origin_y)
+        result[marker.get('id')] = {'point': point, 'kind': marker.get('data-icon')}
     return result
 
 
@@ -472,6 +478,11 @@ def main():
     links = []
     for legacy in LEGACY['verticalLinks']:
         link = json.loads(json.dumps(legacy))
+        if link['id'] == 'VF-1F-2F-TMO-ESCALATOR':
+            link['direction'] = 'both'
+            link['routingEnabled'] = True
+            link['connectionStatus'] = 'user_confirmed_1f_2f_connection'
+            link['weightStatus'] = 'calculated_assumption'
         source_marker, target_marker = LINK_ENDPOINTS.get(
             link['id'], (link['from']['sourceMarkerId'], link['to']['targetMarkerId']))
         ends, reasons = {}, []
@@ -534,11 +545,8 @@ def main():
                             (b[0] + offsets[fb][0], b[1] + offsets[fb][1]))
         if aligned > 1:
             reasons.append(f'층 격자 정렬 {aligned:.1f} 단위 불일치')
-        if not legacy['routingEnabled']:
+        if not link['routingEnabled']:
             reasons.append(f'기존 데이터에서 비활성(direction={legacy["direction"]})')
-        if link['id'] == 'VF-1F-2F-TMO-STAIRS':
-            # Outdoor exit 5 is estimated walkable; its adjacent stair is not field-verified.
-            reasons.append('TMO 옆 실외 계단은 현장 연결 미확인')
         up = int(fb[0]) > int(fa[0])
         times = link['transferTimeSeconds']
         link['from'] = {'sourceFloor': fa, 'sourceMarkerId': source_marker,
@@ -604,10 +612,13 @@ def main():
                             'entrances': floor.entrances}
 
     floor3 = floors['3F']
+    current_3f_markers = web_markers('3F')
     facilities, places, unmapped = [], [], []
     for place in LEGACY_STATION['places']:
         marker_id = PLACE_MARKERS.get(place['id'])
         marker = floor3.markers.get(marker_id) if marker_id else None
+        current_marker = current_3f_markers.get(marker_id, {})
+        current_name = current_marker.get('name') or place['name']
         nodes, reason = facility_entrance(floor3, marker_id) if marker else ([], '개정 평면도에 표시 없음')
         if marker and nodes:
             nodes = sorted(nodes, key=lambda n: math.dist(floor3.point(n), marker['point']))
@@ -617,7 +628,7 @@ def main():
         position = [round(marker['point'][0], 1), round(marker['point'][1], 1)] if marker else None
         shared = [n for n in nodes if floor3.nodes[n].get('type') == 'SHARED_ENTRANCE']
         facilities.append({
-            'id': place['id'], 'name': place['name'], 'floor': '3F',
+            'id': place['id'], 'name': current_name, 'floor': '3F',
             'markerId': marker_id if marker else None, 'displayPosition': position,
             'entrances': [{
                 'id': f'3F:{place["id"]}:entrance' + (f'-{i + 1}' if i else ''),
@@ -628,7 +639,12 @@ def main():
         })
         aliases = [alias for alias in place['aliases']
                    if not (place['id'] == 47 and alias == '1번 출구')]
-        places.append({**place, 'aliases': aliases, 'floor': '3F', 'x': position[0] if position else None,
+        if current_name != place['name']:
+            aliases.append(place['name'])
+        if place.get('sourceName') and place['sourceName'] != current_name:
+            aliases.append(place['sourceName'])
+        places.append({**place, 'name': current_name, 'sourceName': current_name,
+                       'aliases': aliases, 'floor': '3F', 'x': position[0] if position else None,
                        'y': position[1] if position else None, 'onMap': marker is not None,
                        'routeNodeId': nodes[0] if nodes else None,
                        'isApproximate': marker_id in EDITS.get('exitApproaches', {})})
@@ -662,11 +678,15 @@ def main():
                     'verificationStatus': 'ESTIMATED', 'kind': 'APPROACH_POINT_NOT_VERIFIED_ENTRANCE',
                 } for i, n in enumerate(nodes)],
             })
+            previous_name = web.get(marker_id, {}).get('previousName')
+            aliases = [f'{floor_name[0]}층'] + (['지하철', '도시철도']
+                                               if marker_id == '1F-P12' else [])
+            if previous_name and previous_name != name and previous_name not in ('계단', '에스컬레이터'):
+                aliases.append(previous_name)
             places.append({
                 'id': place_id, 'name': name, 'sourceName': web.get(marker_id, {}).get('name') or name,
                 'category': category,
-                'aliases': [f'{floor_name[0]}층'] + (['지하철', '도시철도']
-                                               if marker_id == '1F-P12' else []),
+                'aliases': aliases,
                 'nameStatus': 'labeled',
                 'floor': floor_name, 'onMap': True, 'x': position[0], 'y': position[1],
                 'routeNodeId': nodes[0] if nodes else None,

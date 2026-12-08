@@ -64,7 +64,7 @@ export default function useSearchViewModel() {
     toggleCategory,
     describe,
     selectPlace: (place: StationPlace) => router.push(href('/route', { to: place.id })),
-    startHref: href('/start', { next: href('/search', { q: query, category }) }),
+    startHref: href('/start/manual', { q: query, category }),
     homeHref: href('/'),
     platformHref: href('/platform'),
   };

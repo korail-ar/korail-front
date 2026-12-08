@@ -1,27 +1,23 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
-import Icon from '@/components/Icon/Icon';
-import ResultItem from '@/components/ResultItem/ResultItem';
-import SearchField from '@/components/SearchField/SearchField';
-import { CATEGORY_INFO, FLOOR_LABELS, QUICK_FILTERS, STATION } from '@/lib/station/data';
+import { FLOOR_LABELS, STATION } from '@/lib/station/data';
 import matchOcrStart from '@/lib/station/ocrStart';
 import { matchOcrReference, type OcrReference } from '@/lib/station/ocrReference';
-import { searchPlaces } from '@/lib/station/search';
 import type { FloorId } from '@/lib/station/types';
 import useJourney from '@/lib/station/useJourney';
 
 interface CameraStartProps {
   onSelect: (id: string) => void;
   variant?: 'inline' | 'fullscreen';
+  recovering?: boolean;
   onClose?: () => void;
 }
 
-export default function CameraStart({ onSelect, variant = 'inline', onClose }: CameraStartProps) {
-  const router = useRouter();
-  const { href } = useJourney();
+export default function CameraStart({ onSelect, variant = 'inline', recovering = false, onClose }: CameraStartProps) {
+  const { href, params } = useJourney();
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const worker = useRef<Worker | null>(null);
@@ -39,16 +35,10 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<(typeof QUICK_FILTERS)[number]['id'] | null>(null);
   const match = useMemo(() => matchOcrStart(text, floor || undefined), [text, floor]);
   const recognizedPlace = STATION.places.find((place) =>
     imageMatch?.landmarkId === `facility:${place.id}` && imageMatch.nodeId === place.routeNodeId)
     ?? match.candidates.find((candidate) => candidate.routeReady)?.place;
-  const filter = QUICK_FILTERS.find((item) => item.id === category);
-  let destinations = [] as ReturnType<typeof searchPlaces>;
-  if (filter) destinations = STATION.places.filter(filter.matches);
-  else if (query.trim()) destinations = searchPlaces(query);
   let recognitionLabel = busy ? '글자 읽는 중…' : '글자 찾는 중…';
   if (recognizedPlace) recognitionLabel = `${recognizedPlace.name} · ${FLOOR_LABELS[recognizedPlace.floor]}`;
   const floorRef = useRef(floor);
@@ -206,7 +196,7 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
             className="flex size-10 items-center justify-center rounded-xl bg-[#1f2937]/80 text-white">
             <span aria-hidden="true" className="text-[28px] leading-none">×</span>
           </button>
-          <h1 className="text-[16px] font-bold">현위치 찾기</h1>
+          <h1 className="text-[16px] font-bold">{recovering ? '현재 위치 다시 찾기' : '현위치 찾기'}</h1>
         </header>
         <div className="pointer-events-none absolute inset-x-10 top-[22%] h-[38%]" aria-hidden="true">
           <span className="absolute top-0 left-0 h-7 w-7 border-t-[3px] border-l-[3px] border-white" />
@@ -224,7 +214,7 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d5dae3]" aria-hidden="true" />
           {recognizedPlace && (
             <div className="mb-3 rounded-[14px] bg-[#fff8db] px-3.5 py-3">
-              <p className="text-[11px] font-medium text-[#8a6d00]">현위치</p>
+              <p className="text-[11px] font-medium text-[#8a6d00]">{recovering ? '다시 찾은 위치' : '현위치'}</p>
               <div className="flex items-center justify-between gap-2">
                 <strong className="text-[16px] text-ink">{recognizedPlace.name} · {FLOOR_LABELS[recognizedPlace.floor]}</strong>
                 <button type="button" onClick={() => { setText(''); setImageMatch(null); setMessage(''); }}
@@ -232,32 +222,24 @@ export default function CameraStart({ onSelect, variant = 'inline', onClose }: C
               </div>
             </div>
           )}
-          {recognizedPlace && (
-            <div>
-              <h2 className="mb-2 text-[20px] font-bold">목적지 검색</h2>
-              <SearchField label="목적지 검색" placeholder="목적지나 시설 이름 검색" value={query}
-                onChange={(event) => { setQuery(event.target.value); setCategory(null); }}
-                onClear={() => setQuery('')} />
-              {!query && <div role="group" aria-label="바로가기" className="mt-3 flex gap-2">
-                {QUICK_FILTERS.map((item) => <button key={item.id} type="button"
-                  onClick={() => setCategory(item.id)}
-                  className="flex min-w-0 flex-1 items-center justify-center gap-1 rounded-[14px] bg-[#f3f5f9] py-3.5 text-[14px] font-bold">
-                  <Icon name={item.icon} size={20} />{item.label}
-                </button>)}
-              </div>}
-              {(query || filter) && <ul className="mt-2 max-h-44 overflow-y-auto">
-                {destinations.map((place) => <li key={place.id}>
-                  <ResultItem icon={CATEGORY_INFO[place.category].icon} name={place.name}
-                    meta={FLOOR_LABELS[place.floor]}
-                    onClick={() => router.push(href('/route', { start: `facility:${recognizedPlace.id}`, to: place.id }))} />
-                </li>)}
-                {destinations.length === 0 && <li className="py-3 text-[14px] text-ink-sub">검색 결과가 없습니다.</li>}
-              </ul>}
-            </div>
-          )}
+          {recognizedPlace && (recovering ? (
+            <button type="button" onClick={() => { stop(); onSelect(`facility:${recognizedPlace.id}`); }}
+              className="flex min-h-11 w-full items-center justify-center rounded-[10px] bg-brand text-[15px] font-bold text-on-color">
+              여기서 다시 안내받기
+            </button>
+          ) : (
+            <Link href={href('/search', { start: `facility:${recognizedPlace.id}` })}
+              onClick={stop} className="flex min-h-11 w-full items-center justify-center rounded-[10px] bg-brand text-[15px] font-bold text-on-color">
+              목적지 고르기
+            </Link>
+          ))}
           {!recognizedPlace && <h2 className="text-[20px] leading-[28px] font-bold">주변 간판을 비춰주세요</h2>}
-          {!recognizedPlace && <p className="mt-2 text-[14px] text-ink-sub">글자가 보이면 자동으로 현위치를 찾아요.</p>}
+          {!recognizedPlace && <p className="mt-2 text-[14px] text-ink-sub">{recovering ? '현재 위치를 다시 찾으면 여기서부터 안내를 이어갈게요.' : '글자가 보이면 자동으로 현위치를 찾아요.'}</p>}
           {message && <p aria-live="polite" className="mt-3 text-[13px] text-ink-sub">{message}</p>}
+          {!recognizedPlace && (recovering || message) && <Link href={href('/start/manual', { next: params.get('next') }, ['start', 'to', 'platform', 'mode'])}
+            className="mt-3 inline-flex min-h-11 items-center text-[14px] font-bold text-brand-press">
+            출발지 직접 고르기
+          </Link>}
           {!open && configured && <button type="button" onClick={start}
             className="mt-3 text-[14px] font-bold text-brand-press">카메라 다시 켜기</button>}
           {!workerReady && open && <button type="button" onClick={recognize} disabled={busy}

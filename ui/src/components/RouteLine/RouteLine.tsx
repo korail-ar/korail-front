@@ -4,6 +4,7 @@ interface RouteLineProps {
   points: readonly RoutePoint[];
   /** 층이 바뀌는 구간. 점선으로 그린다. */
   transfer?: boolean;
+  accessible?: boolean;
   /** 지도를 확대·축소해도 선 굵기를 화면 픽셀로 유지한다(지도 viewBox가 바뀌는 경우). */
   nonScaling?: boolean;
 }
@@ -24,6 +25,7 @@ function toPathData(points: readonly RoutePoint[]): string {
 export default function RouteLine({
   points,
   transfer = false,
+  accessible = false,
   nonScaling = false,
 }: RouteLineProps) {
   const pathData = toPathData(points);
@@ -39,7 +41,7 @@ export default function RouteLine({
       />
       <path
         d={pathData}
-        className="stroke-route"
+        className={accessible ? 'stroke-route-accessible' : 'stroke-route'}
         strokeWidth={ROUTE_WIDTH}
         strokeDasharray={transfer ? TRANSFER_DASH : undefined}
         vectorEffect={vectorEffect}

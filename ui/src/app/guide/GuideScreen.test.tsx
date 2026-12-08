@@ -12,6 +12,7 @@ vi.mock('@/view-models/useGuideViewModel', () => ({ default: () => ({
   step: { kind: 'arrive', floor: '3F', text: '도착', detail: '목적지에 도착했어요.', points: [] },
   mapLayers: {},
   backHref: '/route',
+  lostHref: '/camera',
   next: { href: '/arrive', label: '도착' },
 }) }));
 
@@ -35,6 +36,8 @@ describe('GuideScreen narration', () => {
       } });
 
     render(<GuideScreen />);
+    expect(screen.getByText('1 / 1 단계 · 3층 · 일반 경로')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '길을 잃었어요' })).toHaveAttribute('href', '/camera');
     expect(speak).toHaveBeenCalledTimes(1);
 
     await userEvent.click(screen.getByRole('button', { name: '음성 안내 끄기' }));

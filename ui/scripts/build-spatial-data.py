@@ -101,16 +101,19 @@ def rectangle(element):
 def floor_areas(floor_id):
     source = f'station-skeleton/{floor_id}/original.svg'
     root = ET.parse(PLANS / floor_id / 'original.svg').getroot()
-    space = next(group for group in root.iter() if group.get('id') == '_공간')
+    origin_x, origin_y = [float(value) for value in root.get('viewBox').split()[:2]]
+    groups = [group for group in root.iter() if group.get('id') in ('zones', 'floor', 'rooms')]
+    elements = (element for group in groups for element in group) if groups else next(
+        group for group in root.iter() if group.get('id') == '_공간')
     areas, doors = [], []
-    for element in space:
+    for element in elements:
         tag = element.tag.rsplit('}', 1)[-1]
         identifier = layer_id(element.get('id', ''))
         suffix = identifier.split('-', 1)[-1]
         if tag == 'line' and re.match(r'D\d+$', suffix):
             doors.append({'id': identifier, 'floor': floor_id, 'points': [
-                [float(element.get('x1')), float(element.get('y1'))],
-                [float(element.get('x2')), float(element.get('y2'))]]})
+                [float(element.get('x1')) - origin_x, float(element.get('y1')) - origin_y],
+                [float(element.get('x2')) - origin_x, float(element.get('y2')) - origin_y]]})
             continue
         area_type = next((value for pattern, value in TYPES if re.match(pattern, suffix)), None)
         if area_type is None:
@@ -120,6 +123,7 @@ def floor_areas(floor_id):
         if identifier == '1F-OUT2':
             area_type = 'WALKABLE_AREA'
         polygon = rectangle(element) if tag == 'rect' else path_polygon(element.get('d'))
+        polygon = [[round(x - origin_x, 3), round(y - origin_y, 3)] for x, y in polygon]
         areas.append({
             'id': identifier, 'floor': floor_id, 'type': area_type, 'polygon': polygon,
             'verificationStatus': 'ESTIMATED', 'source': source,
@@ -134,7 +138,7 @@ def main():
         floors[floor_id] = {
             'floor': floor_id, 'coordinateSystem': 'SVG_VIEWBOX',
             'metersPerUnit': METERS_PER_UNIT, 'scaleVerificationStatus': 'ESTIMATED',
-            'viewBox': [float(value) for value in root.get('viewBox').split()],
+            'viewBox': [0, 0, *[float(value) for value in root.get('viewBox').split()[2:]]],
             'stationOffset': FLOOR_OFFSETS[floor_id],
             'areas': areas, 'doors': doors,
         }

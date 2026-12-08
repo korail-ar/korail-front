@@ -8,8 +8,9 @@ import type { Journey } from './useJourney';
 export function modeOptions(journey: Journey, path: string) {
   const keep = path.startsWith('/guide') ? [...JOURNEY_KEYS, 'step' as const] : JOURNEY_KEYS;
   return [
-    { id: 'normal', label: '일반 경로', href: journey.href(path, { mode: 'normal' }, keep) },
-    { id: 'accessible', label: '교통약자 경로', href: journey.href(path, { mode: 'accessible' }, keep) },
+    { id: 'normal', label: '일반 경로', description: '가장 빠른 길', href: journey.href(path, { mode: 'normal' }, keep) },
+    { id: 'accessible', label: '교통약자 경로', description: '승강기만 · 계단 없음',
+      href: journey.href(path, { mode: 'accessible' }, keep) },
   ];
 }
 

@@ -25,6 +25,7 @@ export default function useStartViewModel() {
           'q',
           'category',
           'step',
+          'mode',
         ]),
       ),
   };
