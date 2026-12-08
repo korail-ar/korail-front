@@ -6,6 +6,8 @@ import ScreenBody from '@/components/ScreenBody/ScreenBody';
 import { START_POINTS } from '@/lib/station/data';
 import useStartViewModel from '@/view-models/useStartViewModel';
 
+import CameraStart from './CameraStart';
+
 export default function StartScreen() {
   const vm = useStartViewModel();
 
@@ -17,6 +19,7 @@ export default function StartScreen() {
         <p className="mt-2 text-body-sm text-ink-sub">
           가까운 QR 안내판에 적힌 위치를 골라 주세요.
         </p>
+        <CameraStart onSelect={vm.selectStart} />
         <ul aria-label="출발 위치" className="mt-5 flex flex-col">
           {START_POINTS.map((point) => (
             <li key={point.id}>

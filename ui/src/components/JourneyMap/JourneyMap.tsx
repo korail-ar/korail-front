@@ -9,30 +9,27 @@ interface JourneyMapProps extends StationMapProps {
   navigation?: NavigationRoute | null;
 }
 
-const HTML_MAP = '/대전역_3D_지도_길찾기.html?embedded=1&v=7';
-
-function Html3DMap({ navigation, mapProps }: {
-  navigation?: NavigationRoute | null;
-  mapProps: StationMapProps;
-}) {
+/** Show the selected route on the same 3D scene used on the home screen. */
+export default function JourneyMap({ navigation, ...mapProps }: JourneyMapProps) {
+  const { overlay, fill, className, start, destination } = mapProps;
   const frame = useRef<HTMLIFrameElement>(null);
   const sendRoute = useCallback(() => {
-    const { start, destination } = mapProps;
     const route = navigation && start && destination
       ? toHtml3DRoute(navigation, start.label, destination.label) : null;
     frame.current?.contentWindow?.postMessage({ type: 'korail:route', route }, window.location.origin);
-  }, [navigation, mapProps]);
-  useEffect(sendRoute, [sendRoute]);
-  return <iframe ref={frame} title="대전역 3D 경로 지도" src={HTML_MAP}
-    onLoad={sendRoute} className="absolute inset-0 size-full border-0" />;
-}
+  }, [navigation, start, destination]);
 
-/** 경로 확인 화면에서만 전체 여정을 보여주는 3D 미리보기. */
-export default function JourneyMap({ navigation, ...mapProps }: JourneyMapProps) {
-  const { overlay, fill, className } = mapProps;
+  useEffect(sendRoute, [sendRoute]);
+
   return (
     <div className={cn('relative', fill && 'h-[64dvh] min-h-[480px] max-h-[680px] shrink-0', className)}>
-      <Html3DMap navigation={navigation} mapProps={mapProps} />
+      <iframe
+        ref={frame}
+        title="대전역 3D 경로 지도"
+        src="/station-3d.html?embedded=1"
+        onLoad={sendRoute}
+        className="absolute inset-0 size-full border-0"
+      />
       {overlay}
     </div>
   );

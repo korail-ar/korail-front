@@ -72,6 +72,26 @@ export function oppositeRelativeHeading(start: number, current: number): boolean
   return difference >= 120;
 }
 
+/** Convert the map's station axis to a rough compass bearing for any walking leg. */
+export function routeBearing(points: readonly MapPoint[], east: MapPoint, west: MapPoint): number | null {
+  if (points.length < 2) return null;
+  const dx = points[points.length - 1][0] - points[0][0];
+  const dy = points[points.length - 1][1] - points[0][1];
+  const axisX = east[0] - west[0];
+  const axisY = east[1] - west[1];
+  if (!Math.hypot(dx, dy) || !Math.hypot(axisX, axisY)) return null;
+  const eastward = dx * axisX + dy * axisY;
+  const northward = -dx * axisY + dy * axisX;
+  // Field compass readings at Daejeon Station: east plaza 82°, west plaza 267°.
+  return (Math.atan2(eastward, northward) * 180 / Math.PI + 354.5) % 360;
+}
+
+export function oppositeRouteHeading(expected: number, heading: number): boolean {
+  if (!Number.isFinite(expected) || !Number.isFinite(heading)) return false;
+  const difference = Math.abs(((heading - expected + 540) % 360) - 180);
+  return difference >= 110;
+}
+
 export function updateReverseSteps(state: {
   reverseSteps: number; forwardSteps: number; blocked: boolean;
 }, opposite: boolean | null): boolean {

@@ -128,6 +128,12 @@ export const START_POINTS: readonly StartPoint[] = [
 export const DEFAULT_START = START_POINTS[0];
 
 export function findStartPoint(id: string | null): StartPoint {
+  if (id?.startsWith('facility:')) {
+    const place = STATION.places.find((item) => item.id === Number(id.slice('facility:'.length)));
+    if (place?.routeNodeId) {
+      return { id, name: `${place.name} 근처`, nodeId: place.routeNodeId, floor: place.floor };
+    }
+  }
   return START_POINTS.find((point) => point.id === id) ?? DEFAULT_START;
 }
 

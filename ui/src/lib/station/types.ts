@@ -72,6 +72,7 @@ export interface StartPoint {
   id: string;
   name: string;
   nodeId: string;
+  floor?: FloorId;
 }
 
 export interface FloorPath {
