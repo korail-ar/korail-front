@@ -1,3 +1,5 @@
+import ocrAliases from '@/data/station/ocr-aliases.json';
+
 import { STATION } from './data';
 import matcher from './ocrMatcher';
 import type { FloorId, StationPlace } from './types';
@@ -24,7 +26,11 @@ const placeCatalog = {
     name: place.name,
     floor: place.floor,
     floorLabel: place.floor,
-    aliases: [place.sourceName, ...place.aliases],
+    aliases: [...new Map([place.sourceName, ...place.aliases,
+      ...((ocrAliases as Record<string, { verificationStatus: string; aliases: string[] }>)[String(place.id)]?.verificationStatus === 'VERIFIED_SIGN'
+        ? (ocrAliases as Record<string, { aliases: string[] }>)[String(place.id)].aliases : [])]
+      .filter((alias) => alias && !/^[1-4]\s*(?:층|f)$/i.test(alias.trim()))
+      .map((alias) => [matcher.normalize(alias), alias])).values()],
     routeNodeId: place.routeNodeId,
   })),
 };
@@ -33,6 +39,9 @@ const placesById = new Map(STATION.places.map((place) => [place.id, place]));
 
 /** OCR text is a sign clue, never an automatically confirmed position. */
 export default function matchOcrStart(text: string, floor?: FloorId): OcrPlaceMatch {
+  if (new Set(['화장실', 'toilet', '부산어묵', '김밥']).has(matcher.normalize(text))) {
+    return { status: 'NO_MATCH', candidates: [], hiddenByFloor: 0 };
+  }
   const result = matcher.match(text, placeCatalog, floor ? { floors: [floor] } : {});
   const candidates = (result.candidates as {
     id: string; matchedTerm: string; matchKind: OcrPlaceCandidate['matchKind'];

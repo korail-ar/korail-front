@@ -1,0 +1,10 @@
+{
+  "26": { "verificationStatus": "VERIFIED_SIGN", "aliases": ["마루노바", "호두먹빵", "MARUNOVA"] },
+  "35": { "verificationStatus": "VERIFIED_SIGN", "aliases": ["청도할매김밥", "부산어묵", "청도할매김밥 & 부산어묵"] },
+  "1014": { "verificationStatus": "VERIFIED_SIGN", "aliases": ["ARTBOX"] },
+  "23": { "verificationStatus": "UNVERIFIED", "aliases": [] },
+  "28": { "verificationStatus": "UNVERIFIED", "aliases": [] },
+  "38": { "verificationStatus": "UNVERIFIED", "aliases": [] },
+  "4004": { "verificationStatus": "UNVERIFIED", "aliases": [] },
+  "4005": { "verificationStatus": "UNVERIFIED", "aliases": [] }
+}
