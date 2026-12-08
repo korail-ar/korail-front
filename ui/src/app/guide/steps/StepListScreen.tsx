@@ -35,6 +35,7 @@ export default function StepListScreen() {
       <AppBar title="도보 단계 안내" backHref={vm.guideHref} />
       <StationMap
         fill
+        accessibleRoute={vm.journey.mode === 'accessible'}
         {...vm.mapLayers}
         floor={vm.step.floor}
         stepPoint={vm.stepPoint}
@@ -64,7 +65,8 @@ export default function StepListScreen() {
           ))}
         </ol>
         {/* 전체 단계를 본 뒤에는 바로 도착을 확인한다(Figma W08 · 2026-11-25). */}
-        <Link href={vm.arriveHref} className={cn(buttonClassNames('primary', true), 'mt-6')}>
+        <Link href={vm.arriveHref} className={cn(buttonClassNames('primary', true), 'mt-6',
+          vm.journey.mode === 'accessible' && 'bg-route-accessible hover:bg-[#397e5c]')}>
           {`${destinationLabel} 도착 확인`}
         </Link>
       </ScreenBody>

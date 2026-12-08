@@ -48,7 +48,7 @@ describe('buildSteps', () => {
   it('마지막 단계는 도착이다', () => {
     expect(route).not.toBeNull();
     const steps = buildSteps(route!, { startName: DEFAULT_START.name, destination: ticketOffice });
-    expect(steps.at(-1)).toMatchObject({ kind: 'arrive', text: '매표소(매표실) 표지판 확인' });
+    expect(steps.at(-1)).toMatchObject({ kind: 'arrive', text: '매표소 표지판 확인' });
     expect(steps.slice(0, -1).every((step) => step.kind === 'walk')).toBe(true);
     expect(steps[0].detail).toContain(DEFAULT_START.name);
   });

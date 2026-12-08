@@ -1,26 +1,22 @@
 'use client';
 
 import AppBar from '@/components/AppBar/AppBar';
-import JourneyMilestones from '@/components/JourneyMilestones/JourneyMilestones';
+import Button from '@/components/Button/Button';
 import JourneyMap from '@/components/JourneyMap/JourneyMap';
 import OptionGroup from '@/components/JourneyOptions/JourneyOptions';
 import RouteError from '@/components/RouteError/RouteError';
-import RouteSummary from '@/components/RouteSummary/RouteSummary';
 import ScreenBody from '@/components/ScreenBody/ScreenBody';
-import { FLOOR_LABELS, ROUTE_MAP_CAPTION } from '@/lib/station/data';
+import { FLOOR_LABELS } from '@/lib/station/data';
 import { accessibilityNotes, modeOptions } from '@/lib/station/journeyOptions';
 import useRouteViewModel from '@/view-models/useRouteViewModel';
 
-/** 지나는 층을 순서대로(같은 층 연속은 한 번): 예 '3층 → 2층 → 1층' */
-function floorSummary(floors: readonly (keyof typeof FLOOR_LABELS)[]): string {
-  return floors.filter((floor, index) => floor !== floors[index - 1])
-    .map((floor) => FLOOR_LABELS[floor]).join(' → ');
-}
+const CONNECTOR_NAMES = { elevator: '승강기', escalator: '에스컬레이터',
+  stairs: '계단', ramp: '경사로' } as const;
 
 /** W06 · 경로 미리보기 */
 export default function RouteScreen() {
   const vm = useRouteViewModel();
-  const { destination, steps, milestones, destinationLabel, start, route } = vm.journey;
+  const { destination, steps, destinationLabel, start, route } = vm.journey;
 
   if (!vm.canGuide || !destination) {
     return <RouteError journey={vm.journey} returnPath="/route" />;
@@ -28,29 +24,48 @@ export default function RouteScreen() {
 
   return (
     <>
-      <AppBar title={`${destinationLabel}까지 경로 확인`} backHref={vm.backHref} />
+      <AppBar title={`${destinationLabel}까지 · 경로 확인`} backHref={vm.backHref}
+        className="bg-surface" />
       <JourneyMap fill {...vm.mapLayers}
-        navigation={route?.navigation} caption={ROUTE_MAP_CAPTION} />
-      <ScreenBody variant="panel">
+        navigation={route?.navigation} mode={vm.journey.mode} />
+      <ScreenBody variant="panel"
+        className="relative z-10 -mt-5 shrink-0 gap-3.5 rounded-t-[20px] bg-surface pt-3 shadow-[0_-4px_16px_rgba(26,38,77,0.12)]">
+        <div aria-hidden className="mx-auto h-1 w-9 shrink-0 rounded-full bg-[#d6dce6]" />
         <OptionGroup label="이동 옵션" options={modeOptions(vm.journey, '/route')}
-          value={vm.journey.mode} className="mt-4" />
+          value={vm.journey.mode} />
+        <div className="flex flex-col gap-1.5">
+          <p className="flex items-baseline gap-2">
+            <strong className="text-[22px] font-bold text-ink">{steps.length}단계 안내</strong>
+            <span className="text-[14px] text-ink-sub">· 거리·시간 확인 예정</span>
+          </p>
+          <p className="text-[14px] font-medium text-ink">
+            {`${FLOOR_LABELS[start.floor ?? '3F']} ${start.name} → ${FLOOR_LABELS[destination.floor]} ${destinationLabel}`}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {route?.navigation?.floorSegments.filter((segment) => segment.kind === 'transfer')
+              .map((segment) => (
+                <span key={segment.id}
+                  className={`rounded-md px-2 py-1 text-[11px] font-bold ${vm.journey.mode === 'accessible' ? 'bg-[#eaf5ef] text-[#2b6447]' : 'bg-brand-tint text-brand-press'}`}>
+                  {`${CONNECTOR_NAMES[segment.connectorType]} (${segment.fromFloor.replace('F', '층')}↔${segment.toFloor.replace('F', '층')})`}
+                </span>
+              ))}
+            <span className="rounded-md bg-surface-sunken px-2 py-1 text-[11px] font-bold text-ink-sub">
+              {vm.journey.mode === 'accessible' ? '계단 없는 길' : '가장 짧은 길'}
+            </span>
+          </div>
+        </div>
         {accessibilityNotes(vm.journey).map((note) => (
-          <p key={note} className="mt-2 text-note text-ink-sub">{note}</p>
+          <p key={note} className="text-note text-ink-sub">{note}</p>
         ))}
-        <JourneyMilestones milestones={milestones.milestones} current={0} className="mt-4" />
-        <RouteSummary
-          from={start.name}
-          to={destinationLabel}
-          // 거리·시간은 현장 확인 전이라 단계 수만 보여준다(Figma W06 · 2026-11-25).
-          time={`${steps.length}단계 안내`}
-          distance={`${floorSummary(route?.floorPaths.map((path) => path.floor) ?? [])} · 거리·시간 확인 예정`}
-          stepCount={steps.length}
-          floor={FLOOR_LABELS[destination.floor]}
-          onAction={vm.startGuide}
-          className="mt-4"
-        />
+        <Button fullWidth icon="pin" onClick={vm.startGuide}
+          className={vm.journey.mode === 'accessible' ? 'bg-[#489d72] hover:bg-[#397e5c] active:bg-[#2b6447]' : undefined}>
+          안내 시작
+        </Button>
+        <p className="text-center text-[11px] text-ink-mute">
+          안내 중에도 경로 종류를 바꿀 수 있어요
+        </p>
         {destination.isApproximate && (
-          <p className="mt-2 text-note text-ink-sub">
+          <p className="text-note text-ink-sub">
             시설 입구 정보가 없어 가장 가까운 통로까지 안내해요.
           </p>
         )}

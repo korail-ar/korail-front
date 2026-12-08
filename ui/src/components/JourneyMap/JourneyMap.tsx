@@ -7,22 +7,23 @@ import type { NavigationRoute } from '@/lib/station/navigation';
 
 interface JourneyMapProps extends StationMapProps {
   navigation?: NavigationRoute | null;
+  mode?: 'normal' | 'accessible';
 }
 
 /** Show the selected route on the same 3D scene used on the home screen. */
-export default function JourneyMap({ navigation, ...mapProps }: JourneyMapProps) {
+export default function JourneyMap({ navigation, mode = 'normal', ...mapProps }: JourneyMapProps) {
   const { overlay, fill, className, start, destination } = mapProps;
   const frame = useRef<HTMLIFrameElement>(null);
   const sendRoute = useCallback(() => {
     const route = navigation && start && destination
       ? toHtml3DRoute(navigation, start.label, destination.label) : null;
-    frame.current?.contentWindow?.postMessage({ type: 'korail:route', route }, window.location.origin);
-  }, [navigation, start, destination]);
+    frame.current?.contentWindow?.postMessage({ type: 'korail:route', route, mode }, window.location.origin);
+  }, [navigation, start, destination, mode]);
 
   useEffect(sendRoute, [sendRoute]);
 
   return (
-    <div className={cn('relative', fill && 'h-[64dvh] min-h-[480px] max-h-[680px] shrink-0', className)}>
+    <div className={cn('relative', fill && 'min-h-40 flex-1 basis-0', className)}>
       <iframe
         ref={frame}
         title="대전역 3D 경로 지도"

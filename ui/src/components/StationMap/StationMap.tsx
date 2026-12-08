@@ -56,6 +56,7 @@ export interface StationMapProps {
   floor?: MapFloor;
   /** 층이 바뀌는 구간은 점선으로 그린다(W09). */
   isTransferRoute?: boolean;
+  accessibleRoute?: boolean;
   start?: LabeledPoint;
   destination?: LabeledPoint;
   /** 층 이동 지점(W09) */
@@ -156,6 +157,7 @@ export default function StationMap({
   routeByFloor,
   floor: preferredFloor,
   isTransferRoute = false,
+  accessibleRoute = false,
   start,
   destination,
   floorPoint,
@@ -384,25 +386,29 @@ export default function StationMap({
                   key={line.map(([x, y]) => `${x},${y}`).join(';')}
                   points={line}
                   transfer={isTransferRoute}
+                  accessible={accessibleRoute}
                   nonScaling
                 />
               ))}
               {currentPoint?.floor === floor && walked && walked.length > 1 && (
                 <polyline points={walked.map(([x, y]) => `${x},${y}`).join(' ')}
-                  fill="none" stroke="#16836b" strokeWidth="5" strokeLinecap="round"
+                  fill="none" className={accessibleRoute ? 'stroke-route-accessible' : 'stroke-route'}
+                  strokeWidth="5" strokeLinecap="round"
                   strokeLinejoin="round" />
               )}
             </svg>
             {isRouteFloor && (
               <div aria-hidden className="pointer-events-none absolute inset-0">
                 {start && showStart && (
-                  // 출발: 노란 원형 점, 이름은 점 아래(Figma Route/Endpoint · W06)
                   <span
                     className="absolute flex -translate-x-1/2 -translate-y-3 flex-col items-center gap-1"
                     style={toScreen(start.point)}
                   >
-                    <RouteEndpoint type="start" />
-                    <MapLabel label={start.label} variant="start" />
+                    {routeLines.length ? (
+                      <span className="size-6 rounded-full border-4 border-white bg-ink shadow-float" />
+                    ) : <RouteEndpoint type="start" />}
+                    <MapLabel label={routeLines.length ? `현위치 · ${start.label}` : start.label}
+                      variant={routeLines.length ? 'strong' : 'start'} />
                   </span>
                 )}
                 {floorPoint && (
@@ -411,8 +417,8 @@ export default function StationMap({
                     className="absolute flex -translate-x-3 -translate-y-1/2 items-center gap-1.5"
                     style={toScreen(floorPoint.point)}
                   >
-                    <RouteEndpoint type="end" />
-                    <MapLabel label={floorPoint.label} variant="floor" />
+                    <RouteEndpoint type="end" accessible={accessibleRoute} />
+                    <MapLabel label={floorPoint.label} variant={accessibleRoute ? 'accessible' : 'floor'} />
                   </span>
                 )}
                 {stepPoint && (
@@ -424,7 +430,8 @@ export default function StationMap({
                   </span>
                 )}
                 {currentPoint?.floor === floor && (
-                  <span className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-blue-600 p-2 shadow-md"
+                  <span className={cn('absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white p-2 shadow-md',
+                    accessibleRoute ? 'bg-route-accessible' : 'bg-route')}
                     style={toScreen(currentPoint.point)} />
                 )}
                 {destination && showDestination && (
@@ -433,8 +440,8 @@ export default function StationMap({
                     className="absolute flex -translate-x-3 -translate-y-1/2 items-center gap-1.5"
                     style={toScreen(destination.point)}
                   >
-                    <RouteEndpoint type="end" />
-                    <MapLabel label={destination.label} variant="strong" />
+                    <RouteEndpoint type="end" accessible={accessibleRoute} />
+                    <MapLabel label={destination.label} variant={accessibleRoute ? 'accessible' : 'route'} />
                   </span>
                 )}
               </div>

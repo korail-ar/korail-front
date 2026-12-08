@@ -36,4 +36,15 @@ describe('shared indoor navigation engine', () => {
     expect(findNavigationRoute('1F:1F_EDIT_N_mx2x4hvz_jr5d3', start)).not.toBeNull();
     expect(graphSummary().nodes).toBeGreaterThan(0);
   });
+
+  it('connects the west 1F and 2F stairs or escalator in both directions', () => {
+    const lower = '1F:1F_LINK_1F-P25';
+    const upper = '2F:2F_EXIT_W5';
+    [[lower, upper], [upper, lower]].forEach(([from, to]) => {
+      const route = findNavigationRoute(from, to);
+      expect(route?.floorSegments.some((segment) => segment.kind === 'transfer'
+        && ['VF-1F-2F-TMO-STAIRS', 'VF-1F-2F-TMO-ESCALATOR'].includes(segment.id))).toBe(true);
+    });
+    expect(findNavigationRoute(lower, upper, { mode: 'ACCESSIBLE' })).toBeNull();
+  });
 });
