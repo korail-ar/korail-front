@@ -54,6 +54,7 @@ export default function RecognitionDashboard({ configured, authenticated, invent
   }, [authenticated]);
 
   const facilities = inventory?.facilities ?? [];
+  const activeRecords = records.filter((record) => record.reviewStatus !== 'REJECTED');
   const collectedByFacility = useMemo(() => {
     const grouped = new Map<number, CollectedRecognition[]>();
     records.forEach((record) => {
@@ -62,7 +63,7 @@ export default function RecognitionDashboard({ configured, authenticated, invent
     });
     return grouped;
   }, [records]);
-  const unclassified = records.filter((record) => record.facilityId === null || record.reviewStatus === 'REJECTED');
+  const unclassified = activeRecords.filter((record) => record.facilityId === null);
   const collectedFacilityCount = facilities.filter((facility) =>
     facility.samples.length + (collectedByFacility.get(facility.id)?.length ?? 0) > 0).length;
   const filtered = facilities.filter((facility) => (floor === 'ALL' || facility.floor === floor)
@@ -120,12 +121,12 @@ export default function RecognitionDashboard({ configured, authenticated, invent
           <p className="mt-2 text-sm text-ink-sub">수집량은 인식 정확도가 아닙니다. 기존 사진의 시설 위치 연결은 아직 검증되지 않았습니다.</p>
         </div>
         <p className="text-xs text-ink-sub">기존 인덱스 갱신: {indexUpdated ? new Date(indexUpdated).toLocaleString('ko-KR') : '확인 불가'}<br />
-          최근 수집: {records[0] ? new Date(records[0].createdAt).toLocaleString('ko-KR') : '없음'}</p>
+          최근 수집: {activeRecords[0] ? new Date(activeRecords[0].createdAt).toLocaleString('ko-KR') : '없음'}</p>
       </header>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           ['등록 시설', facilities.length], ['수집 시설', collectedFacilityCount],
-          ['미수집 시설', facilities.length - collectedFacilityCount], ['OCR · 이미지 자료', `${inventory.totalOcr + records.length} · ${inventory.totalOrb + records.filter((item) => item.imageStored).length}`],
+          ['미수집 시설', facilities.length - collectedFacilityCount], ['OCR · 이미지 자료', `${inventory.totalOcr + activeRecords.length} · ${inventory.totalOrb + activeRecords.filter((item) => item.imageStored).length}`],
         ].map(([label, value]) => <div key={label} className="rounded-2xl border border-line bg-surface p-4 shadow-sm">
           <p className="text-sm text-ink-sub">{label}</p><strong className="mt-2 block text-2xl">{value}</strong>
         </div>)}
@@ -133,8 +134,8 @@ export default function RecognitionDashboard({ configured, authenticated, invent
       <div className="mt-3 flex flex-wrap gap-2 text-xs text-ink-sub">
         <span className="rounded-full bg-surface px-3 py-2">저장소: {storageStatus?.mode ?? '확인 불가'} · {storageStatus?.writable ? '쓰기 가능' : '쓰기 불가'} · 재배포 유지 {storageStatus?.persistentVerified ? '검증됨' : '미검증'}</span>
         <span className="rounded-full bg-surface px-3 py-2">기존 OCR {inventory.totalOcr}건 · 이미지 특징점 {inventory.totalOrb}건</span>
-        <span className="rounded-full bg-surface px-3 py-2">신규 성공 {records.filter((item) => item.status === 'SUCCESS').length}건 · 실패 {records.filter((item) => item.status === 'FAILURE').length}건</span>
-        <span className="rounded-full bg-surface px-3 py-2">중복 제외 {records.filter((item) => item.duplicateOf).length}건 · 안전한 이미지 없음 {records.filter((item) => !item.imageStored && !item.duplicateOf).length}건</span>
+        <span className="rounded-full bg-surface px-3 py-2">신규 성공 {activeRecords.filter((item) => item.status === 'SUCCESS').length}건 · 실패 {activeRecords.filter((item) => item.status === 'FAILURE').length}건</span>
+        <span className="rounded-full bg-surface px-3 py-2">중복 제외 {activeRecords.filter((item) => item.duplicateOf).length}건 · 안전한 이미지 없음 {activeRecords.filter((item) => !item.imageStored && !item.duplicateOf).length}건</span>
       </div>
       <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(290px,360px)_1fr]">
         <section className="rounded-2xl border border-line bg-surface p-4" aria-label="시설 목록">
@@ -219,7 +220,8 @@ export default function RecognitionDashboard({ configured, authenticated, invent
       </div>
     </div>
     {activeImage && <div role="dialog" aria-modal="true" aria-label="수집 이미지 확대" className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
-      <button type="button" aria-label="닫기" onClick={() => setActiveImage(null)} className="absolute top-4 right-4 rounded-lg bg-white px-3 py-2 text-black">닫기</button>
-      <img src={activeImage} alt="수집 이미지 확대" className="max-h-full max-w-full object-contain" /></div>}
+      <button type="button" aria-label="확대 이미지 바깥쪽 닫기" onClick={() => setActiveImage(null)} className="absolute inset-0" />
+      <button type="button" aria-label="닫기" onClick={() => setActiveImage(null)} className="absolute top-4 right-4 z-10 rounded-lg bg-white px-3 py-2 text-black">닫기</button>
+      <img src={activeImage} alt="수집 이미지 확대" className="relative z-10 max-h-full max-w-full object-contain" /></div>}
   </main>;
 }
