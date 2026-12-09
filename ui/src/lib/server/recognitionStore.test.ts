@@ -29,6 +29,7 @@ describe('private recognition collection', () => {
     expect(first.record.recognizedText).not.toContain('010-1234-5678');
     const storedImage = await store.readCollectedImage(first.record.id);
     expect(storedImage).not.toBeNull();
+    expect((await sharp(storedImage!).metadata()).format).toBe('webp');
     const corner = await sharp(storedImage!).extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
     expect(corner[0]).toBeLessThan(80);
 

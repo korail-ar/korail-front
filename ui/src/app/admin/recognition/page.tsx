@@ -16,8 +16,8 @@ export default async function RecognitionAdminPage() {
   const jar = await cookies();
   const authenticated = validSession(jar.get(COOKIE)?.value);
   const inventory = authenticated ? buildRecognitionInventory() : null;
-  const collected = authenticated ? await listCollected() : [];
   const storageStatus = authenticated ? await recognitionStorageStatus() : null;
+  const collected = storageStatus?.writable ? await listCollected() : [];
   const archive = path.resolve(/* turbopackIgnore: true */ process.env.RECOGNITION_LEGACY_ZIP ?? path.join(process.cwd(), '../../../daejeon_selected_frames.zip'));
   const archiveAvailable = authenticated ? Boolean(await stat(/* turbopackIgnore: true */ archive).catch(() => null)) : false;
   const indexUpdated = authenticated ? (await stat(path.join(process.cwd(), 'public/landmarks/orb-index.json')).catch(() => null))?.mtime.toISOString() ?? null : null;

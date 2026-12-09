@@ -57,6 +57,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [collectionConsent, setCollectionConsent] = useState(false);
+  const [collectionNotice, setCollectionNotice] = useState('');
   useEffect(() => { collectionConsentRef.current = collectionConsent; }, [collectionConsent]);
   const match = useMemo(() => matchOcrStart(text, floor || undefined), [text, floor]);
   const recognizedPlace = STATION.places.find((place) =>
@@ -87,7 +88,11 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
               }), text: '', confidence: null, fields: [], error: data.type === 'error' ? data.message : null,
               orbStatus: data.type === 'error' ? 'ERROR' : data.status, orbElapsedMs: data.elapsedMs ?? null,
               orbCandidateHash: data.candidates?.[0]?.sha256 ?? null }),
-          }) : null).then((response) => response?.ok ? response.json() : null)
+          }) : null).then((response) => {
+            if (response && !response.ok) setCollectionNotice('촬영 자료를 저장하지 못했어요.');
+            if (response?.ok) setCollectionNotice('촬영 자료가 저장됐어요.');
+            return response?.ok ? response.json() : null;
+          })
             .then((saved: { id: string; confirmationToken: string } | null) => {
               if (!saved || latestOrbSampleId.current !== data.id) return;
               capturedOrb.current = { id: saved.id, token: saved.confirmationToken };
@@ -96,7 +101,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({ token: saved.confirmationToken, facilityId: chosenFacility.current }) }).catch(() => {});
               }
-            }).catch(() => {});
+            }).catch(() => setCollectionNotice('촬영 자료를 저장하지 못했어요.'));
         }
       }
       if (data.type === 'error') { setWorkerReady(false); return; }
@@ -247,7 +252,10 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
             candidateIds: candidates.map((candidate) => candidate.place.id), text: result.text ?? '',
             confidence: result.confidence ?? null, fields: result.fields ?? [], ocrUpstreamMs: result.upstreamMs ?? null,
             error: result.ok ? null : result.message ?? 'OCR failed' }),
-        }).then((saved) => saved.ok ? saved.json() : null)
+        }).then((saved) => {
+          setCollectionNotice(saved.ok ? '촬영 자료가 저장됐어요.' : '촬영 자료를 저장하지 못했어요.');
+          return saved.ok ? saved.json() : null;
+        })
           .then((saved: { id: string; confirmationToken: string } | null) => {
             if (!saved || captureSequence.current !== sequence) return;
             capturedSample.current = { id: saved.id, token: saved.confirmationToken };
@@ -256,7 +264,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ token: saved.confirmationToken, facilityId: chosenFacility.current }) }).catch(() => {});
             }
-          }).catch(() => {});
+          }).catch(() => setCollectionNotice('촬영 자료를 저장하지 못했어요.'));
       }
       if (!response.ok || !result.ok) throw new Error(result.message ?? '글자를 읽지 못했어요.');
       const readText = result.text ?? '';
@@ -275,7 +283,9 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
       if (collectionConsent && image && error instanceof TypeError) {
         fetch('/api/recognition-collection', { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ consent: true, image, status: 'FAILURE', candidateIds: [], text: '', fields: [],
-            confidence: null, error: error.message }) }).catch(() => {});
+            confidence: null, error: error.message }) })
+          .then((saved) => setCollectionNotice(saved.ok ? '촬영 자료가 저장됐어요.' : '촬영 자료를 저장하지 못했어요.'))
+          .catch(() => setCollectionNotice('촬영 자료를 저장하지 못했어요.'));
       }
       setMessage(error instanceof Error ? error.message : '인식에 실패했어요.');
     } finally {
@@ -314,6 +324,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
           <label htmlFor="recognition-consent-fullscreen" className="mb-3 flex items-start gap-2 text-xs text-ink-sub"><input id="recognition-consent-fullscreen" type="checkbox" checked={collectionConsent}
             onChange={(event) => setCollectionConsent(event.target.checked)} className="mt-0.5" />
             <span>인식 개선용 OCR·사진 자료 수집에 동의합니다. 글자는 주변을 가리고, 글자가 없는 사진은 강하게 픽셀화합니다. 안전하지 않으면 이미지를 저장하지 않습니다. 동의하지 않아도 길안내를 사용할 수 있습니다.</span></label>
+          {collectionConsent && collectionNotice && <p role="status" className="mb-2 text-xs text-ink-sub">{collectionNotice}</p>}
           {recognizedPlace && (
             <div className="mb-3 rounded-[14px] bg-[#fff8db] px-3.5 py-3">
               <p className="text-[11px] font-medium text-[#8a6d00]">{recovering ? '다시 찾은 위치' : '현위치'}</p>
@@ -371,6 +382,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
       <label htmlFor="recognition-consent-inline" className="mt-3 flex items-start gap-2 text-note text-ink-sub"><input id="recognition-consent-inline" type="checkbox" checked={collectionConsent}
         onChange={(event) => setCollectionConsent(event.target.checked)} className="mt-1" />
         <span>인식 개선용 OCR·사진 자료 수집에 동의합니다. 글자는 주변을 가리고, 글자가 없는 사진은 강하게 픽셀화합니다. 안전하지 않으면 이미지를 저장하지 않습니다. 동의하지 않아도 길안내를 사용할 수 있습니다.</span></label>
+      {collectionConsent && collectionNotice && <p role="status" className="mt-2 text-note text-ink-sub">{collectionNotice}</p>}
       <label htmlFor="ocr-start-floor" className="mt-3 flex items-center gap-2 text-note text-ink-sub">
         알고 있는 층
         <select id="ocr-start-floor" value={floor} onChange={(event) => setFloor(event.target.value as FloorId | '')}

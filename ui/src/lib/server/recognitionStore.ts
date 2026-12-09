@@ -3,6 +3,7 @@ import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import path from 'node:path';
 
+import { createClient } from '@supabase/supabase-js';
 import sharp from 'sharp';
 
 import { STATION } from '@/lib/station/data';
@@ -37,7 +38,63 @@ export interface CollectedRecognition {
 const root = path.resolve(/* turbopackIgnore: true */ process.env.RECOGNITION_STORAGE_DIR ?? path.join(process.cwd(), '.local/recognition'));
 const recordsDir = path.join(root, 'records');
 const imagesDir = path.join(root, 'images');
+const supabaseUrl = () => process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseEnabled = () => Boolean(supabaseUrl() &&
+  (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY));
+const bucketName = 'recognition-private';
+const recordPath = (id: string) => `records/${id}.json`;
+const imagePath = (id: string) => `images/${id}.webp`;
 const knownIds = new Set(STATION.places.map((place) => place.id));
+
+function privateStorage() {
+  const url = supabaseUrl();
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error('Supabase storage is not configured');
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
+    .storage.from(bucketName);
+}
+
+async function readObject(pathname: string) {
+  const { data, error } = await privateStorage().download(pathname);
+  if (error) {
+    if (error.statusCode === '404') return null;
+    throw error;
+  }
+  return Buffer.from(await data.arrayBuffer());
+}
+
+async function loadRecord(id: string) {
+  if (supabaseEnabled()) {
+    const body = await readObject(recordPath(id));
+    return body ? JSON.parse(body.toString('utf8')) as CollectedRecognition : null;
+  }
+  const body = await readFile(path.join(recordsDir, `${id}.json`), 'utf8').catch(() => null);
+  return body ? JSON.parse(body) as CollectedRecognition : null;
+}
+
+async function writeRecord(record: CollectedRecognition, update = false) {
+  if (supabaseEnabled()) {
+    // ponytail: Storage 덮어쓰기는 동시 검수 충돌을 감지하지 못한다. 다중 관리자 운영 시 DB 행 버전으로 교체한다.
+    const { error } = await privateStorage().upload(recordPath(record.id), JSON.stringify(record), {
+      contentType: 'application/json', upsert: update, cacheControl: '0',
+    });
+    if (error) throw error;
+    return;
+  }
+  await mkdir(recordsDir, { recursive: true });
+  await writeFile(path.join(recordsDir, `${record.id}.json`), JSON.stringify(record, null, 2),
+    update ? undefined : { flag: 'wx' });
+}
+
+async function writeImage(id: string, image: Buffer) {
+  if (supabaseEnabled()) {
+    const { error } = await privateStorage().upload(imagePath(id), image, { contentType: 'image/webp' });
+    if (error) throw error;
+    return;
+  }
+  await mkdir(imagesDir, { recursive: true });
+  await writeFile(path.join(imagesDir, `${id}.webp`), image, { flag: 'wx' });
+}
 
 function redactPersonalText(value: string) {
   return value.replace(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/g, '[이메일 가림]')
@@ -45,12 +102,23 @@ function redactPersonalText(value: string) {
 }
 
 export function storageEnabled() {
-  return process.env.NODE_ENV !== 'production' || Boolean(process.env.RECOGNITION_STORAGE_DIR);
+  return supabaseEnabled() || (!process.env.VERCEL &&
+    (process.env.NODE_ENV !== 'production' || Boolean(process.env.RECOGNITION_STORAGE_DIR)));
 }
 
 export async function recognitionStorageStatus() {
+  if (supabaseEnabled()) {
+    try {
+      const { error } = await privateStorage().list('records', { limit: 1 });
+      if (error) throw error;
+      return { mode: '비공개 Supabase Storage', writable: true, persistentVerified: false };
+    } catch {
+      return { mode: '비공개 Supabase Storage 연결 오류', writable: false, persistentVerified: false };
+    }
+  }
   const configured = Boolean(process.env.RECOGNITION_STORAGE_DIR);
-  if (!storageEnabled()) return { mode: '운영 저장소 미설정', writable: false, persistentVerified: false };
+  if (!storageEnabled()) return { mode: process.env.VERCEL ? '비공개 Supabase Storage 연결 필요' : '운영 저장소 미설정',
+    writable: false, persistentVerified: false };
   try {
     await mkdir(root, { recursive: true });
     await access(root, constants.W_OK);
@@ -64,6 +132,26 @@ export async function recognitionStorageStatus() {
 
 export async function listCollected(): Promise<CollectedRecognition[]> {
   if (!storageEnabled()) return [];
+  if (supabaseEnabled()) {
+    const names: string[] = [];
+    let offset = 0;
+    let hasMore = true;
+    // ponytail: 전체 기록을 훑는다. 수집량이 커지면 인덱스 DB와 페이지 단위 조회로 교체한다.
+    while (hasMore) {
+      // eslint-disable-next-line no-await-in-loop
+      const { data, error } = await privateStorage().list('records', { limit: 100, offset });
+      if (error) throw error;
+      names.push(...data.filter((item) => /^[a-f0-9-]{36}\.json$/.test(item.name)).map((item) => item.name));
+      offset += data.length;
+      hasMore = data.length === 100;
+    }
+    const records = await Promise.all(names.map(async (name) => {
+      const body = await readObject(`records/${name}`);
+      return body ? JSON.parse(body.toString('utf8')) as CollectedRecognition : null;
+    }));
+    return records.filter((record): record is CollectedRecognition => Boolean(record))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
   const names = await readdir(recordsDir).catch(() => []);
   const records = await Promise.all(names.filter((name) => /^[a-f0-9-]+\.json$/.test(name)).map(async (name) => {
     try { return JSON.parse(await readFile(path.join(recordsDir, name), 'utf8')) as CollectedRecognition; }
@@ -78,7 +166,9 @@ export async function readCollectedImage(id: string) {
   const record = (await listCollected()).find((item) => item.id === id);
   const ref = record?.imageRefId ?? (record?.imageStored ? id : null);
   if (!ref || !/^[a-f0-9-]{36}$/.test(ref)) return null;
-  return readFile(path.join(imagesDir, `${ref}.jpg`)).catch(() => null);
+  if (supabaseEnabled()) return await readObject(imagePath(ref)) ?? readObject(`images/${ref}.jpg`);
+  return readFile(path.join(imagesDir, `${ref}.webp`))
+    .catch(() => readFile(path.join(imagesDir, `${ref}.jpg`)).catch(() => null));
 }
 
 /* eslint-disable no-bitwise -- perceptual image hashes operate on bits */
@@ -124,6 +214,8 @@ export async function saveCollected(input: {
     confirmationTokenHash: createHash('sha256').update(confirmationToken).digest('hex'),
   };
   const original = Buffer.from(input.image, 'base64');
+  const previous = await listCollected();
+  let imageToStore: Buffer | null = null;
   if (original.length > 0 && original.length <= 3 * 1024 * 1024) {
     try {
     const meta = await sharp(original).metadata();
@@ -144,17 +236,16 @@ export async function saveCollected(input: {
     if (hasSafeText) {
       const overlays = await Promise.all(boxes.map(async (box) => ({ input: await sharp(original).extract(box).toBuffer(), left: box.left, top: box.top })));
       masked = await sharp({ create: { width, height, channels: 3, background: '#111827' } })
-        .composite(overlays).jpeg({ quality: 72 }).toBuffer();
+        .composite(overlays).webp({ quality: 72 }).toBuffer();
       record.privacyStatus = 'TEXT_REGIONS_ONLY';
     } else {
       const tiny = await sharp(original).resize(16, 16, { fit: 'fill' }).greyscale().toBuffer();
-      masked = await sharp(tiny).resize(width, height, { kernel: 'nearest' }).jpeg({ quality: 60 }).toBuffer();
+      masked = await sharp(tiny).resize(width, height, { kernel: 'nearest' }).webp({ quality: 60 }).toBuffer();
       record.privacyStatus = 'PIXELATED_PREVIEW';
     }
     if (masked) {
       const hash = createHash('sha256').update(masked).digest('hex');
       const visualHash = await dhash(original);
-      const previous = await listCollected();
       const duplicate = previous.find((item) => item.imageDhash && item.imageRefId && distance(item.imageDhash, visualHash) <= 4);
       record.imageSha256 = hash;
       record.imageDhash = visualHash;
@@ -162,8 +253,7 @@ export async function saveCollected(input: {
       record.imageRefId = duplicate?.imageRefId ?? null;
       const mappedCount = previous.filter((item) => item.facilityId !== null && item.facilityId === candidateIds[0] && item.imageStored).length;
       if (!duplicate && (candidateIds.length !== 1 || mappedCount < 30)) {
-        await mkdir(imagesDir, { recursive: true });
-        await writeFile(path.join(imagesDir, `${id}.jpg`), masked, { flag: 'wx' });
+        imageToStore = masked;
         record.imageStored = true;
         record.imageRefId = id;
       }
@@ -174,28 +264,27 @@ export async function saveCollected(input: {
       record.imageRefId = null;
     }
   }
-  await mkdir(recordsDir, { recursive: true });
-  await writeFile(path.join(recordsDir, `${id}.json`), JSON.stringify(record, null, 2), { flag: 'wx' });
+  if (imageToStore) await writeImage(id, imageToStore);
+  await writeRecord(record);
   return { record, confirmationToken };
 }
 
 export async function confirmCollected(id: string, token: string, facilityId: number) {
   if (!/^[a-f0-9-]{36}$/.test(id) || !/^[a-f0-9]{48}$/.test(token) || !knownIds.has(facilityId)) return false;
-  const records = await listCollected();
-  const record = records.find((item) => item.id === id);
+  const record = await loadRecord(id);
   if (!record || record.reviewStatus !== 'PENDING' || record.confirmedByUser) return false;
   const supplied = Buffer.from(createHash('sha256').update(token).digest('hex'));
   const expected = Buffer.from(record.confirmationTokenHash);
   if (!timingSafeEqual(supplied, expected)) return false;
-  await writeFile(path.join(recordsDir, `${id}.json`), JSON.stringify({ ...record, facilityId, confirmedByUser: true }, null, 2));
+  await writeRecord({ ...record, facilityId, confirmedByUser: true }, true);
   return true;
 }
 
 export async function reviewCollected(id: string, facilityId: number | null, reviewStatus: CollectedRecognition['reviewStatus']) {
-  const records = await listCollected();
-  const record = records.find((item) => item.id === id);
+  if (!/^[a-f0-9-]{36}$/.test(id)) return null;
+  const record = await loadRecord(id);
   if (!record || (facilityId !== null && !knownIds.has(facilityId))) return null;
   const updated = { ...record, facilityId, reviewStatus };
-  await writeFile(path.join(recordsDir, `${id}.json`), JSON.stringify(updated, null, 2));
+  await writeRecord(updated, true);
   return updated;
 }
