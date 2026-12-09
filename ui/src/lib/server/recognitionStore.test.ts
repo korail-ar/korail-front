@@ -17,7 +17,7 @@ afterAll(async () => {
 });
 
 describe('private recognition collection', () => {
-  it('masks OCR words, shares OCR and ORB images, and pixelates textless failures', async () => {
+  it('stores full OCR and ORB frames separately and rejects invalid images', async () => {
     const image = (await sharp({ create: { width: 100, height: 100, channels: 3, background: '#ffffff' } })
       .jpeg().toBuffer()).toString('base64');
     const input = { image, status: 'SUCCESS' as const, candidateIds: [26], text: 'MARUNOVA 010-1234-5678',
@@ -29,29 +29,35 @@ describe('private recognition collection', () => {
     expect(first.record.recognizedText).not.toContain('010-1234-5678');
     const storedImage = await store.readCollectedImage(first.record.id);
     expect(storedImage).not.toBeNull();
+    expect(first.record.privacyStatus).toBe('FULL_FRAME');
     expect((await sharp(storedImage!).metadata()).format).toBe('webp');
     const corner = await sharp(storedImage!).extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
-    expect(corner[0]).toBeLessThan(80);
+    expect(corner[0]).toBeGreaterThan(240);
 
-    const duplicate = await store.saveCollected({ ...input, engine: 'ORB', text: '', fields: [],
+    const orb = await store.saveCollected({ ...input, engine: 'ORB', text: '', fields: [],
       orbStatus: 'NEEDS_OCR', orbElapsedMs: 24, orbCandidateHash: null });
-    expect(duplicate.record.imageStored).toBe(false);
-    expect(duplicate.record.duplicateOf).toBe(first.record.id);
-    expect(duplicate.record.imageRefId).toBe(first.record.id);
-    expect(duplicate.record.engine).toBe('ORB');
-    expect(await store.readCollectedImage(duplicate.record.id)).toEqual(storedImage);
+    expect(orb.record.imageStored).toBe(true);
+    expect(orb.record.duplicateOf).toBeNull();
+    expect(orb.record.imageRefId).toBe(orb.record.id);
+    expect(orb.record.engine).toBe('ORB');
+    expect(await store.readCollectedImage(orb.record.id)).toEqual(storedImage);
 
     const failure = await store.saveCollected({ ...input, status: 'FAILURE', fields: [], text: '', error: 'OCR failed' });
-    expect(failure.record.privacyStatus).toBe('PIXELATED_PREVIEW');
-    expect(failure.record.imageRefId).toBe(first.record.id);
+    expect(failure.record.privacyStatus).toBe('FULL_FRAME');
+    expect(failure.record.imageRefId).toBe(failure.record.id);
 
     const differentImage = (await sharp({ create: { width: 100, height: 100, channels: 3, background: '#d00000' } })
       .jpeg().toBuffer()).toString('base64');
     const separateFailure = await store.saveCollected({ ...input, image: differentImage, status: 'FAILURE',
       fields: [], text: '', error: 'no text' });
     expect(separateFailure.record.imageStored).toBe(true);
-    expect(separateFailure.record.privacyStatus).toBe('PIXELATED_PREVIEW');
+    expect(separateFailure.record.privacyStatus).toBe('FULL_FRAME');
     expect(await store.readCollectedImage(separateFailure.record.id)).not.toBeNull();
+    const nearbyImage = (await sharp({ create: { width: 100, height: 100, channels: 3, background: '#d10000' } })
+      .jpeg().toBuffer()).toString('base64');
+    const nearbyFailure = await store.saveCollected({ ...input, image: nearbyImage, status: 'FAILURE', fields: [], text: '' });
+    expect(nearbyFailure.record.imageStored).toBe(true);
+    expect(nearbyFailure.record.imageDhash).toBe(separateFailure.record.imageDhash);
 
     const unsafe = await store.saveCollected({ ...input, image: 'YQ==', fields: [], status: 'FAILURE' });
     expect(unsafe.record.privacyStatus).toBe('NO_SAFE_IMAGE');

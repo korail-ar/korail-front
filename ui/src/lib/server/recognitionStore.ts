@@ -23,7 +23,7 @@ export interface CollectedRecognition {
   imageSha256: string | null;
   imageDhash: string | null;
   duplicateOf: string | null;
-  privacyStatus: 'TEXT_REGIONS_ONLY' | 'PIXELATED_PREVIEW' | 'NO_SAFE_IMAGE';
+  privacyStatus: 'TEXT_REGIONS_ONLY' | 'PIXELATED_PREVIEW' | 'FULL_FRAME' | 'NO_SAFE_IMAGE';
   source: 'CAMERA_OCR' | 'CAMERA_ORB';
   engine: 'OCR' | 'ORB';
   orbStatus: string | null;
@@ -183,13 +183,6 @@ async function dhash(image: Buffer) {
   return ((bits << 12n) | tint).toString(16).padStart(19, '0');
 }
 
-function distance(a: string, b: string) {
-  let v = BigInt(`0x${a}`) ^ BigInt(`0x${b}`);
-  let count = 0;
-  while (v) { count += Number(v & 1n); v >>= 1n; }
-  return count;
-}
-
 export async function saveCollected(input: {
   image: string; status: 'SUCCESS' | 'FAILURE'; candidateIds: number[]; engine?: 'OCR' | 'ORB';
   text: string; confidence: number | null; error: string | null;
@@ -214,50 +207,22 @@ export async function saveCollected(input: {
     confirmationTokenHash: createHash('sha256').update(confirmationToken).digest('hex'),
   };
   const original = Buffer.from(input.image, 'base64');
-  const previous = await listCollected();
   let imageToStore: Buffer | null = null;
   if (original.length > 0 && original.length <= 3 * 1024 * 1024) {
     try {
-    const meta = await sharp(original).metadata();
-    const width = meta.width ?? 0;
-    const height = meta.height ?? 0;
-    if (width < 32 || height < 32 || width * height > 2_000_000) throw new Error('Unsafe image dimensions');
-    const boxes = input.fields.filter(({ text }) => !/(?:\d[\s-]?){7,}|@|주민등록|전화번호|휴대폰|이메일/i.test(text)).map(({ vertices }) => {
-      const xs = vertices.map((point) => point.x);
-      const ys = vertices.map((point) => point.y);
-      const left = Math.max(0, Math.floor(Math.min(...xs)));
-      const top = Math.max(0, Math.floor(Math.min(...ys)));
-      const right = Math.min(width, Math.ceil(Math.max(...xs)));
-      const bottom = Math.min(height, Math.ceil(Math.max(...ys)));
-      return { left, top, width: right - left, height: bottom - top };
-    }).filter((box) => box.width > 0 && box.height > 0 && box.width * box.height < width * height * 0.15);
-    const hasSafeText = boxes.length > 0 && boxes.reduce((sum, box) => sum + box.width * box.height, 0) < width * height * 0.4;
-    let masked: Buffer | null = null;
-    if (hasSafeText) {
-      const overlays = await Promise.all(boxes.map(async (box) => ({ input: await sharp(original).extract(box).toBuffer(), left: box.left, top: box.top })));
-      masked = await sharp({ create: { width, height, channels: 3, background: '#111827' } })
-        .composite(overlays).webp({ quality: 72 }).toBuffer();
-      record.privacyStatus = 'TEXT_REGIONS_ONLY';
-    } else {
-      const tiny = await sharp(original).resize(16, 16, { fit: 'fill' }).greyscale().toBuffer();
-      masked = await sharp(tiny).resize(width, height, { kernel: 'nearest' }).webp({ quality: 60 }).toBuffer();
-      record.privacyStatus = 'PIXELATED_PREVIEW';
-    }
-    if (masked) {
-      const hash = createHash('sha256').update(masked).digest('hex');
+      const meta = await sharp(original).metadata();
+      const width = meta.width ?? 0;
+      const height = meta.height ?? 0;
+      if (width < 32 || height < 32 || width * height > 2_000_000) throw new Error('Unsafe image dimensions');
+      const frame = await sharp(original).webp({ quality: 72 }).toBuffer();
+      const hash = createHash('sha256').update(frame).digest('hex');
       const visualHash = await dhash(original);
-      const duplicate = previous.find((item) => item.imageDhash && item.imageRefId && distance(item.imageDhash, visualHash) <= 4);
       record.imageSha256 = hash;
       record.imageDhash = visualHash;
-      record.duplicateOf = duplicate?.id ?? null;
-      record.imageRefId = duplicate?.imageRefId ?? null;
-      const mappedCount = previous.filter((item) => item.facilityId !== null && item.facilityId === candidateIds[0] && item.imageStored).length;
-      if (!duplicate && (candidateIds.length !== 1 || mappedCount < 30)) {
-        imageToStore = masked;
-        record.imageStored = true;
-        record.imageRefId = id;
-      }
-    }
+      record.imageRefId = id;
+      record.privacyStatus = 'FULL_FRAME';
+      imageToStore = frame;
+      record.imageStored = true;
     } catch {
       record.privacyStatus = 'NO_SAFE_IMAGE';
       record.imageStored = false;

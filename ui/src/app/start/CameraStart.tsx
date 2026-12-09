@@ -318,7 +318,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
           disabled={busy || configured !== true} className="sr-only">간판 글자 읽기</button>
         <section className="relative z-10 mt-auto rounded-t-[24px] bg-surface px-5 pt-2.5 pb-[max(34px,env(safe-area-inset-bottom))] text-ink shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" aria-label="카메라 안내">
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d5dae3]" aria-hidden="true" />
-          <p className="mb-3 text-xs text-ink-sub">카메라 촬영 자료는 인식 개선을 위해 저장됩니다. 글자 주변은 가리고, 글자가 없는 사진은 픽셀화합니다.</p>
+          <p className="mb-3 text-xs text-ink-sub">인식 시점의 카메라 화면 전체를 데이터 수집용 WebP 사진으로 비공개 저장합니다. 사람이나 개인정보가 화면에 들어가지 않게 주의해 주세요.</p>
           {collectionNotice && <p role="status" className="mb-2 text-xs text-ink-sub">{collectionNotice}</p>}
           {recognizedPlace && (
             <div className="mb-3 rounded-[14px] bg-[#fff8db] px-3.5 py-3">
@@ -374,7 +374,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
     <section className="mt-5 rounded-lg border border-line bg-surface p-4" aria-label="카메라로 출발지 찾기">
       <h3 className="text-heading text-ink">카메라로 출발지 찾기</h3>
       <p className="mt-1 text-note text-ink-sub">주변 시설 간판을 읽고, 현재 서 있는 곳을 직접 확인해 주세요.</p>
-      <p className="mt-3 text-note text-ink-sub">카메라 촬영 자료는 인식 개선을 위해 저장됩니다. 글자 주변은 가리고, 글자가 없는 사진은 픽셀화합니다.</p>
+      <p className="mt-3 text-note text-ink-sub">인식 시점의 카메라 화면 전체를 데이터 수집용 WebP 사진으로 비공개 저장합니다. 사람이나 개인정보가 화면에 들어가지 않게 주의해 주세요.</p>
       {collectionNotice && <p role="status" className="mt-2 text-note text-ink-sub">{collectionNotice}</p>}
       <label htmlFor="ocr-start-floor" className="mt-3 flex items-center gap-2 text-note text-ink-sub">
         알고 있는 층

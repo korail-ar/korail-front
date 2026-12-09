@@ -35,6 +35,7 @@ describe('private Supabase recognition storage', () => {
     const saved = await store.saveCollected({ image, status: 'FAILURE', candidateIds: [], text: '',
       confidence: null, error: 'no match', fields: [] });
     expect(saved.record.imageStored).toBe(true);
+    expect(saved.record.privacyStatus).toBe('FULL_FRAME');
     const storedImage = await store.readCollectedImage(saved.record.id);
     expect((await sharp(storedImage!).metadata()).format).toBe('webp');
     expect(await store.confirmCollected(saved.record.id, saved.confirmationToken, 26)).toBe(true);
