@@ -241,32 +241,33 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
       });
       const result: { ok?: boolean; text?: string; message?: string; confidence?: number | null; upstreamMs?: number;
         fields?: { text: string; vertices: { x: number; y: number }[] }[] } = await response.json();
-      const candidates = result.ok ? matchOcrStart(result.text ?? '', floorRef.current || undefined).candidates : [];
+      const readText = result.text ?? '';
+      const placeMatch = matchOcrStart(readText, floorRef.current || undefined);
+      const candidates = result.ok ? placeMatch.candidates : [];
+      const matched = candidates.some((candidate) => candidate.routeReady);
       collectionQueued = true;
       fetch('/api/recognition-collection', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ image, status: result.ok && result.text ? 'SUCCESS' : 'FAILURE',
-            candidateIds: candidates.map((candidate) => candidate.place.id), text: result.text ?? '',
-            confidence: result.confidence ?? null, fields: result.fields ?? [], ocrUpstreamMs: result.upstreamMs ?? null,
-            error: result.ok ? null : result.message ?? 'OCR failed' }),
-        }).then((saved) => {
-          setCollectionNotice(saved.ok ? '촬영 자료가 저장됐어요.' : '촬영 자료를 저장하지 못했어요.');
-          return saved.ok ? saved.json() : null;
-        })
-          .then((saved: { id: string; confirmationToken: string } | null) => {
-            if (!saved || captureSequence.current !== sequence) return;
-            capturedSample.current = { id: saved.id, token: saved.confirmationToken };
-            if (chosenFacility.current !== null) {
-              fetch(`/api/recognition-collection/${saved.id}/confirm`, { method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ token: saved.confirmationToken, facilityId: chosenFacility.current }) }).catch(() => {});
-            }
-          }).catch(() => setCollectionNotice('촬영 자료를 저장하지 못했어요.'));
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image, status: matched ? 'SUCCESS' : 'FAILURE',
+          candidateIds: candidates.map((candidate) => candidate.place.id), text: readText,
+          confidence: result.confidence ?? null, fields: result.fields ?? [], ocrUpstreamMs: result.upstreamMs ?? null,
+          error: result.ok ? null : result.message ?? 'OCR failed' }),
+      }).then((saved) => {
+        setCollectionNotice(saved.ok ? '촬영 자료가 저장됐어요.' : '촬영 자료를 저장하지 못했어요.');
+        return saved.ok ? saved.json() : null;
+      })
+        .then((saved: { id: string; confirmationToken: string } | null) => {
+          if (!saved || captureSequence.current !== sequence) return;
+          capturedSample.current = { id: saved.id, token: saved.confirmationToken };
+          if (chosenFacility.current !== null) {
+            fetch(`/api/recognition-collection/${saved.id}/confirm`, { method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ token: saved.confirmationToken, facilityId: chosenFacility.current }) }).catch(() => {});
+          }
+        }).catch(() => setCollectionNotice('촬영 자료를 저장하지 못했어요.'));
       if (!response.ok || !result.ok) throw new Error(result.message ?? '글자를 읽지 못했어요.');
-      const readText = result.text ?? '';
       setText(readText);
-      const placeMatch = matchOcrStart(readText, floorRef.current || undefined);
-      if (placeMatch.candidates.some((candidate) => candidate.routeReady)) {
+      if (matched) {
         setMessage('시설을 찾았습니다. 표시된 현위치가 맞는지 확인해 주세요.');
       } else if (matchOcrReference(readText, ocrReferences.current)) {
         setMessage('사전 사진의 글자와 비슷해요. 표시된 현위치를 확인해 주세요.');
