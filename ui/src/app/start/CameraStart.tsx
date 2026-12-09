@@ -47,7 +47,6 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
   const latestOrbSampleId = useRef(0);
   const lastOrbCollection = useRef(0);
   const orbFrames = useRef(new Map<number, Promise<string>>());
-  const collectionConsentRef = useRef(false);
   const [workerReady, setWorkerReady] = useState(false);
   const [imageMatch, setImageMatch] = useState<{ landmarkId: string; nodeId: string; sha256: string } | null>(null);
   const [open, setOpen] = useState(false);
@@ -56,9 +55,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const [collectionConsent, setCollectionConsent] = useState(false);
   const [collectionNotice, setCollectionNotice] = useState('');
-  useEffect(() => { collectionConsentRef.current = collectionConsent; }, [collectionConsent]);
   const match = useMemo(() => matchOcrStart(text, floor || undefined), [text, floor]);
   const recognizedPlace = STATION.places.find((place) =>
     imageMatch?.landmarkId === `facility:${place.id}` && imageMatch.nodeId === place.routeNodeId)
@@ -77,10 +74,9 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
       const frame = orbFrames.current.get(data.id);
       if (frame) {
         orbFrames.current.delete(data.id);
-        if (collectionConsentRef.current) {
-          frame.then((image) => image && collectionConsentRef.current ? fetch('/api/recognition-collection', {
+        frame.then((image) => image ? fetch('/api/recognition-collection', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ consent: true, image, engine: 'ORB',
+            body: JSON.stringify({ image, engine: 'ORB',
               status: data.status === 'MATCH' ? 'SUCCESS' : 'FAILURE',
               candidateIds: (data.candidates ?? []).flatMap((candidate: { landmarkId?: string; verificationStatus?: string }) => {
                 const id = candidate.verificationStatus === 'VERIFIED' ? /^facility:(\d+)$/.exec(candidate.landmarkId ?? '')?.[1] : null;
@@ -102,7 +98,6 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
                   body: JSON.stringify({ token: saved.confirmationToken, facilityId: chosenFacility.current }) }).catch(() => {});
               }
             }).catch(() => setCollectionNotice('촬영 자료를 저장하지 못했어요.'));
-        }
       }
       if (data.type === 'error') { setWorkerReady(false); return; }
       const candidate = data.candidates?.[0];
@@ -136,7 +131,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
       workerBusy.current = true;
       orbSequence.current += 1;
       const id = orbSequence.current;
-      if (collectionConsentRef.current && (lastOrbCollection.current === 0 || performance.now() - lastOrbCollection.current >= 30_000)) {
+      if (lastOrbCollection.current === 0 || performance.now() - lastOrbCollection.current >= 30_000) {
         lastOrbCollection.current = performance.now();
         latestOrbSampleId.current = id;
         capturedOrb.current = null;
@@ -230,7 +225,9 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
     lastOcr.current = performance.now();
     setBusy(true);
     setMessage('간판 글자를 읽는 중이에요.');
+    setCollectionNotice('');
     let image = '';
+    let collectionQueued = false;
     try {
       const scale = Math.min(1, 960 / Math.max(source.videoWidth, source.videoHeight));
       const canvas = document.createElement('canvas');
@@ -244,11 +241,11 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
       });
       const result: { ok?: boolean; text?: string; message?: string; confidence?: number | null; upstreamMs?: number;
         fields?: { text: string; vertices: { x: number; y: number }[] }[] } = await response.json();
-      if (collectionConsent) {
-        const candidates = result.ok ? matchOcrStart(result.text ?? '', floorRef.current || undefined).candidates : [];
-        fetch('/api/recognition-collection', {
+      const candidates = result.ok ? matchOcrStart(result.text ?? '', floorRef.current || undefined).candidates : [];
+      collectionQueued = true;
+      fetch('/api/recognition-collection', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ consent: true, image, status: result.ok && result.text ? 'SUCCESS' : 'FAILURE',
+          body: JSON.stringify({ image, status: result.ok && result.text ? 'SUCCESS' : 'FAILURE',
             candidateIds: candidates.map((candidate) => candidate.place.id), text: result.text ?? '',
             confidence: result.confidence ?? null, fields: result.fields ?? [], ocrUpstreamMs: result.upstreamMs ?? null,
             error: result.ok ? null : result.message ?? 'OCR failed' }),
@@ -265,7 +262,6 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
                 body: JSON.stringify({ token: saved.confirmationToken, facilityId: chosenFacility.current }) }).catch(() => {});
             }
           }).catch(() => setCollectionNotice('촬영 자료를 저장하지 못했어요.'));
-      }
       if (!response.ok || !result.ok) throw new Error(result.message ?? '글자를 읽지 못했어요.');
       const readText = result.text ?? '';
       setText(readText);
@@ -280,10 +276,10 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
         setMessage('글자가 보이지 않습니다. 간판을 화면 중앙에 맞춰 주세요.');
       }
     } catch (error) {
-      if (collectionConsent && image && error instanceof TypeError) {
+      if (image && !collectionQueued) {
         fetch('/api/recognition-collection', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ consent: true, image, status: 'FAILURE', candidateIds: [], text: '', fields: [],
-            confidence: null, error: error.message }) })
+          body: JSON.stringify({ image, status: 'FAILURE', candidateIds: [], text: '', fields: [],
+            confidence: null, error: error instanceof Error ? error.message : 'OCR request failed' }) })
           .then((saved) => setCollectionNotice(saved.ok ? '촬영 자료가 저장됐어요.' : '촬영 자료를 저장하지 못했어요.'))
           .catch(() => setCollectionNotice('촬영 자료를 저장하지 못했어요.'));
       }
@@ -321,10 +317,8 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
           disabled={busy || configured !== true} className="sr-only">간판 글자 읽기</button>
         <section className="relative z-10 mt-auto rounded-t-[24px] bg-surface px-5 pt-2.5 pb-[max(34px,env(safe-area-inset-bottom))] text-ink shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" aria-label="카메라 안내">
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d5dae3]" aria-hidden="true" />
-          <label htmlFor="recognition-consent-fullscreen" className="mb-3 flex items-start gap-2 text-xs text-ink-sub"><input id="recognition-consent-fullscreen" type="checkbox" checked={collectionConsent}
-            onChange={(event) => setCollectionConsent(event.target.checked)} className="mt-0.5" />
-            <span>인식 개선용 OCR·사진 자료 수집에 동의합니다. 글자는 주변을 가리고, 글자가 없는 사진은 강하게 픽셀화합니다. 안전하지 않으면 이미지를 저장하지 않습니다. 동의하지 않아도 길안내를 사용할 수 있습니다.</span></label>
-          {collectionConsent && collectionNotice && <p role="status" className="mb-2 text-xs text-ink-sub">{collectionNotice}</p>}
+          <p className="mb-3 text-xs text-ink-sub">카메라 촬영 자료는 인식 개선을 위해 저장됩니다. 글자 주변은 가리고, 글자가 없는 사진은 픽셀화합니다.</p>
+          {collectionNotice && <p role="status" className="mb-2 text-xs text-ink-sub">{collectionNotice}</p>}
           {recognizedPlace && (
             <div className="mb-3 rounded-[14px] bg-[#fff8db] px-3.5 py-3">
               <p className="text-[11px] font-medium text-[#8a6d00]">{recovering ? '다시 찾은 위치' : '현위치'}</p>
@@ -355,7 +349,7 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
           </Link>}
           {!open && <button type="button" onClick={start}
             className="mt-3 text-[14px] font-bold text-brand-press">카메라 다시 켜기</button>}
-          {!workerReady && open && <button type="button" onClick={recognize} disabled={busy}
+          {open && <button type="button" onClick={recognize} disabled={busy}
             className="mt-3 text-[14px] font-bold text-brand-press">지금 간판 읽기</button>}
           {!recognizedPlace && imageMatch && STATION.places.filter((place) =>
             imageMatch.landmarkId === `facility:${place.id}` && imageMatch.nodeId === place.routeNodeId
@@ -379,10 +373,8 @@ export default function CameraStart({ onSelect, variant = 'inline', recovering =
     <section className="mt-5 rounded-lg border border-line bg-surface p-4" aria-label="카메라로 출발지 찾기">
       <h3 className="text-heading text-ink">카메라로 출발지 찾기</h3>
       <p className="mt-1 text-note text-ink-sub">주변 시설 간판을 읽고, 현재 서 있는 곳을 직접 확인해 주세요.</p>
-      <label htmlFor="recognition-consent-inline" className="mt-3 flex items-start gap-2 text-note text-ink-sub"><input id="recognition-consent-inline" type="checkbox" checked={collectionConsent}
-        onChange={(event) => setCollectionConsent(event.target.checked)} className="mt-1" />
-        <span>인식 개선용 OCR·사진 자료 수집에 동의합니다. 글자는 주변을 가리고, 글자가 없는 사진은 강하게 픽셀화합니다. 안전하지 않으면 이미지를 저장하지 않습니다. 동의하지 않아도 길안내를 사용할 수 있습니다.</span></label>
-      {collectionConsent && collectionNotice && <p role="status" className="mt-2 text-note text-ink-sub">{collectionNotice}</p>}
+      <p className="mt-3 text-note text-ink-sub">카메라 촬영 자료는 인식 개선을 위해 저장됩니다. 글자 주변은 가리고, 글자가 없는 사진은 픽셀화합니다.</p>
+      {collectionNotice && <p role="status" className="mt-2 text-note text-ink-sub">{collectionNotice}</p>}
       <label htmlFor="ocr-start-floor" className="mt-3 flex items-center gap-2 text-note text-ink-sub">
         알고 있는 층
         <select id="ocr-start-floor" value={floor} onChange={(event) => setFloor(event.target.value as FloorId | '')}

@@ -30,7 +30,7 @@ export interface CollectedRecognition {
   orbElapsedMs: number | null;
   ocrUpstreamMs: number | null;
   orbCandidateHash: string | null;
-  consentGranted: true;
+  consentGranted: boolean;
   confirmedByUser: boolean;
   confirmationTokenHash: string;
 }
@@ -210,7 +210,7 @@ export async function saveCollected(input: {
     engine: input.engine === 'ORB' ? 'ORB' : 'OCR', orbStatus: input.orbStatus ?? null,
     orbElapsedMs: input.orbElapsedMs ?? null, orbCandidateHash: input.orbCandidateHash ?? null,
     ocrUpstreamMs: input.ocrUpstreamMs ?? null,
-    consentGranted: true, confirmedByUser: false,
+    consentGranted: false, confirmedByUser: false,
     confirmationTokenHash: createHash('sha256').update(confirmationToken).digest('hex'),
   };
   const original = Buffer.from(input.image, 'base64');

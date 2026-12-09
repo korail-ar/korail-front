@@ -18,9 +18,9 @@ export async function POST(request: NextRequest) {
   times.push(now);
   recent.set(ip, times);
   const body: unknown = await request.json().catch(() => null);
-  if (!body || typeof body !== 'object' || !('consent' in body) || body.consent !== true || !('image' in body)
+  if (!body || typeof body !== 'object' || !('image' in body)
       || typeof body.image !== 'string' || !/^[A-Za-z0-9+/]+=*$/.test(body.image)) {
-    return NextResponse.json({ error: 'Invalid or unconsented sample' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid sample' }, { status: 400 });
   }
   const data = body as Record<string, unknown>;
   const status = data.status === 'SUCCESS' ? 'SUCCESS' : 'FAILURE';
