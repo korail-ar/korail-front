@@ -98,8 +98,12 @@ export function searchPlaces(
   if (!query) {
     return [];
   }
+  const floorMatch = /^([1-4])(?:층|f)/.exec(query);
+  const floor = floorMatch ? `${floorMatch[1]}F` : null;
+  const nameQuery = floorMatch ? query.slice(floorMatch[0].length) : query;
   return places
-    .map((place) => ({ place, score: scorePlace(place, query) }))
+    .filter((place) => !floor || place.floor === floor)
+    .map((place) => ({ place, score: nameQuery ? scorePlace(place, nameQuery) : 1 }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score || a.place.name.localeCompare(b.place.name, 'ko'))
     .map(({ place }) => place);

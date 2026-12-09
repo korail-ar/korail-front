@@ -5,12 +5,21 @@ import HomeScreen from './HomeScreen';
 
 const home = vi.hoisted<{ view: '3d' | '2d' }>(() => ({ view: '3d' }));
 vi.mock('@/view-models/useHomeViewModel', () => ({ default: () => ({
-  phase: 'done', view: home.view, startName: '대전역', startMarker: undefined,
+  view: home.view, startName: '대전역', startMarker: undefined,
   toggleView: vi.fn(), href: (path: string) => path,
 }) }));
-vi.mock('@/components/StationMap/StationMap', () => ({ default: () => <div>지도</div> }));
+vi.mock('@/components/StationMap/StationMap', () => ({ default: ({ floor }: { floor: string }) => <div data-testid="2d-map" data-floor={floor}>지도</div> }));
 
 describe('Figma home to camera flow', () => {
+  it('switches the 2D floor plan with the floor buttons', () => {
+    home.view = '2d';
+    render(<HomeScreen />);
+    expect(screen.getByTestId('2d-map')).toHaveAttribute('data-floor', '3F');
+    fireEvent.click(screen.getByRole('button', { name: '2F' }));
+    expect(screen.getByTestId('2d-map')).toHaveAttribute('data-floor', '2F');
+    expect(screen.getByRole('button', { name: '2F' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('offers the camera location step before destination selection', () => {
     render(<HomeScreen />);
     expect(screen.getByRole('heading', { name: '먼저 현위치를 찾을게요' })).toBeInTheDocument();

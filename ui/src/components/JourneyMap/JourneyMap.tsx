@@ -27,7 +27,7 @@ export default function JourneyMap({ navigation, mode = 'normal', ...mapProps }:
       <iframe
         ref={frame}
         title="대전역 3D 경로 지도"
-        src="/station-3d.html?embedded=1"
+        src="/last_map/대전역_3D.html?embedded=1"
         onLoad={sendRoute}
         className="absolute inset-0 size-full border-0"
       />

@@ -8,8 +8,6 @@ import Icon from '@/components/Icon/Icon';
 import StationMap from '@/components/StationMap/StationMap';
 import useHomeViewModel from '@/view-models/useHomeViewModel';
 
-import EntryLoading from './EntryLoading';
-
 const FLOORS = ['all', '4F', '3F', '2F', '1F'] as const;
 type Floor = (typeof FLOORS)[number];
 
@@ -18,8 +16,6 @@ export default function HomeScreen() {
   const mapFrame = useRef<HTMLIFrameElement>(null);
   const [floor, setFloor] = useState<Floor>('3F');
   const [mapExpanded, setMapExpanded] = useState(false);
-
-  if (vm.phase !== 'done') return <EntryLoading phase={vm.phase} startName={vm.startName} />;
 
   const chooseFloor = (nextFloor: Floor) => {
     setFloor(nextFloor);
@@ -38,18 +34,19 @@ export default function HomeScreen() {
           </div>
         )}
         {mapExpanded || vm.view === '3d' ? (
-          <iframe ref={mapFrame} src="/station-3d.html?embedded=1" title="대전역 3D 층별 지도"
+          <iframe ref={mapFrame} src="/last_map/대전역_3D.html?embedded=1" title="대전역 3D 층별 지도"
             onLoad={() => chooseFloor(floor)} className="absolute inset-0 h-full w-full border-0" />
         ) : (
-          <StationMap fill start={vm.startMarker} showFloorControl={false} showZoomControl={false} />
+          <StationMap className="absolute inset-0" showEntireFloor useLatestPlan floor={floor === 'all' ? '3F' : floor}
+            showFloorControl={false} showZoomControl={false} />
         )}
-        {(mapExpanded || vm.view === '3d') && <div className={`absolute right-4 z-10 flex flex-col gap-0.5 rounded-[14px] bg-surface p-1 shadow-[0_2px_8px_rgba(0,0,0,0.12)] ${mapExpanded ? 'top-28' : 'top-4'}`} role="group" aria-label="층 선택">
-          {FLOORS.map((item) => <button key={item} type="button" onClick={() => chooseFloor(item)}
-            aria-pressed={floor === item}
+        <div className={`absolute right-4 z-10 flex flex-col gap-0.5 rounded-[14px] bg-surface p-1 shadow-[0_2px_8px_rgba(0,0,0,0.12)] ${mapExpanded ? 'top-28' : 'top-4'}`} role="group" aria-label="층 선택">
+          {(mapExpanded || vm.view === '3d' ? FLOORS : FLOORS.slice(1)).map((item) => <button key={item} type="button" onClick={() => chooseFloor(item)}
+            aria-pressed={floor === item || (vm.view === '2d' && floor === 'all' && item === '3F')}
             className="flex h-[34px] w-10 items-center justify-center rounded-[10px] text-[12px] font-bold text-ink aria-pressed:bg-ink aria-pressed:text-on-color">
             {item === 'all' ? '전체' : item}
           </button>)}
-        </div>}
+        </div>
         {mapExpanded && (
           <Link href={vm.href('/camera')}
             className={`${buttonClassNames('primary')} absolute right-5 bottom-[calc(48px+env(safe-area-inset-bottom))] left-5 z-10`}>

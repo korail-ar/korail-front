@@ -22,6 +22,7 @@ import cn from '@/lib/cn';
 import {
   FLOOR_LABELS,
   FLOOR_PLANS,
+  LATEST_FLOOR_PLANS,
   MAP_FLOORS,
   MAP_VIEWBOXES,
   ROUTE_FLOOR,
@@ -48,6 +49,10 @@ export interface StationMapProps {
   className?: string;
   /** 화면에서 남는 높이를 모두 쓴다(최소 160px). 화면이 낮으면 지도가 먼저 줄어든다. */
   fill?: boolean;
+  /** 홈처럼 전체 평면도를 처음부터 보여준다. */
+  showEntireFloor?: boolean;
+  /** 홈에서는 최종 전달된 평면도를 사용한다. */
+  useLatestPlan?: boolean;
   /** 3층 경로선(층별 경로가 없을 때) */
   route?: readonly MapPoint[];
   /** 층별 경로선. 지도에 보이는 층의 구간만 그린다. */
@@ -114,22 +119,26 @@ function coverZoom(size: Size, [, , width, height]: Bounds): number {
   return Math.max(size.width / width, size.height / height);
 }
 
+function containZoom(size: Size, [, , width, height]: Bounds): number {
+  return Math.min(size.width / width, size.height / height);
+}
+
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
 /**
  * 지도 밖이 보이지 않게 배율과 중심을 지도(viewBox) 안으로 맞춘다.
  * 끌기·확대·다시 맞추기 등 보기를 바꾸는 모든 곳이 이 함수를 거친다.
  */
-function clampView(view: View, size: Size, bounds: Bounds): View {
+function clampView(view: View, size: Size, bounds: Bounds, showEntireFloor = false): View {
   const [x, y, width, height] = bounds;
-  const minZoom = coverZoom(size, bounds);
+  const minZoom = showEntireFloor ? containZoom(size, bounds) : coverZoom(size, bounds);
   const zoom = clamp(view.zoom, minZoom, Math.max(MAX_ZOOM, minZoom));
   const halfWidth = size.width / 2 / zoom;
   const halfHeight = size.height / 2 / zoom;
   return {
     zoom,
-    cx: clamp(view.cx, x + halfWidth, x + width - halfWidth),
-    cy: clamp(view.cy, y + halfHeight, y + height - halfHeight),
+    cx: halfWidth >= width / 2 ? x + width / 2 : clamp(view.cx, x + halfWidth, x + width - halfWidth),
+    cy: halfHeight >= height / 2 ? y + height / 2 : clamp(view.cy, y + halfHeight, y + height - halfHeight),
   };
 }
 
@@ -153,6 +162,8 @@ function fitView(points: readonly MapPoint[], size: Size, insets: Insets): View 
 export default function StationMap({
   className,
   fill = false,
+  showEntireFloor = false,
+  useLatestPlan = false,
   route,
   routeByFloor,
   floor: preferredFloor,
@@ -184,7 +195,7 @@ export default function StationMap({
   const [view, setView] = useState<View | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
 
-  const bounds = MAP_VIEWBOXES[floor];
+  const bounds = useLatestPlan ? LATEST_FLOOR_PLANS[floor].viewBox : MAP_VIEWBOXES[floor];
   const [vbX, vbY, vbWidth, vbHeight] = bounds;
   const isOnFloor = (item?: LabeledPoint) => !!item && (item.floor ?? ROUTE_FLOOR) === floor;
   const routeLines: readonly (readonly MapPoint[])[] = routeByFloor?.[floor]
@@ -192,7 +203,8 @@ export default function StationMap({
   const showStart = isOnFloor(start);
   const showDestination = isOnFloor(destination);
   const isRouteFloor = routeLines.length > 0 || showStart || showDestination;
-  const minZoom = size ? coverZoom(size, bounds) : 0;
+  let minZoom = 0;
+  if (size) minZoom = showEntireFloor ? containZoom(size, bounds) : coverZoom(size, bounds);
 
   const focusPoints = focus
     ?? (routeLines.length ? routeLines.flat() : null)
@@ -206,19 +218,19 @@ export default function StationMap({
       return null;
     }
     const mapBounds: Bounds = [vbX, vbY, vbWidth, vbHeight];
-    if (isRouteFloor && focusKey) {
+    if (!showEntireFloor && isRouteFloor && focusKey) {
       const insets = { ...DEFAULT_INSETS, ...JSON.parse(insetsKey) };
       return clampView(fitView(JSON.parse(focusKey), size, insets), size, mapBounds);
     }
     // 경로가 없는 층은 지도 가운데를 가장 넓게(지도가 상자를 덮는 배율로) 보여준다.
     const whole = { cx: vbX + vbWidth / 2, cy: vbY + vbHeight / 2, zoom: 0 };
-    return clampView(whole, size, mapBounds);
-  }, [size, focusKey, insetsKey, isRouteFloor, vbX, vbY, vbWidth, vbHeight]);
+    return clampView(whole, size, mapBounds, showEntireFloor);
+  }, [size, focusKey, insetsKey, isRouteFloor, showEntireFloor, vbX, vbY, vbWidth, vbHeight]);
 
   const recenter = () => setView(computeFit());
 
   // 크기·층·보여줄 범위가 바뀌면 다시 맞춘다. effect 대신 렌더 중에 맞춰서 한 번 더 그리는 일을 없앤다.
-  const fitKey = size ? `${floor}|${size.width}x${size.height}|${focusKey}|${insetsKey}` : null;
+  const fitKey = size ? `${floor}|${size.width}x${size.height}|${focusKey}|${insetsKey}|${showEntireFloor}` : null;
   const [fittedKey, setFittedKey] = useState<string | null>(null);
   if (fitKey !== null && fitKey !== fittedKey) {
     setFittedKey(fitKey);
@@ -244,7 +256,7 @@ export default function StationMap({
       }
       const zoom = clamp(prev.zoom * factor, minZoom, Math.max(MAX_ZOOM, minZoom));
       if (!anchor) {
-        return clampView({ ...prev, zoom }, size, bounds);
+        return clampView({ ...prev, zoom }, size, bounds, showEntireFloor);
       }
       // anchor(화면 좌표) 아래의 지도 위치가 그대로 있도록 중심을 옮긴다.
       const mapX = prev.cx + (anchor.x - size.width / 2) / prev.zoom;
@@ -254,7 +266,7 @@ export default function StationMap({
         cx: mapX - (anchor.x - size.width / 2) / zoom,
         cy: mapY - (anchor.y - size.height / 2) / zoom,
       };
-      return clampView(next, size, bounds);
+      return clampView(next, size, bounds, showEntireFloor);
     });
   };
 
@@ -264,7 +276,7 @@ export default function StationMap({
         return prev;
       }
       const next = { ...prev, cx: prev.cx - dx / prev.zoom, cy: prev.cy - dy / prev.zoom };
-      return clampView(next, size, bounds);
+      return clampView(next, size, bounds, showEntireFloor);
     });
   };
 
@@ -375,11 +387,11 @@ export default function StationMap({
           <>
             <svg width={size.width} height={size.height} viewBox={viewBox} aria-hidden>
               <image
-                href={FLOOR_PLANS[floor].src}
-                x={0}
-                y={0}
-                width={FLOOR_PLANS[floor].width}
-                height={FLOOR_PLANS[floor].height}
+                href={useLatestPlan ? LATEST_FLOOR_PLANS[floor].src : FLOOR_PLANS[floor].src}
+                x={useLatestPlan ? vbX : 0}
+                y={useLatestPlan ? vbY : 0}
+                width={useLatestPlan ? vbWidth : FLOOR_PLANS[floor].width}
+                height={useLatestPlan ? vbHeight : FLOOR_PLANS[floor].height}
               />
               {routeLines.filter((line) => line.length > 1).map((line) => (
                 <RouteLine
@@ -474,7 +486,7 @@ export default function StationMap({
         <RecenterControl onRecenter={recenter} className="absolute right-4 bottom-4" />
       )}
       {overlay}
-      {(caption || !isRouteFloor) && (
+      {(caption || (!isRouteFloor && !useLatestPlan)) && (
         // 지도 아래 흰 띠 위의 안내문(Figma "지도 안내문 배경" 28px)
         <p className="pointer-events-none absolute inset-x-0 bottom-0 flex h-7 items-center bg-surface px-5 text-note text-ink-sub">
           {isRouteFloor && caption ? `${floorLabel} · ${caption}` : `${floorLabel} 지도 · 이 층을 지나는 경로가 없어요`}

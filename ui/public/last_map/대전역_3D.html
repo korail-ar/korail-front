@@ -97,6 +97,7 @@ body.a11y{--route:#489D72}body.a11y .chip[aria-selected=true] .arr{color:#BFE3CD
   .handle{display:block}.stepnav{display:flex}.route.collapsed .od,.route.collapsed .rhead,.route.collapsed .chips{display:none}.route.collapsed #rsum{margin-top:0}
   .mode button{width:44px;height:36px}.rail button{width:46px!important;height:44px!important}
   #qabtn,.qa.show,#lkbtn,.chk:has(#spread),.chk:has(#links){display:none}.leg,.panel.show{display:none}.top h1{width:100%}.route{left:12px;right:12px;width:auto;top:auto!important;bottom:12px;max-height:46vh!important}.hint{display:none}.rfoot{justify-content:flex-end}.rail{top:auto;bottom:calc(46vh + 24px);transform:none}.rail{gap:0}}
+body.embedded .top,body.embedded .route,body.embedded .panel,body.embedded .leg,body.embedded .rail,body.embedded #north{display:none!important}
 </style></head><body>
 <canvas id="c" aria-label="대전역 1~4층 3D 지도"></canvas>
 <div class="top"><h1>대전역 3D 층별 지도</h1>
@@ -151,6 +152,8 @@ const MAP3={"1F":{"s":[{"c":"track","p":[[26.0,26.0],[70.0,26.0],[70.0,81.0],[26
 
 {
 const FL=['1F','2F','3F','4F'];
+const embedded=new URLSearchParams(location.search).has('embedded');
+if(embedded)document.body.classList.add('embedded');
 const COL={floor:'#FFFFFF',shop:'#FFF3C4',service:'#E2F6F2',toilet:'#F2F7FF',vertical:'#D9DDE4',escalator:'#D9DDE4',platform:'#E3EBFF',parking:'#E4E7EC',outdoor:'#F7F8FA',roof:'#E9EBEF',track:'#E4E7EC',partition:'#C9CED6'};
 const SIDE={shop:'#F1DC93',service:'#B9E2D8',toilet:'#C9D6FF',vertical:'#B4BAC4',escalator:'#B4BAC4',platform:'#A5B6FD',partition:'#9AA0A8'};
 const H={shop:1.6,service:1.6,toilet:1.6,vertical:2.6,escalator:2.6,platform:.6,partition:2.4};
@@ -176,7 +179,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let all=[];for(const f of FL)for(const s of MAP3[f].s)for(const p of s.p)all.push(p);
 const CX=(Math.min(...all.map(p=>p[0]))+Math.max(...all.map(p=>p[0])))/2,CZ=(Math.min(...all.map(p=>p[1]))+Math.max(...all.map(p=>p[1])))/2;
-let baseScale=1,GAP=9,yaw=-0.5,pitch=0.62,scale=4,panX=0,panY=40,focus='all',showLinks=true,faces=[],LINKS=[],dirty=true,RT=null,hits=[];
+let baseScale=1,GAP=embedded?40:9,yaw=-0.5,pitch=0.62,scale=4,panX=0,panY=40,focus='all',showLinks=true,faces=[],LINKS=[],dirty=true,RT=null,hits=[];
 const elev=f=>FL.indexOf(f)*GAP;
 const area=p=>{let a=0;for(let i=0;i<p.length;i++){const q=p[i],r=p[(i+1)%p.length];a+=q[0]*r[1]-r[0]*q[1]}return a/2};
 function prism(f,p,y0,h,top,side,edge,kind){p=area(p)<0?[...p].reverse():p;const e=elev(f);
@@ -204,7 +207,7 @@ function build(){faces=[];LINKS=[];
 function proj(p){const c=Math.cos(yaw),s=Math.sin(yaw),x=p[0]*c-p[2]*s,z=p[0]*s+p[2]*c,cp=Math.cos(pitch),sp=Math.sin(pitch);
   return [x*scale,(z*sp-p[1]*cp)*scale,z*cp+p[1]*sp]}
 /* 경로가 있으면 '전체' 보기에서 경로에 필요한 층까지만 쌓고, 경로 밖 층은 흐리게 */
-function visibleFloor(f){const i=FL.indexOf(f);if(focus==='all')return !RT||i<=RT.maxFi;return i<=FL.indexOf(focus)}
+function visibleFloor(f){const i=FL.indexOf(f);if(embedded&&RT)return focus==='all'||f===focus;if(focus==='all')return !RT||i<=RT.maxFi;return i<=FL.indexOf(focus)}
 function isDim(f){return focus!=='all'?f!==focus:!!RT&&!RT.floors.has(f)}
 
 /* ════════ 길찾기: 층별 격자 + A* ════════ */
@@ -295,6 +298,7 @@ const HZ={esc:{t:'에스컬레이터',m:'손잡이를 잡고 노란 선 안쪽�
   plat:{t:'승강장',m:'열차가 들어오고 나갈 때는 노란 안전선 뒤에서 기다려 주세요. 타고 내릴 때 열차와 승강장 사이 틈을 조심하고, 뛰어서 타지 마세요. 어린이는 꼭 손을 잡아 주세요.'}};
 /* 주의 안내는 승강장(홈) 도착에만 — 계단·에스컬레이터·승강기는 표시하지 않음 */
 const hzT=t=>null;
+const transferLink=t=>t.link||LINKS[t.li];
 const hzStep=s=>!s||!RT?null:s.kind==='trans'?hzT(s.t):s.kind==='to'&&RT.to.m.r==='train'?'plat':null;
 const TRI='<span class="tri" aria-hidden="true">!</span>';
 const warnEl=document.getElementById('warn'),a11yEl=document.getElementById('a11y');
@@ -361,7 +365,7 @@ function routeScreen(ox,oy,now){const S=RT.path.map(p=>{const q=proj([p.x-CX,ele
   for(let i=0;i<S.length-1;i++){const a=S[i],b=S[i+1];const vis=visibleFloor(a.p.f)&&visibleFloor(b.p.f);if(!vis){run=null;continue}
     const dim=isDim(a.p.f)||isDim(b.p.f);if(!run||run.dim!==dim||run.end!==i){run={dim,pts:[[a.x,a.y]],end:i};runs.push(run)}run.pts.push([b.x,b.y]);run.end=i+1}
   const badges=[];ctx.font="700 12px "+FONT;
-  RT.trans.forEach(t=>{const l=LINKS[t.li],fa=FL[t.fa],fb=FL[t.fb];if(!visibleFloor(fa)||!visibleFloor(fb))return;
+  RT.trans.forEach(t=>{const l=transferLink(t),fa=FL[t.fa],fb=FL[t.fb];if(!visibleFloor(fa)||!visibleFloor(fb))return;
     const q1=proj([l.x-CX,elev(fa)+RY,l.z-CZ]),q2=proj([l.x-CX,elev(fb)+RY,l.z-CZ]),mx=ox+(q1[0]+q2[0])/2,my=oy+(q1[1]+q2[1])/2;
     const txt=`${linkShort(l.n)} ${t.fb>t.fa?'↑':'↓'} ${fb}`,w=ctx.measureText(txt).width+20;badges.push({r:[mx+10,my-11,mx+10+w,my+11],txt,dim:isDim(fa)&&isDim(fb)})});
   const R=region(),[mc,dc]=measureCards(),taken=badges.map(b=>b.r),inR=(x,y)=>x>R.x0&&x<R.x1&&y>R.y0&&y<R.y1;
@@ -463,12 +467,12 @@ function renderQA(){const g=FLAGS.filter(f=>f.kind==='gap').length,i=FLAGS.lengt
   document.getElementById('qasum').textContent=`자동으로 뺀 곳 ${FLAGS.length}곳 · 좁은 틈 ${g} · 고립 조각 ${i} · 허용 ${[...ALLOW].filter(id=>FLAGS.some(f=>f.id===id)).length}`;
   document.getElementById('qal').innerHTML=FLAGS.slice().sort((a,b)=>a.fi-b.fi||b.area-a.area).map(f=>`<li data-id="${f.id}"><i style="background:${f.kind==='gap'?'#E22834':'#F08C14'}"></i><span>${f.f} · ${f.kind==='gap'?'좁은 틈':'고립 조각'}<small>${f.kind==='gap'?'폭 약 '+f.w.toFixed(1):'넓이 '+f.area.toFixed(1)}</small></span><label><input type="checkbox" ${ALLOW.has(f.id)?'checked':''}>허용</label></li>`).join('')}
 function refreshWalk(){rebuildWalk();renderQA();if(RT){const k=curStep;computeRoute();focusStep(Math.min(k,STEPS.length-1))}dirty=true}
-function routeRel(f,m){if(!RT)return true;return RT.trans.some(t=>{const l=LINKS[t.li];return m.n===l.n&&(f===FL[t.fa]||f===FL[t.fb])&&Math.hypot(m.x-l.x,m.z-l.z)<1.5})}
+function routeRel(f,m){if(!RT)return true;return RT.trans.some(t=>{const l=transferLink(t);return m.n===l.n&&(f===FL[t.fa]||f===FL[t.fb])&&Math.hypot(m.x-l.x,m.z-l.z)<1.5})}
 function draw(now){now=now||performance.now();ROUTE=RT&&mode==='lift'?A11Y:ROUTE_N;const W=cv.clientWidth,Hh=cv.clientHeight,dpr=Math.min(2,devicePixelRatio);
   if(cv.width!==W*dpr||cv.height!==Hh*dpr){cv.width=W*dpr;cv.height=Hh*dpr}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#EEF1F4';ctx.fillRect(0,0,W,Hh);
   const ox=W/2+panX,oy=Hh/2+panY,list=[];
-  for(const F of faces){if(!visibleFloor(F.f))continue;if(F.kind==='link'&&(!showLinks||(RT&&!RT.used.has(F.li))))continue;
+  for(const F of faces){if(!visibleFloor(F.f))continue;if(F.kind==='link'&&(!showLinks||(RT&&RT.used&&!RT.used.has(F.li))))continue;
     const P=F.pts.map(proj);
     if(F.cull){let a=0;for(let i=0;i<P.length;i++){const q=P[i],r=P[(i+1)%P.length];a+=q[0]*r[1]-r[0]*q[1]}if(a>=0)continue}
     let k=0;for(const q of P)k+=q[2];k/=P.length;
@@ -492,7 +496,7 @@ function draw(now){now=now||performance.now();ROUTE=RT&&mode==='lift'?A11Y:ROUTE
   const RSEG=RS?RS.runs.flatMap(run=>run.pts.slice(1).map((p,k)=>[run.pts[k],p])):[];
   const onRoute=r=>{const q=[r[0]-6,r[1]-6,r[2]+6,r[3]+6];return RSEG.some(([a,b])=>segRect(a[0],a[1],b[0],b[1],q))};
   const cand=[];for(const f of fls)MAP3[f].m.forEach((m,i)=>{const t=tierOf(m);
-    if(RT&&((f===RT.from.f&&i===RT.from.i)||(f===RT.to.f&&i===RT.to.i)))return;
+    if(RT&&((f===RT.from.f&&Number.isInteger(RT.from.i)&&i===RT.from.i)||(f===RT.to.f&&Number.isInteger(RT.to.i)&&i===RT.to.i)))return;
     if(t>lv){if(!RT&&t===3&&(focus===f||focus==='all'&&f===fls[fls.length-1])){const q=proj([m.x-CX,elev(f)+2.3,m.z-CZ]);ctx.fillStyle=CAT.shop;ctx.globalAlpha=.75;ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ox+q[0],oy+q[1],3.5,0,7);ctx.fill();ctx.stroke();ctx.globalAlpha=1}return}
     if(isDim(f)&&t>1)return;
     const rel=routeRel(f,m);if(RT&&!rel&&m.r==='vertical')return;
@@ -554,7 +558,7 @@ document.getElementById('fls').onclick=e=>{const b=e.target.closest('button');if
   setFocus(f);flyTo(()=>fitAll(f==='all'?null:f))};
 document.getElementById('links').onchange=e=>{showLinks=e.target.checked;dirty=true};
 const mob=()=>cv.clientWidth<700;
-function region(){const W=cv.clientWidth,Hh=cv.clientHeight,tb=document.querySelector('.top').getBoundingClientRect().bottom,r=document.getElementById('rt').getBoundingClientRect();
+function region(){const W=cv.clientWidth,Hh=cv.clientHeight;if(embedded)return{x0:12,x1:W-12,y0:12,y1:Hh-12};const tb=document.querySelector('.top').getBoundingClientRect().bottom,r=document.getElementById('rt').getBoundingClientRect();
   const rl=document.getElementById('fls').getBoundingClientRect();
   return mob()?{x0:0,x1:rl.left-4,y0:tb+60,y1:r.top-10}:{x0:r.right+10,x1:rl.left-10,y0:tb+60,y1:Hh-20}}
 function centerOn(x,y,z,minScale){if(minScale&&scale<minScale)scale=minScale;const q=proj([x-CX,y,z-CZ]),R=region(),W=cv.clientWidth,Hh=cv.clientHeight;panX=(R.x0+R.x1)/2-W/2-q[0];panY=(R.y0+R.y1)/2-Hh/2-q[1];dirty=true}
@@ -608,14 +612,14 @@ function buildSteps(){const L=RT.legs,last=L.length-1;STEPS=[{kind:'all'}];
     else if(s.kind==='from')h=`<i class="cd me"></i>현위치 <small>${s.f}</small>`;
     else if(s.kind==='to')h=`<i class="cd dest"></i>도착 <small>${s.f}</small>${RT.to.m.r==='train'?TRI:''}`;
     else if(s.kind==='floor')h=`${s.f} <small>경유</small>`;
-    else{const l=LINKS[s.t.li];h=`<span class="arr">${s.t.fb>s.t.fa?'↑':'↓'}</span>${esc(linkShort(l.n))} <small>${FL[s.t.fa]}→${FL[s.t.fb]}</small>${hzT(s.t)?TRI:''}`}
+    else{const l=transferLink(s.t);h=`<span class="arr">${s.t.fb>s.t.fa?'↑':'↓'}</span>${esc(linkShort(l.n))} <small>${FL[s.t.fa]}→${FL[s.t.fb]}</small>${hzT(s.t)?TRI:''}`}
     return `<button class="chip" role="tab" data-i="${i}" aria-selected="false">${h}</button>`}).join('')}
 const headingYaw=P=>{const a=P[0],b=P[P.length-1],dx=b[0]-a[0],dz=b[1]-a[1];return Math.hypot(dx,dz)<2?yaw:Math.atan2(-dx,-dz)};
 function focusStep(i){if(!RT||i<0||i>=STEPS.length)return;const s=STEPS[i];curStep=i;renderWarn(i);{const c=rsteps.children[i];document.getElementById('stepl').textContent=`${i+1}/${STEPS.length} · `+(c?c.textContent.replace(/!/g,'').replace(/\s+/g,' ').trim():'')}
   rsteps.querySelectorAll('.chip').forEach((c,k)=>c.setAttribute('aria-selected',k===i));
   const ch=rsteps.children[i];if(ch)rsteps.scrollLeft=ch.offsetLeft-rsteps.clientWidth/2+ch.offsetWidth/2;
   if(s.kind==='all'){setFocus('all');flyTo(()=>{yaw=-.5;pitch=.62;fitRoute()});return}
-  if(s.kind==='trans'){const l=LINKS[s.t.li],top=FL[Math.max(s.t.fa,s.t.fb)];setFocus(top);
+  if(s.kind==='trans'){const l=transferLink(s.t),top=FL[Math.max(s.t.fa,s.t.fb)];setFocus(top);
     flyTo(()=>{pitch=.42;const P=[{f:FL[s.t.fa],x:l.x,z:l.z},{f:FL[s.t.fb],x:l.x,z:l.z}];fitRoute(P);scale=Math.min(scale,baseScale*5)});return}
   // 한 층 구간: 그 층만, 진행 방향이 화면 위로 오도록 돌리고 비스듬히
   const g=RT.legs[s.leg],P=g.pts.map(([x,z])=>({f:g.f,x,z}));if(s.kind==='to')P.push(RT.goal);
@@ -638,9 +642,26 @@ document.getElementById('lkbtn').onclick=()=>document.getElementById('pn').class
 const rt=document.getElementById('rt'),leg=document.querySelector('.leg');
 const nb=document.getElementById('north');
 function place(){const rl=document.getElementById('fls').getBoundingClientRect();nb.style.top=Math.max(64,rl.top-54)+'px';if(mob()){rt.style.top='';rt.style.maxHeight='';return}const t=document.querySelector('.top').getBoundingClientRect().bottom+10;rt.style.top=t+'px';rt.style.maxHeight=(innerHeight-t-20)+'px'}
-new ResizeObserver(()=>{place();dirty=true}).observe(cv);
+new ResizeObserver(()=>{place();if(embedded&&RT)fitPreview();dirty=true}).observe(cv);
 build();fitAll();place();
-fromSel.value='1F|0';{const k=MAP3['3F'].m.findIndex(m=>m.n==='7–8번 홈');toSel.value=k>=0?'3F|'+k:'2F|9'}computeRoute();
+function fitPreview(){const floor=RT.floors.size===1?[...RT.floors][0]:null;setFocus(floor||'all');yaw=-.5;pitch=.62;fitAll(floor)}
+if(embedded){
+  addEventListener('message',e=>{
+    if(e.source!==parent||e.origin!==location.origin)return;
+    if(e.data?.type==='korail:focus-floor'){
+      const floor=e.data.floor;
+      if(!['all','1F','2F','3F','4F'].includes(floor))return;
+      setFocus(floor);flyTo(()=>fitAll(floor==='all'?null:floor));dirty=true;return;
+    }
+    if(e.data?.type!=='korail:route')return;
+    const route=e.data.route;
+    mode=e.data.mode==='accessible'?'lift':'all';
+    document.body.classList.toggle('a11y',mode==='lift');
+    if(!route){RT=null;STEPS=[];markRail();setFocus('all');dirty=true;return}
+    RT={...route,floors:new Set(route.floors),room:null,toDoor:false,t0:performance.now()};
+    markRail();buildSteps();flyTo(fitPreview);dirty=true;
+  });
+}else{fromSel.value='1F|0';{const k=MAP3['3F'].m.findIndex(m=>m.n==='7–8번 홈');toSel.value=k>=0?'3F|'+k:'2F|9'}computeRoute()}
 (function loop(t){if(anim)anim(t);if(RT&&!RM)dirty=true;if(dirty)draw(t);requestAnimationFrame(loop)})(performance.now());
 document.fonts&&document.fonts.ready.then(()=>{dirty=true});
 }
