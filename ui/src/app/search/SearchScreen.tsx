@@ -2,103 +2,108 @@
 
 import Link from 'next/link';
 
-import AppBar from '@/components/AppBar/AppBar';
-import { buttonClassNames } from '@/components/Button/Button';
-import CategoryChip from '@/components/CategoryChip/CategoryChip';
 import Icon from '@/components/Icon/Icon';
 import ResultItem from '@/components/ResultItem/ResultItem';
-import ScreenBody from '@/components/ScreenBody/ScreenBody';
-import SearchField from '@/components/SearchField/SearchField';
-import StateMessage from '@/components/StateMessage/StateMessage';
-import Tag from '@/components/Tag/Tag';
-import cn from '@/lib/cn';
-import { CATEGORY_INFO, QUICK_FILTERS } from '@/lib/station/data';
+import { CATEGORY_INFO, QUICK_FILTERS, STATION } from '@/lib/station/data';
 import useSearchViewModel from '@/view-models/useSearchViewModel';
+
+const POPULAR_NAMES = ['성심당 대전역점', '서광장·지하철 방향 (4번 출구)', '매표소'];
 
 export default function SearchScreen() {
   const vm = useSearchViewModel();
+  const popular = POPULAR_NAMES.flatMap((name) => {
+    const place = STATION.places.find((item) => item.name === name && item.routeNodeId);
+    return place ? [place] : [];
+  });
+  const results = vm.hasSearched ? vm.results : popular;
 
   return (
-    <>
-      <AppBar title="대전역 실내 길찾기" />
-      <ScreenBody>
-        <Link
-          href={vm.startHref}
-          aria-label={`출발 위치 ${vm.startName} · 바꾸기`}
-          className="mt-2 self-start rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-        >
-          {/* Figma W04: Tag/Start 인스턴스에 흰 바탕·테두리를 덮어씀 */}
-          <Tag
-            label={`출발: ${vm.startName}`}
-            variant="start"
-            className="border border-line bg-surface"
-          />
-        </Link>
-        <h2 className="mt-5 text-screen-title text-ink">어디로 가시나요?</h2>
-        <div className="mt-4 flex items-center gap-3">
-          <SearchField
-            // 홈에서 검색창을 눌러 들어오므로 바로 입력할 수 있게 한다.
-            autoFocus
-            value={vm.query}
-            placeholder="목적지나 시설 이름을 검색하세요"
-            onChange={(event) => vm.changeQuery(event.target.value)}
-            onClear={() => vm.changeQuery('')}
-            className="min-w-0 flex-1"
-          />
-          <Link href={vm.homeHref} className={cn(buttonClassNames('text'), 'shrink-0')}>
-            취소
-          </Link>
-        </div>
-
-        {vm.hasSearched && vm.results.length > 0 && (
-          <section
-            aria-label="검색 결과"
-            // 화면이 낮으면 결과 카드만 줄어들고(최소 160px) 목록이 카드 안에서 스크롤된다.
-            className="mt-3 flex min-h-40 flex-col gap-2 rounded-lg border border-line bg-surface p-4"
+    <main className="flex min-h-0 flex-1 flex-col bg-surface text-ink">
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-8">
+        <header className="flex items-start gap-3 pt-7">
+          <Link
+            href={vm.homeHref}
+            aria-label="뒤로 가기"
+            className="mt-3 flex size-9 shrink-0 items-center justify-center text-ink"
           >
-            <p aria-live="polite" className="text-label text-ink">
-              {vm.filter
-                ? `${vm.filter.label} ${vm.results.length}곳`
-                : `검색 결과 ${vm.results.length}곳`}
-            </p>
-            <ul className="flex min-h-0 flex-col overflow-y-auto">
-              {vm.results.map((place) => (
-                <li key={place.id}>
-                  <ResultItem
-                    icon={CATEGORY_INFO[place.category].icon}
-                    name={place.name}
-                    meta={vm.describe(place)}
-                    onClick={() => vm.selectPlace(place)}
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {vm.hasSearched && vm.results.length === 0 && (
-          <StateMessage type="empty" className="mt-3" />
-        )}
+            <Icon name="chev-left" size={24} />
+          </Link>
+          <div className="flex flex-1 flex-col gap-1 rounded-[16px] bg-surface p-2 shadow-float">
+            <Link
+              href={vm.startHref}
+              aria-label={`출발지 ${vm.startName} 바꾸기`}
+              className="flex h-9 items-center gap-2 px-3 text-[13px]"
+            >
+              <span className="size-2.5 shrink-0 rounded-full bg-[#e9c500]" />
+              <span className="font-bold text-ink-sub">출발</span>
+              <span className="min-w-0 flex-1 truncate font-bold">{vm.startName}</span>
+              <Icon name="qr" size={18} className="text-brand" />
+            </Link>
+            <label
+              htmlFor="destination-search"
+              className="flex h-11 items-center gap-2 rounded-[10px] border-2 border-brand px-3"
+            >
+              <span className="size-2.5 shrink-0 rounded-full bg-[#ef4757]" />
+              <span className="text-[12px] font-bold text-ink-sub">도착</span>
+              <input
+                id="destination-search"
+                aria-label="도착지 검색"
+                value={vm.query}
+                onChange={(event) => vm.changeQuery(event.target.value)}
+                placeholder="도착지 입력"
+                className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-ink-mute"
+              />
+              {vm.query && (
+                <button
+                  type="button"
+                  onClick={() => vm.changeQuery('')}
+                  aria-label="검색어 지우기"
+                  className="text-ink-mute"
+                >
+                  <Icon name="close" size={18} />
+                </button>
+              )}
+            </label>
+          </div>
+        </header>
 
-        <p className="mt-4 rounded-md bg-brand-soft px-3.5 py-3 text-note text-ink-sub">
-          목적지를 선택하면 경로를 먼저 확인할 수 있어요.
-        </p>
-        <Link href={vm.platformHref} className={cn(buttonClassNames('secondary', true), 'mt-7')}>
-          <Icon name="train" size={20} />
-          타는 곳 번호로 찾기
-        </Link>
-        <div role="group" aria-label="바로가기" className="mt-3 flex gap-2.5">
+        <h1 className="mt-6 text-[16px] font-bold">어디로 가시나요?</h1>
+        <div role="group" aria-label="도착지 종류" className="mt-3 flex gap-2">
           {QUICK_FILTERS.map((item) => (
-            <CategoryChip
+            <button
               key={item.id}
-              icon={item.icon}
-              label={item.label}
-              selected={vm.category === item.id}
+              type="button"
               onClick={() => vm.toggleCategory(item.id)}
-              className="min-w-0 flex-1 px-2"
-            />
+              aria-pressed={vm.category === item.id}
+              className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-[12px] bg-[#f2f4f8] px-2 text-[13px] font-bold aria-pressed:bg-brand-tint aria-pressed:text-brand-press"
+            >
+              <Icon name={item.icon} size={18} />
+              {item.label}
+            </button>
           ))}
         </div>
-      </ScreenBody>
-    </>
+        <h2 className="mt-6 text-[14px] font-bold text-ink-sub">
+          {vm.hasSearched ? '검색 결과' : '많이 찾는 도착지'}
+        </h2>
+        {!vm.hasSearched && (
+          <p className="mt-1 text-[12px] text-ink-mute">대전역 이용객이 자주 가는 곳</p>
+        )}
+        <ul className="mt-2" aria-label="도착지 목록">
+          {results.map((place) => (
+            <li key={place.id}>
+              <ResultItem
+                icon={CATEGORY_INFO[place.category].icon}
+                name={place.name}
+                meta={vm.describe(place)}
+                onClick={() => vm.selectPlace(place)}
+              />
+            </li>
+          ))}
+          {results.length === 0 && (
+            <li className="py-5 text-[14px] text-ink-sub">일치하는 장소가 없어요.</li>
+          )}
+        </ul>
+      </div>
+    </main>
   );
 }

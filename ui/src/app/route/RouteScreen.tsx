@@ -1,75 +1,136 @@
 'use client';
 
-import AppBar from '@/components/AppBar/AppBar';
+import { useState } from 'react';
+import Link from 'next/link';
+
 import Button from '@/components/Button/Button';
-import JourneyMap from '@/components/JourneyMap/JourneyMap';
-import OptionGroup from '@/components/JourneyOptions/JourneyOptions';
+import Icon from '@/components/Icon/Icon';
 import RouteError from '@/components/RouteError/RouteError';
-import ScreenBody from '@/components/ScreenBody/ScreenBody';
 import { FLOOR_LABELS } from '@/lib/station/data';
-import { accessibilityNotes, modeOptions } from '@/lib/station/journeyOptions';
 import useRouteViewModel from '@/view-models/useRouteViewModel';
 
-const CONNECTOR_NAMES = { elevator: '승강기', escalator: '에스컬레이터',
-  stairs: '계단', ramp: '경사로' } as const;
+type GuideType = '3d' | '2d';
 
-/** W06 · 경로 미리보기 */
+/** 도착지 선택 뒤 안내 방식을 고르는 화면. */
 export default function RouteScreen() {
   const vm = useRouteViewModel();
-  const { destination, steps, destinationLabel, start, route } = vm.journey;
+  const [guideType, setGuideType] = useState<GuideType>('2d');
+  const { destination, destinationLabel, start, route, href } = vm.journey;
 
-  if (!vm.canGuide || !destination) {
-    return <RouteError journey={vm.journey} returnPath="/route" />;
-  }
+  if (!destination) return <RouteError journey={vm.journey} returnPath="/route" />;
+
+  const options: { id: GuideType; title: string; detail: string; notes: string[] }[] = [
+    {
+      id: '3d',
+      title: '3D 길안내',
+      detail: '실제 눈높이 3D 화면을 보며 따라가기',
+      notes: ['주변 장소를 입체적으로 확인', '방향을 보며 이동 경로 확인'],
+    },
+    {
+      id: '2d',
+      title: '2D 길안내',
+      detail: '지도와 단계별 안내로 따라가요',
+      notes: ['모든 경로 가능', '단계별로 이동 방향 확인'],
+    },
+  ];
 
   return (
-    <>
-      <AppBar title={`${destinationLabel}까지 · 경로 확인`} backHref={vm.backHref}
-        className="bg-surface" />
-      <JourneyMap fill {...vm.mapLayers}
-        navigation={route?.navigation} mode={vm.journey.mode} />
-      <ScreenBody variant="panel"
-        className="relative z-10 -mt-5 shrink-0 gap-3.5 rounded-t-[20px] bg-surface pt-3 shadow-[0_-4px_16px_rgba(26,38,77,0.12)]">
-        <div aria-hidden className="mx-auto h-1 w-9 shrink-0 rounded-full bg-[#d6dce6]" />
-        <OptionGroup label="이동 옵션" options={modeOptions(vm.journey, '/route')}
-          value={vm.journey.mode} />
-        <div className="flex flex-col gap-1.5">
-          <p className="flex items-baseline gap-2">
-            <strong className="text-[22px] font-bold text-ink">{steps.length}단계 안내</strong>
-            <span className="text-[14px] text-ink-sub">· 거리·시간 확인 예정</span>
-          </p>
-          <p className="text-[14px] font-medium text-ink">
-            {`${FLOOR_LABELS[start.floor ?? '3F']} ${start.name} → ${FLOOR_LABELS[destination.floor]} ${destinationLabel}`}
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {route?.navigation?.floorSegments.filter((segment) => segment.kind === 'transfer')
-              .map((segment) => (
-                <span key={segment.id}
-                  className={`rounded-md px-2 py-1 text-[11px] font-bold ${vm.journey.mode === 'accessible' ? 'bg-[#eaf5ef] text-[#2b6447]' : 'bg-brand-tint text-brand-press'}`}>
-                  {`${CONNECTOR_NAMES[segment.connectorType]} (${segment.fromFloor.replace('F', '층')}↔${segment.toFloor.replace('F', '층')})`}
-                </span>
-              ))}
-            <span className="rounded-md bg-surface-sunken px-2 py-1 text-[11px] font-bold text-ink-sub">
-              {vm.journey.mode === 'accessible' ? '계단 없는 길' : '가장 짧은 길'}
-            </span>
+    <main className="flex min-h-0 flex-1 flex-col bg-surface px-4 pb-[max(18px,env(safe-area-inset-bottom))] text-ink">
+      <header className="flex items-start gap-2 pt-7">
+        <Link
+          href={href('/search')}
+          aria-label="도착지 선택으로 돌아가기"
+          className="mt-3 flex size-9 shrink-0 items-center justify-center"
+        >
+          <Icon name="chev-left" size={24} />
+        </Link>
+        <div className="flex flex-1 flex-col gap-1 rounded-[16px] bg-surface p-3 shadow-float">
+          <div className="flex min-h-7 items-center gap-2 text-[12px]">
+            <span className="size-2.5 rounded-full bg-[#e9c500]" />
+            <span className="font-bold text-ink-sub">출발</span>
+            <strong className="min-w-0 flex-1 truncate">{start.name}</strong>
+            <Icon name="qr" size={16} className="text-brand" />
+          </div>
+          <div className="flex min-h-7 items-center gap-2 text-[12px]">
+            <span className="size-2.5 rounded-full bg-[#ef4757]" />
+            <span className="font-bold text-ink-sub">도착</span>
+            <strong className="min-w-0 flex-1 truncate">{destinationLabel}</strong>
           </div>
         </div>
-        {accessibilityNotes(vm.journey).map((note) => (
-          <p key={note} className="text-note text-ink-sub">{note}</p>
-        ))}
-        <Button fullWidth icon="pin" onClick={vm.startGuide}
-          className={vm.journey.mode === 'accessible' ? 'bg-[#489d72] hover:bg-[#397e5c] active:bg-[#2b6447]' : undefined}>
-          안내 시작
-        </Button>
-        <p className="text-center text-[11px] text-ink-mute">
-          안내 중에도 경로 종류를 바꿀 수 있어요
+      </header>
+
+      <div className="mt-6 flex items-baseline gap-2">
+        <h1 className="text-[20px] font-bold">약 {route?.minutes ?? '—'}분</h1>
+        <p className="text-[12px] text-ink-sub">
+          · 약 {route?.meters ?? '—'}m · {FLOOR_LABELS[start.floor ?? '3F']}에서 이동
         </p>
-        {destination.isApproximate && (
-          <p className="text-note text-ink-sub">
-            시설 입구 정보가 없어 가장 가까운 통로까지 안내해요.
-          </p>
-        )}
-      </ScreenBody>
-    </>
+      </div>
+      <h2 className="mt-3 text-[15px] font-bold">어떻게 안내받을까요?</h2>
+      <div role="radiogroup" aria-label="길안내 방식" className="mt-3 flex flex-col gap-2">
+        {options.map((option) => {
+          const selected = guideType === option.id;
+          let optionStyle = 'border-[#e7eaf0] bg-surface';
+          if (selected) optionStyle = 'border-brand bg-[#f3f6ff]';
+          if (option.id === '3d') {
+            optionStyle =
+              'cursor-not-allowed border-[#e7eaf0] bg-[#f2f3f5] text-ink-mute opacity-65';
+          }
+          return (
+            <button
+              key={option.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              disabled={option.id === '3d'}
+              onClick={() => setGuideType(option.id)}
+              className={`flex min-h-24 w-full items-center gap-3 rounded-[12px] border-2 p-2.5 text-left ${optionStyle}`}
+            >
+              <span
+                aria-hidden="true"
+                className={`relative flex size-17 shrink-0 items-center justify-center overflow-hidden rounded-[8px] ${option.id === '3d' ? 'bg-[#e8edf2]' : 'bg-[#eaf0f8]'}`}
+              >
+                {option.id === '3d' ? (
+                  <span className="flex h-12 w-10 items-end justify-center border-x-4 border-t-4 border-[#bac4cc] bg-[#d7dfe5]">
+                    <span className="h-9 w-1.5 bg-brand/60" />
+                  </span>
+                ) : (
+                  <span className="relative h-12 w-9 rounded-[5px] bg-[#243c6a] p-1">
+                    <span className="block h-2 w-4 rounded-sm bg-white/80" />
+                    <span className="absolute right-1 bottom-1 h-2 w-2 rounded-full bg-brand" />
+                  </span>
+                )}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14px] font-bold">
+                  {option.title}
+                  {option.id === '3d' && (
+                    <span className="ml-2 text-[11px] font-medium">준비 중</span>
+                  )}
+                </span>
+                <span className="mt-0.5 block text-[11px] leading-4 text-ink-sub">
+                  {option.detail}
+                </span>
+                {option.notes.map((note) => (
+                  <span key={note} className="block text-[10px] leading-4 text-ink-mute">
+                    · {note}
+                  </span>
+                ))}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`flex size-5 shrink-0 items-center justify-center rounded-full border-2 ${selected ? 'border-brand bg-brand' : 'border-[#cbd3df]'}`}
+              >
+                {selected && <span className="size-1.5 rounded-full bg-white" />}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="mt-auto pt-6">
+        <Button fullWidth disabled={!vm.canGuide} onClick={vm.previewRoute}>
+          다음
+        </Button>
+      </div>
+    </main>
   );
 }

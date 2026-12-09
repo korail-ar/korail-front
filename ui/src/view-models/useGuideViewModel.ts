@@ -28,6 +28,12 @@ export default function useGuideViewModel() {
     listHref: href('/guide/steps', { step: stepIndex }, JOURNEY_KEYS),
     guideHref: href('/guide', { step: stepIndex }, JOURNEY_KEYS),
     arriveHref: href('/arrive', {}, JOURNEY_KEYS),
-    lostHref: href('/camera', { next: href('/route', {}, JOURNEY_KEYS) }, JOURNEY_KEYS),
+    lostHref: href(
+      '/camera',
+      {
+        next: href('/guide', { step: 0 }, [...JOURNEY_KEYS, 'mode']),
+      },
+      [...JOURNEY_KEYS, 'mode'],
+    ),
   };
 }

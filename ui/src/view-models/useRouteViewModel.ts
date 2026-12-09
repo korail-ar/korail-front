@@ -17,6 +17,7 @@ export default function useRouteViewModel() {
     canGuide: journey.status === 'ok' && Boolean(destination && route),
     mapLayers: getJourneyMapLayers(journey),
     backHref: href(platformNumber ? '/platform' : '/search', {}, JOURNEY_KEYS),
+    previewRoute: () => router.push(href('/route/preview', {}, JOURNEY_KEYS)),
     startGuide: async () => {
       await requestWalkingPermission();
       router.push(href('/guide', { step: 0 }, JOURNEY_KEYS));
