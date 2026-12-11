@@ -19,20 +19,20 @@ export default function SearchScreen() {
 
   return (
     <main className="flex min-h-0 flex-1 flex-col bg-surface text-ink">
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-8">
-        <header className="flex items-start gap-3 pt-7">
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pb-8">
+        <header className="flex min-w-0 items-start gap-2 pt-3">
           <Link
             href={vm.homeHref}
             aria-label="뒤로 가기"
-            className="mt-3 flex size-9 shrink-0 items-center justify-center text-ink"
+            className="mt-1 flex size-9 shrink-0 items-center justify-center text-ink"
           >
             <Icon name="chev-left" size={24} />
           </Link>
-          <div className="flex flex-1 flex-col gap-1 rounded-[16px] bg-surface p-2 shadow-float">
+          <div className="flex min-w-0 flex-1 flex-col gap-1 rounded-[14px] bg-surface p-1.5 shadow-float">
             <Link
               href={vm.startHref}
               aria-label={`출발지 ${vm.startName} 바꾸기`}
-              className="flex h-9 items-center gap-2 px-3 text-[13px]"
+              className="flex h-8 min-w-0 items-center gap-2 px-2 text-[13px]"
             >
               <span className="size-2.5 shrink-0 rounded-full bg-[#e9c500]" />
               <span className="font-bold text-ink-sub">출발</span>
@@ -41,7 +41,7 @@ export default function SearchScreen() {
             </Link>
             <label
               htmlFor="destination-search"
-              className="flex h-11 items-center gap-2 rounded-[10px] border-2 border-brand px-3"
+              className="flex h-10 min-w-0 items-center gap-2 rounded-[10px] border-2 border-brand px-2"
             >
               <span className="size-2.5 shrink-0 rounded-full bg-[#ef4757]" />
               <span className="text-[12px] font-bold text-ink-sub">도착</span>
@@ -51,7 +51,7 @@ export default function SearchScreen() {
                 value={vm.query}
                 onChange={(event) => vm.changeQuery(event.target.value)}
                 placeholder="도착지 입력"
-                className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-ink-mute"
+                className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-ink-mute"
               />
               {vm.query && (
                 <button
