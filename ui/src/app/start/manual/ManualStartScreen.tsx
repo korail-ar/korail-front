@@ -12,9 +12,21 @@ import useJourney from '@/lib/station/useJourney';
 import useStartViewModel from '@/view-models/useStartViewModel';
 
 const CATEGORIES = [
-  { label: '화장실', icon: 'toilet' as const, matches: (place: (typeof STATION.places)[number]) => place.category === 'restroom' },
-  { label: '출구', icon: 'car' as const, matches: (place: (typeof STATION.places)[number]) => place.category === 'entrance' },
-  { label: '타는 곳', icon: 'train' as const, matches: (place: (typeof STATION.places)[number]) => place.category === 'platform_access' },
+  {
+    label: '화장실',
+    icon: 'toilet' as const,
+    matches: (place: (typeof STATION.places)[number]) => place.category === 'restroom',
+  },
+  {
+    label: '출구',
+    icon: 'car' as const,
+    matches: (place: (typeof STATION.places)[number]) => place.category === 'entrance',
+  },
+  {
+    label: '타는 곳',
+    icon: 'train' as const,
+    matches: (place: (typeof STATION.places)[number]) => place.category === 'platform_access',
+  },
 ];
 
 export default function ManualStartScreen() {
@@ -22,6 +34,15 @@ export default function ManualStartScreen() {
   const { href, params, destinationLabel } = useJourney();
   const startVm = useStartViewModel();
   const recovering = params.get('next')?.startsWith('/guide') ?? false;
+  const backHref =
+    recovering || params.get('next') === '/camera'
+      ? href('/camera', { next: recovering ? params.get('next') : null }, [
+          'start',
+          'to',
+          'platform',
+          'mode',
+        ])
+      : href('/search');
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<number | null>(null);
   const places = STATION.places.filter((place) => Boolean(place.routeNodeId));
@@ -38,18 +59,41 @@ export default function ManualStartScreen() {
     <main className="flex min-h-0 flex-1 flex-col bg-surface text-ink">
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-8">
         <header className="flex items-start gap-3 pt-7">
-          <Link href={href('/camera', { next: params.get('next') }, ['start', 'to', 'platform', 'mode'])} aria-label="카메라로 돌아가기"
-            className="mt-3 flex size-9 shrink-0 items-center justify-center text-ink">
+          <Link
+            href={backHref}
+            aria-label="이전 화면으로 돌아가기"
+            className="mt-3 flex size-9 shrink-0 items-center justify-center text-ink"
+          >
             <Icon name="chev-left" size={24} />
           </Link>
           <div className="flex flex-1 flex-col gap-1 rounded-[16px] bg-surface p-2 shadow-float">
-            <label htmlFor="manual-start-search" className="flex h-11 items-center gap-2 rounded-[10px] border-2 border-brand px-3">
+            <label
+              htmlFor="manual-start-search"
+              className="flex h-11 items-center gap-2 rounded-[10px] border-2 border-brand px-3"
+            >
               <span className="size-2.5 shrink-0 rounded-full bg-[#e9c500]" />
               <span className="text-[12px] font-bold text-ink-sub">출발</span>
-              <input id="manual-start-search" aria-label="출발지 검색" value={query} onChange={(event) => { setQuery(event.target.value); setCategory(null); }}
-                placeholder="출발지를 골라 주세요" className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-ink-mute" />
-              <Link href={href('/camera', { next: params.get('next') }, ['start', 'to', 'platform', 'mode'])} aria-label="카메라로 현위치 찾기"
-                className="flex size-8 shrink-0 items-center justify-center text-brand">
+              <input
+                id="manual-start-search"
+                aria-label="출발지 검색"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setCategory(null);
+                }}
+                placeholder="출발지를 골라 주세요"
+                className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-ink-mute"
+              />
+              <Link
+                href={href('/camera', { next: recovering ? params.get('next') : '/search' }, [
+                  'start',
+                  'to',
+                  'platform',
+                  'mode',
+                ])}
+                aria-label="카메라로 현위치 찾기"
+                className="flex size-8 shrink-0 items-center justify-center text-brand"
+              >
                 <Icon name="qr" size={18} />
               </Link>
             </label>
@@ -67,21 +111,39 @@ export default function ManualStartScreen() {
         </p>
         <h1 className="mt-5 text-[16px] font-bold">어디에 계신가요?</h1>
         <div role="group" aria-label="출발지 종류" className="mt-3 flex gap-2">
-          {CATEGORIES.map((item, index) => <button key={item.label} type="button"
-            onClick={() => { setCategory(category === index ? null : index); setQuery(''); }}
-            aria-pressed={category === index}
-            className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-[12px] bg-[#f2f4f8] px-2 text-[13px] font-bold aria-pressed:bg-brand-tint aria-pressed:text-brand-press">
-            <Icon name={item.icon} size={18} />{item.label}
-          </button>)}
+          {CATEGORIES.map((item, index) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => {
+                setCategory(category === index ? null : index);
+                setQuery('');
+              }}
+              aria-pressed={category === index}
+              className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-[12px] bg-[#f2f4f8] px-2 text-[13px] font-bold aria-pressed:bg-brand-tint aria-pressed:text-brand-press"
+            >
+              <Icon name={item.icon} size={18} />
+              {item.label}
+            </button>
+          ))}
         </div>
-        <h2 className="mt-6 text-[14px] font-bold text-ink-sub">{query || category !== null ? '검색 결과' : '주변에 보이는 곳'}</h2>
+        <h2 className="mt-6 text-[14px] font-bold text-ink-sub">
+          {query || category !== null ? '검색 결과' : '주변에 보이는 곳'}
+        </h2>
         <ul className="mt-2" aria-label="출발지 목록">
-          {results.map((place) => <li key={place.id}>
-            <ResultItem icon={CATEGORY_INFO[place.category].icon} name={place.name}
-              meta={`${FLOOR_LABELS[place.floor]} · 출발 위치`}
-              onClick={() => chooseStart(place.id)} />
-          </li>)}
-          {results.length === 0 && <li className="py-5 text-[14px] text-ink-sub">일치하는 장소가 없어요.</li>}
+          {results.map((place) => (
+            <li key={place.id}>
+              <ResultItem
+                icon={CATEGORY_INFO[place.category].icon}
+                name={place.name}
+                meta={`${FLOOR_LABELS[place.floor]} · 출발 위치`}
+                onClick={() => chooseStart(place.id)}
+              />
+            </li>
+          ))}
+          {results.length === 0 && (
+            <li className="py-5 text-[14px] text-ink-sub">일치하는 장소가 없어요.</li>
+          )}
         </ul>
       </div>
     </main>

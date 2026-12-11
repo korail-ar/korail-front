@@ -37,8 +37,11 @@ export default function RouteScreen() {
   return (
     <main className="flex min-h-0 flex-1 flex-col bg-surface px-4 pb-[max(18px,env(safe-area-inset-bottom))] text-ink">
       <header className="flex items-start gap-2 pt-7">
-        <Link href={href('/search')} aria-label="도착지 선택으로 돌아가기"
-          className="mt-3 flex size-9 shrink-0 items-center justify-center">
+        <Link
+          href={href('/search')}
+          aria-label="도착지 선택으로 돌아가기"
+          className="mt-3 flex size-9 shrink-0 items-center justify-center"
+        >
           <Icon name="chev-left" size={24} />
         </Link>
         <div className="flex flex-1 flex-col gap-1 rounded-[16px] bg-surface p-3 shadow-float">
@@ -58,7 +61,9 @@ export default function RouteScreen() {
 
       <div className="mt-6 flex items-baseline gap-2">
         <h1 className="text-[20px] font-bold">약 {route?.minutes ?? '—'}분</h1>
-        <p className="text-[12px] text-ink-sub">· 약 {route?.meters ?? '—'}m · {FLOOR_LABELS[start.floor ?? '3F']}에서 이동</p>
+        <p className="text-[12px] text-ink-sub">
+          · 약 {route?.meters ?? '—'}m · {FLOOR_LABELS[start.floor ?? '3F']}에서 이동
+        </p>
       </div>
       <h2 className="mt-3 text-[15px] font-bold">어떻게 안내받을까요?</h2>
       <div role="radiogroup" aria-label="길안내 방식" className="mt-3 flex flex-col gap-2">
@@ -67,37 +72,62 @@ export default function RouteScreen() {
           let optionStyle = 'border-[#e7eaf0] bg-surface';
           if (selected) optionStyle = 'border-brand bg-[#f3f6ff]';
           if (option.id === '3d') {
-            optionStyle = 'cursor-not-allowed border-[#e7eaf0] bg-[#f2f3f5] text-ink-mute opacity-65';
+            optionStyle =
+              'cursor-not-allowed border-[#e7eaf0] bg-[#f2f3f5] text-ink-mute opacity-65';
           }
-          return <button key={option.id} type="button" role="radio" aria-checked={selected}
-            disabled={option.id === '3d'}
-            onClick={() => setGuideType(option.id)}
-            className={`flex min-h-24 w-full items-center gap-3 rounded-[12px] border-2 p-2.5 text-left ${optionStyle}`}>
-            <span aria-hidden="true" className={`relative flex size-17 shrink-0 items-center justify-center overflow-hidden rounded-[8px] ${option.id === '3d' ? 'bg-[#e8edf2]' : 'bg-[#eaf0f8]'}`}>
-              {option.id === '3d' ? (
-                <span className="flex h-12 w-10 items-end justify-center border-t-4 border-x-4 border-[#bac4cc] bg-[#d7dfe5]">
-                  <span className="h-9 w-1.5 bg-brand/60" />
+          return (
+            <button
+              key={option.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              disabled={option.id === '3d'}
+              onClick={() => setGuideType(option.id)}
+              className={`flex min-h-24 w-full items-center gap-3 rounded-[12px] border-2 p-2.5 text-left ${optionStyle}`}
+            >
+              <span
+                aria-hidden="true"
+                className={`relative flex size-17 shrink-0 items-center justify-center overflow-hidden rounded-[8px] ${option.id === '3d' ? 'bg-[#e8edf2]' : 'bg-[#eaf0f8]'}`}
+              >
+                {option.id === '3d' ? (
+                  <span className="flex h-12 w-10 items-end justify-center border-x-4 border-t-4 border-[#bac4cc] bg-[#d7dfe5]">
+                    <span className="h-9 w-1.5 bg-brand/60" />
+                  </span>
+                ) : (
+                  <span className="relative h-12 w-9 rounded-[5px] bg-[#243c6a] p-1">
+                    <span className="block h-2 w-4 rounded-sm bg-white/80" />
+                    <span className="absolute right-1 bottom-1 h-2 w-2 rounded-full bg-brand" />
+                  </span>
+                )}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14px] font-bold">
+                  {option.title}
+                  {option.id === '3d' && (
+                    <span className="ml-2 text-[11px] font-medium">준비 중</span>
+                  )}
                 </span>
-              ) : (
-                <span className="relative h-12 w-9 rounded-[5px] bg-[#243c6a] p-1">
-                  <span className="block h-2 w-4 rounded-sm bg-white/80" />
-                  <span className="absolute right-1 bottom-1 h-2 w-2 rounded-full bg-brand" />
+                <span className="mt-0.5 block text-[11px] leading-4 text-ink-sub">
+                  {option.detail}
                 </span>
-              )}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[14px] font-bold">{option.title}{option.id === '3d' && <span className="ml-2 text-[11px] font-medium">준비 중</span>}</span>
-              <span className="mt-0.5 block text-[11px] leading-4 text-ink-sub">{option.detail}</span>
-              {option.notes.map((note) => <span key={note} className="block text-[10px] leading-4 text-ink-mute">· {note}</span>)}
-            </span>
-            <span aria-hidden="true" className={`flex size-5 shrink-0 items-center justify-center rounded-full border-2 ${selected ? 'border-brand bg-brand' : 'border-[#cbd3df]'}`}>
-              {selected && <span className="size-1.5 rounded-full bg-white" />}
-            </span>
-          </button>;
+                {option.notes.map((note) => (
+                  <span key={note} className="block text-[10px] leading-4 text-ink-mute">
+                    · {note}
+                  </span>
+                ))}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`flex size-5 shrink-0 items-center justify-center rounded-full border-2 ${selected ? 'border-brand bg-brand' : 'border-[#cbd3df]'}`}
+              >
+                {selected && <span className="size-1.5 rounded-full bg-white" />}
+              </span>
+            </button>
+          );
         })}
       </div>
       <div className="mt-auto pt-6">
-        <Button fullWidth disabled={!vm.canGuide} onClick={vm.startGuide}>
+        <Button fullWidth disabled={!vm.canGuide} onClick={vm.previewRoute}>
           다음
         </Button>
       </div>

@@ -2,13 +2,13 @@ import { Suspense } from 'react';
 
 import ScreenFallback from '@/components/ScreenFallback/ScreenFallback';
 
-import StartScreen from './StartScreen';
+import ManualStartScreen from './manual/ManualStartScreen';
 
-/** 출발 위치(QR 안내판) 직접 선택. Figma 시안은 없고 W01 '변경'·W11 '수동으로 선택'에서 연다. */
+/** 출발 위치를 직접 검색하거나 주변 시설에서 고른다. */
 export default function StartPage() {
   return (
-    <Suspense fallback={<ScreenFallback title="출발 위치 선택" />}>
-      <StartScreen />
+    <Suspense fallback={<ScreenFallback title="출발지 직접 고르기" />}>
+      <ManualStartScreen />
     </Suspense>
   );
 }
