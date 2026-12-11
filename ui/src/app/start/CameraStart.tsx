@@ -82,7 +82,9 @@ export default function CameraStart({
       (place) =>
         imageMatch?.landmarkId === `facility:${place.id}` &&
         imageMatch.nodeId === place.routeNodeId,
-    ) ?? match.candidates.find((candidate) => candidate.routeReady)?.place;
+    ) ?? (recovering && match.candidates.length !== 1
+      ? undefined
+      : match.candidates.find((candidate) => candidate.routeReady)?.place);
   let recognitionLabel = '글자 찾는 중…';
   if (ocrNoText) recognitionLabel = '글자를 찾지 못했어요';
   if (busy) recognitionLabel = '글자 읽는 중…';
@@ -331,7 +333,6 @@ export default function CameraStart({
     const sequence = captureSequence.current;
     capturedSample.current = null;
     chosenFacility.current = null;
-    // eslint-disable-next-line react-hooks/purity -- this callback runs only on camera events
     lastOcr.current = performance.now();
     setBusy(true);
     setMessage('간판 글자를 읽는 중이에요.');
@@ -395,6 +396,13 @@ export default function CameraStart({
       if (!response.ok || !result.ok) throw new Error(result.message ?? '글자를 읽지 못했어요.');
       setText(readText);
       setOcrNoText(!readText.trim());
+      const recoveryCandidate = candidates.length === 1 ? candidates[0] : null;
+      if (recovering && recoveryCandidate?.routeReady && recoveryCandidate.how === 'exact'
+        && recoveryCandidate.matchKind !== 'namePart') {
+        stop();
+        confirmChoice(recoveryCandidate.place.id);
+        return;
+      }
       if (matched) {
         setMessage('시설을 찾았습니다. 표시된 현위치가 맞는지 확인해 주세요.');
       } else if (matchOcrReference(readText, ocrReferences.current)) {
@@ -520,7 +528,9 @@ export default function CameraStart({
           {recognizedPlace && (
             <>
               <p className="mb-3 text-[15px] font-bold text-ink">
-                현위치를 찾았어요. 이제 목적지만 고르면 돼요.
+                {recovering
+                  ? '현위치를 찾았어요. 기존 목적지까지 다시 안내할게요.'
+                  : '현위치를 찾았어요. 이제 목적지만 고르면 돼요.'}
               </p>
               <div className="mb-3 h-1 rounded-full bg-[#e2e8f0]" aria-hidden="true">
                 <div className="h-full w-3/5 rounded-full bg-brand" />

@@ -48,7 +48,7 @@ export default function RoutePreviewScreen() {
           <p className="flex items-baseline gap-2">
             <strong className="text-[22px] font-bold text-ink">약 {route?.minutes ?? '—'}분</strong>
             <span className="text-[14px] text-ink-sub">
-              · {steps.length}단계 · 약 {route?.meters ?? '—'}m
+              · {steps.length}단계 · 약 {route ? Math.trunc(route.meters) : '—'}m
             </span>
           </p>
           <p className="text-[14px] font-medium text-ink">
@@ -60,9 +60,13 @@ export default function RoutePreviewScreen() {
               .map((segment) => (
                 <span
                   key={segment.id}
-                  className={`rounded-md px-2 py-1 text-[11px] font-bold ${vm.journey.mode === 'accessible' ? 'bg-[#eaf5ef] text-[#2b6447]' : 'bg-brand-tint text-brand-press'}`}
+                  className={`inline-flex items-center gap-0.5 rounded-md px-2 py-1 text-[11px] font-bold whitespace-nowrap ${vm.journey.mode === 'accessible' ? 'bg-[#eaf5ef] text-[#2b6447]' : 'bg-brand-tint text-brand-press'}`}
                 >
-                  {`${CONNECTOR_NAMES[segment.connectorType]} (${segment.fromFloor.replace('F', '층')}↔${segment.toFloor.replace('F', '층')})`}
+                  {`${CONNECTOR_NAMES[segment.connectorType]} (${segment.fromFloor.replace('F', '층')}`}
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3 shrink-0 fill-none stroke-current stroke-[1.5]">
+                    <path d="M2 8h12M5 5 2 8l3 3m6-6 3 3-3 3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {`${segment.toFloor.replace('F', '층')})`}
                 </span>
               ))}
             <span className="rounded-md bg-surface-sunken px-2 py-1 text-[11px] font-bold text-ink-sub">

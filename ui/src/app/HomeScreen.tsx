@@ -34,7 +34,7 @@ export default function HomeScreen() {
           </div>
         )}
         {mapExpanded || vm.view === '3d' ? (
-          <iframe ref={mapFrame} src="/last_map/대전역_3D.html?embedded=1" title="대전역 3D 층별 지도"
+          <iframe ref={mapFrame} src="/last_map/대전역_3D.html?embedded=1&browse=1" title="대전역 3D 층별 지도"
             onLoad={() => chooseFloor(floor)} className="absolute inset-0 h-full w-full border-0" />
         ) : (
           <StationMap className="absolute inset-0" showEntireFloor useLatestPlan floor={floor === 'all' ? '3F' : floor}

@@ -6,7 +6,7 @@ import { useState } from 'react';
 
 import Icon from '@/components/Icon/Icon';
 import ResultItem from '@/components/ResultItem/ResultItem';
-import { CATEGORY_INFO, FLOOR_LABELS, STATION } from '@/lib/station/data';
+import { CATEGORY_INFO, FLOOR_LABELS, PLATFORMS, STATION } from '@/lib/station/data';
 import { searchPlaces } from '@/lib/station/search';
 import useJourney from '@/lib/station/useJourney';
 import useStartViewModel from '@/view-models/useStartViewModel';
@@ -57,20 +57,17 @@ export default function ManualStartScreen() {
 
   return (
     <main className="flex min-h-0 flex-1 flex-col bg-surface text-ink">
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-8">
-        <header className="flex items-start gap-3 pt-7">
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pb-8">
+        <header className="flex min-w-0 items-start gap-2 pt-3">
           <Link
             href={backHref}
             aria-label="이전 화면으로 돌아가기"
-            className="mt-3 flex size-9 shrink-0 items-center justify-center text-ink"
+            className="mt-1 flex size-9 shrink-0 items-center justify-center text-ink"
           >
             <Icon name="chev-left" size={24} />
           </Link>
-          <div className="flex flex-1 flex-col gap-1 rounded-[16px] bg-surface p-2 shadow-float">
-            <label
-              htmlFor="manual-start-search"
-              className="flex h-11 items-center gap-2 rounded-[10px] border-2 border-brand px-3"
-            >
+          <div className="flex min-w-0 flex-1 flex-col gap-1 rounded-[14px] bg-surface p-1.5 shadow-float">
+            <div className="flex h-10 min-w-0 items-center gap-2 rounded-[10px] border-2 border-brand px-2">
               <span className="size-2.5 shrink-0 rounded-full bg-[#e9c500]" />
               <span className="text-[12px] font-bold text-ink-sub">출발</span>
               <input
@@ -82,7 +79,7 @@ export default function ManualStartScreen() {
                   setCategory(null);
                 }}
                 placeholder="출발지를 골라 주세요"
-                className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-ink-mute"
+                className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-ink-mute"
               />
               <Link
                 href={href('/camera', { next: recovering ? params.get('next') : '/search' }, [
@@ -96,21 +93,15 @@ export default function ManualStartScreen() {
               >
                 <Icon name="qr" size={18} />
               </Link>
-            </label>
-            <div className="flex h-9 items-center gap-2 px-3 text-[13px] text-ink-mute">
+            </div>
+            <div className="flex h-8 items-center gap-2 px-2 text-[13px] text-ink-mute">
               <span className="size-2.5 rounded-full bg-[#ef4757]" />
               <span className="font-bold">도착</span>
               <span>{recovering ? destinationLabel : '도착지 입력'}</span>
             </div>
           </div>
         </header>
-        <p className="mt-4 rounded-[12px] bg-[#f2f4f8] px-4 py-3 text-[13px] leading-5 text-ink-sub">
-          {recovering
-            ? '지금 보이는 장소를 고르면 그 위치에서 목적지까지 다시 안내할게요.'
-            : '간판이 안 보이면 아래에서 직접 골라 주세요. 카메라로 다시 찾으려면 화면 위의 카메라 버튼을 누르세요.'}
-        </p>
-        <h1 className="mt-5 text-[16px] font-bold">어디에 계신가요?</h1>
-        <div role="group" aria-label="출발지 종류" className="mt-3 flex gap-2">
+        <div role="group" aria-label="출발지 종류" className="mt-4 flex gap-2">
           {CATEGORIES.map((item, index) => (
             <button
               key={item.label}
@@ -120,13 +111,36 @@ export default function ManualStartScreen() {
                 setQuery('');
               }}
               aria-pressed={category === index}
-              className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-[12px] bg-[#f2f4f8] px-2 text-[13px] font-bold aria-pressed:bg-brand-tint aria-pressed:text-brand-press"
+              className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-[12px] bg-[#f2f4f8] px-2 text-[13px] font-bold aria-pressed:border aria-pressed:border-brand aria-pressed:bg-brand-tint aria-pressed:text-brand-press"
             >
               <Icon name={item.icon} size={18} />
               {item.label}
             </button>
           ))}
         </div>
+        {category === 2 ? (
+          <section aria-labelledby="manual-platform-heading" className="mt-4 rounded-[16px] bg-[#f3f6fc] px-3 py-4">
+            <h2 id="manual-platform-heading" className="text-[16px] font-bold">현재 계신 타는 곳 번호</h2>
+            <p className="mt-1 text-[12px] leading-5 text-ink-sub">번호를 선택하면 그 위치에서 출발해요.</p>
+            <div role="group" aria-label="타는 곳 번호" className="mt-3 grid grid-cols-6 gap-1.5">
+              {PLATFORMS.map((item) => (
+                <button key={item.number} type="button"
+                  aria-label={item.isInService ? `${item.number}번` : `${item.number}번 (미운행)`}
+                  disabled={!item.isInService}
+                  onClick={() => chooseStart(item.placeId)}
+                  className="flex aspect-square min-w-0 items-center justify-center rounded-[8px] border border-[#dce4f5] bg-surface text-[14px] font-bold text-brand-press disabled:border-[#e8ecf3] disabled:bg-[#f8f9fc] disabled:text-[#b8bfcc]">
+                  {item.number}
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : <>
+        <p className="mt-4 rounded-[12px] bg-[#f2f4f8] px-4 py-3 text-[13px] leading-5 text-ink-sub">
+          {recovering
+            ? '지금 보이는 장소를 고르면 그 위치에서 목적지까지 다시 안내할게요.'
+            : '간판이 안 보이면 아래에서 직접 골라 주세요. 카메라로 다시 찾으려면 화면 위의 카메라 버튼을 누르세요.'}
+        </p>
+        <h1 className="mt-5 text-[16px] font-bold">어디에 계신가요?</h1>
         <h2 className="mt-6 text-[14px] font-bold text-ink-sub">
           {query || category !== null ? '검색 결과' : '주변에 보이는 곳'}
         </h2>
@@ -145,6 +159,7 @@ export default function ManualStartScreen() {
             <li className="py-5 text-[14px] text-ink-sub">일치하는 장소가 없어요.</li>
           )}
         </ul>
+        </>}
       </div>
     </main>
   );
