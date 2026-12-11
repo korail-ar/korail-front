@@ -62,7 +62,7 @@ function TransferView({ vm, narrationEnabled, narrationAction }: {
   narrationEnabled: boolean;
   narrationAction: ReactNode;
 }) {
-  const { destinationLabel, stepIndex, steps } = vm.journey;
+  const { destinationLabel } = vm.journey;
   const { step } = vm;
   const { transfer } = step;
   if (!transfer) return null;
@@ -74,7 +74,7 @@ function TransferView({ vm, narrationEnabled, narrationAction }: {
   return (
     <>
       <AppBar
-        title={`${destinationLabel}까지 · ${stepIndex + 1} / ${steps.length}`}
+        title={`${destinationLabel}까지`}
         backHref={vm.backHref}
         action={narrationAction}
       />
@@ -86,7 +86,7 @@ function TransferView({ vm, narrationEnabled, narrationAction }: {
         start={vm.mapLayers.start}
         floorPoint={{ point: step.points[0], label: `${connector} ${direction} ${transfer.to}`, floor: step.floor }}
         focus={vm.focus}
-        showFloorControl={false}
+        floorControlVariant="dropdown"
         showZoomControl={false}
         recenterPlacement="none"
       />
@@ -136,7 +136,7 @@ function FloorChangeView({ vm, narrationEnabled, narrationAction }: {
           vm.mapLayers.destination && { point: vm.mapLayers.destination.point, label: connector }
         }
         focus={vm.focus}
-        showFloorControl={false}
+        floorControlVariant="dropdown"
         showZoomControl={false}
         recenterPlacement="none"
       />
@@ -212,7 +212,7 @@ export default function GuideScreen() {
   return (
     <>
       <AppBar
-        title={`${destinationLabel}까지 · ${stepIndex + 1} / ${steps.length}`}
+        title={`${destinationLabel}까지`}
         backHref={vm.backHref}
         action={narrationAction}
       />
@@ -226,7 +226,7 @@ export default function GuideScreen() {
         walked={walking.walked}
         focus={vm.focus}
         focusInsets={{ top: 110, bottom: 48, left: 24, right: 24 }}
-        showFloorControl={false}
+        floorControlVariant="dropdown"
         showZoomControl={false}
         recenterPlacement="none"
         overlay={
@@ -234,7 +234,7 @@ export default function GuideScreen() {
             text={step.text}
             sub={step.sub}
             variant="floating"
-            className={cn('pointer-events-none absolute top-5 right-5 left-5 z-10',
+            className={cn('pointer-events-none absolute top-5 right-16 left-5 z-10',
               vm.journey.mode === 'accessible' ? 'bg-route-accessible/90' : 'bg-brand/90')}
           />
         }
@@ -244,7 +244,9 @@ export default function GuideScreen() {
         <div className="flex w-full gap-1" aria-hidden>
           {steps.map((item, index) => {
             let color = 'bg-[#e3e8f0]';
-            if (index <= stepIndex) {
+            if (index < stepIndex) {
+              color = vm.journey.mode === 'accessible' ? 'bg-route-accessible' : 'bg-brand';
+            } else if (index === stepIndex) {
               color = vm.journey.mode === 'accessible' ? 'bg-[#8fc7a9]' : 'bg-[#afc0fc]';
             }
             return (
@@ -280,11 +282,11 @@ export default function GuideScreen() {
         </Link>
         <div className="flex min-h-10 items-center justify-between">
           {stepIndex === 0 ? (
-            <span aria-disabled="true" className="rounded-full bg-[#f7f8fa] px-3 py-2 text-[13px] font-bold text-[#c5ccd8]">
+            <span aria-disabled="true" className="rounded-full bg-[#f7f8fa] px-3 py-2 text-[13px] font-bold text-ink">
               ‹ 이전 단계
             </span>
           ) : (
-            <Link href={vm.backHref} className="rounded-full bg-[#f7f8fa] px-3 py-2 text-[13px] font-bold text-brand-press">
+            <Link href={vm.backHref} className="rounded-full bg-[#f7f8fa] px-3 py-2 text-[13px] font-bold text-ink">
               ‹ 이전 단계
             </Link>
           )}

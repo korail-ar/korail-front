@@ -153,6 +153,7 @@ const MAP3={"1F":{"s":[{"c":"track","p":[[26.0,26.0],[70.0,26.0],[70.0,81.0],[26
 {
 const FL=['1F','2F','3F','4F'];
 const embedded=new URLSearchParams(location.search).has('embedded');
+const browseOnly=new URLSearchParams(location.search).has('browse');
 if(embedded)document.body.classList.add('embedded');
 const COL={floor:'#FFFFFF',shop:'#FFF3C4',service:'#E2F6F2',toilet:'#F2F7FF',vertical:'#D9DDE4',escalator:'#D9DDE4',platform:'#E3EBFF',parking:'#E4E7EC',outdoor:'#F7F8FA',roof:'#E9EBEF',track:'#E4E7EC',partition:'#C9CED6'};
 const SIDE={shop:'#F1DC93',service:'#B9E2D8',toilet:'#C9D6FF',vertical:'#B4BAC4',escalator:'#B4BAC4',platform:'#A5B6FD',partition:'#9AA0A8'};
@@ -545,7 +546,7 @@ cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!st)return;pts.s
     if(st.rot){yaw=st.yaw+dx*.006;pitch=Math.max(.25,Math.min(1.45,st.pitch+dy*.005))}else{panX=st.panX+dx;panY=st.panY+dy}}
   dirty=true});
 const up=e=>{const tap=e.type==='pointerup'&&!moved&&pts.size===1&&st&&!st.two&&st.btn===0;pts.delete(e.pointerId);st=null;if(pts.size)gestureStart(null);
-  if(tap){const eh=EDGE.find(h=>e.clientX>=h.r[0]&&e.clientX<=h.r[2]&&e.clientY>=h.r[1]&&e.clientY<=h.r[3]);if(eh&&eh.step>=0)return focusStep(eh.step);const h=hits.find(h=>e.clientX>=h.r[0]&&e.clientX<=h.r[2]&&e.clientY>=h.r[1]-4&&e.clientY<=h.r[3]+8);if(h){const m=MAP3[h.f].m[h.i];if(!isOff(m)){toSel.value=h.f+'|'+h.i;if(!toSel.value)addOpt(h.f,h.i);toSel.value=h.f+'|'+h.i;computeRoute()}}}};
+  if(tap&&!browseOnly){const eh=EDGE.find(h=>e.clientX>=h.r[0]&&e.clientX<=h.r[2]&&e.clientY>=h.r[1]&&e.clientY<=h.r[3]);if(eh&&eh.step>=0)return focusStep(eh.step);const h=hits.find(h=>e.clientX>=h.r[0]&&e.clientX<=h.r[2]&&e.clientY>=h.r[1]-4&&e.clientY<=h.r[3]+8);if(h){const m=MAP3[h.f].m[h.i];if(!isOff(m)){toSel.value=h.f+'|'+h.i;if(!toSel.value)addOpt(h.f,h.i);toSel.value=h.f+'|'+h.i;computeRoute()}}}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;const f=Math.exp(-e.deltaY*.0015),ns=Math.max(1,Math.min(30,scale*f)),W=cv.clientWidth,Hh=cv.clientHeight;

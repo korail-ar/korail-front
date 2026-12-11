@@ -392,10 +392,10 @@ export default function StationMap3D({
           <MapLabel label={destination.label} variant="strong" />
         </span>
       )}
-      <p className="pointer-events-none absolute top-[78px] left-1/2 -translate-x-1/2 rounded-full bg-surface/90 px-2.5 py-1 text-note whitespace-nowrap text-ink-mute shadow-float">
-        <span aria-hidden className="mr-1 font-bold text-brand-press">
-          ↔
-        </span>
+      <p className="pointer-events-none absolute top-[78px] left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-surface/90 px-2.5 py-1 text-note whitespace-nowrap text-ink-mute shadow-float">
+        <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 shrink-0 fill-none stroke-brand-press stroke-[1.5]">
+          <path d="M2 8h12M5 5 2 8l3 3m6-6 3 3-3 3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
         손으로 돌려보세요
       </p>
       <div className="absolute inset-x-5 bottom-4 flex items-center justify-between gap-3">

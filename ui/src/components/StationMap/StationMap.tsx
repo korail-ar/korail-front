@@ -12,6 +12,7 @@ import {
 } from 'react';
 
 import FloorControl from '@/components/MapControl/FloorControl';
+import FloorDropdown from '@/components/MapControl/FloorDropdown';
 import RecenterControl from '@/components/MapControl/RecenterControl';
 import ZoomControl from '@/components/MapControl/ZoomControl';
 import MapLabel from '@/components/MapLabel/MapLabel';
@@ -76,6 +77,8 @@ export interface StationMapProps {
   focusInsets?: Partial<Insets>;
   caption?: string;
   showFloorControl?: boolean;
+  floorControlVariant?: 'stack' | 'dropdown';
+  floorControlIntro?: boolean;
   showZoomControl?: boolean;
   recenterPlacement?: 'below-zoom' | 'bottom-right' | 'none';
   /** 지도 위에 띄울 화면 전용 요소(예: 홈의 3D 보기 버튼). 위치는 넘기는 쪽에서 정한다. */
@@ -179,6 +182,8 @@ export default function StationMap({
   focusInsets,
   caption,
   showFloorControl = true,
+  floorControlVariant = 'stack',
+  floorControlIntro = false,
   showZoomControl = true,
   recenterPlacement = 'below-zoom',
   overlay,
@@ -462,7 +467,12 @@ export default function StationMap({
         )}
       </div>
 
-      {showFloorControl && (
+      {showFloorControl && (floorControlVariant === 'dropdown' ? (
+        <FloorDropdown floors={MAP_FLOORS} value={floor} intro={floorControlIntro}
+          accessible={accessibleRoute}
+          onChange={(value) => setFloor(value as MapFloor)}
+          className="absolute top-2 right-3 z-20" />
+      ) : (
         <FloorControl
           floors={MAP_FLOORS}
           value={floor}
@@ -470,7 +480,7 @@ export default function StationMap({
           // 화면이 낮아 지도가 줄면(최소 160px) 층 버튼 4개(192px)가 넘치므로 지도 높이 안에서 스크롤되게 한다.
           className="absolute top-3 left-3 max-h-[calc(100%-1.5rem)] overflow-y-auto [&>*]:shrink-0"
         />
-      )}
+      ))}
       <div className="absolute top-3 right-3 flex flex-col gap-2">
         {showZoomControl && (
           <ZoomControl

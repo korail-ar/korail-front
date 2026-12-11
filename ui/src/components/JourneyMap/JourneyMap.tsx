@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
+import FloorDropdown from '@/components/MapControl/FloorDropdown';
 import type { StationMapProps } from '@/components/StationMap/StationMap';
 import cn from '@/lib/cn';
+import { MAP_FLOORS } from '@/lib/station/data';
 import { toHtml3DRoute } from '@/lib/station/floorCoordinates';
 import type { NavigationRoute } from '@/lib/station/navigation';
 
@@ -14,6 +16,11 @@ interface JourneyMapProps extends StationMapProps {
 export default function JourneyMap({ navigation, mode = 'normal', ...mapProps }: JourneyMapProps) {
   const { overlay, fill, className, start, destination } = mapProps;
   const frame = useRef<HTMLIFrameElement>(null);
+  const [floor, setFloor] = useState('all');
+  const changeFloor = (value: string) => {
+    setFloor(value);
+    frame.current?.contentWindow?.postMessage({ type: 'korail:focus-floor', floor: value }, window.location.origin);
+  };
   const sendRoute = useCallback(() => {
     const route = navigation && start && destination
       ? toHtml3DRoute(navigation, start.label, destination.label) : null;
@@ -31,6 +38,8 @@ export default function JourneyMap({ navigation, mode = 'normal', ...mapProps }:
         onLoad={sendRoute}
         className="absolute inset-0 size-full border-0"
       />
+      <FloorDropdown floors={['all', ...MAP_FLOORS]} value={floor} onChange={changeFloor}
+        intro accessible={mode === 'accessible'} className="absolute top-2 right-3 z-20" />
       {overlay}
     </div>
   );

@@ -27,8 +27,24 @@ body {
   }
 }
 
+.floor-menu-panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 220ms ease-in-out, opacity 160ms ease-in-out;
+}
+
+.floor-menu-panel[data-open='true'] {
+  max-height: 116px;
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-enter {
     animation: none;
+  }
+
+  .floor-menu-panel {
+    transition: none;
   }
 }

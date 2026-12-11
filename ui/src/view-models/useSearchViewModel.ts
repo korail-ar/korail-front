@@ -15,27 +15,26 @@ import { searchPlaces } from '@/lib/station/search';
 import type { StationPlace } from '@/lib/station/types';
 import useJourney from '@/lib/station/useJourney';
 
+type SearchCategory = QuickFilterId | 'platform';
+
 /** 검색 입력, 분류, 결과와 화면 이동을 한곳에서 관리한다. */
 export default function useSearchViewModel() {
   const router = useRouter();
   const { params, start, href } = useJourney();
   const [query, setQuery] = useState(params.get('q') ?? '');
   const initialCategory = params.get('category');
-  const [category, setCategory] = useState<QuickFilterId | null>(
-    isQuickFilterId(initialCategory) ? initialCategory : null,
-  );
+  const category: SearchCategory | null =
+    initialCategory === 'platform' || isQuickFilterId(initialCategory) ? initialCategory : null;
 
-  const syncUrl = (nextQuery: string, nextCategory: QuickFilterId | null) => {
+  const syncUrl = (nextQuery: string, nextCategory: SearchCategory | null) => {
     router.replace(href('/search', { q: nextQuery, category: nextCategory }), { scroll: false });
   };
   const changeQuery = (value: string) => {
     setQuery(value);
-    setCategory(null);
     syncUrl(value, null);
   };
-  const toggleCategory = (id: QuickFilterId) => {
+  const toggleCategory = (id: SearchCategory) => {
     const next = category === id ? null : id;
-    setCategory(next);
     setQuery('');
     syncUrl('', next);
   };

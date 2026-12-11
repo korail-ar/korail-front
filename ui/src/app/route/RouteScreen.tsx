@@ -62,7 +62,7 @@ export default function RouteScreen() {
       <div className="mt-6 flex items-baseline gap-2">
         <h1 className="text-[20px] font-bold">약 {route?.minutes ?? '—'}분</h1>
         <p className="text-[12px] text-ink-sub">
-          · 약 {route?.meters ?? '—'}m · {FLOOR_LABELS[start.floor ?? '3F']}에서 이동
+          · 약 {route ? Math.trunc(route.meters) : '—'}m · {FLOOR_LABELS[start.floor ?? '3F']}에서 이동
         </p>
       </div>
       <h2 className="mt-3 text-[15px] font-bold">어떻게 안내받을까요?</h2>
