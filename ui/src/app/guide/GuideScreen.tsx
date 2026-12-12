@@ -132,9 +132,6 @@ function FloorChangeView({ vm, narrationEnabled, mapActions, floorAction, select
           text={`${connector}의 계단이나 에스컬레이터, 또는 승강기로 승강장에 내려가 주세요.`}
           enabled={narrationEnabled}
         />
-        <p className="mt-4 rounded-md border border-line bg-surface px-3 py-3 text-note whitespace-pre-line text-ink-sub">
-          {'타는 곳 표지판을 확인한 뒤 계속해 주세요.\n승강기 C: 재확인 필요 · 경로 제외'}
-        </p>
         <Link href={vm.next.href} className={cn(buttonClassNames('primary', true), 'mt-6',
           vm.journey.mode === 'accessible' && 'bg-route-accessible hover:bg-[#397e5c]')}>
           이동 후 계속하기
@@ -194,11 +191,13 @@ export default function GuideScreen() {
   let actionLabel = '다음 지점에 왔어요';
   if (nextTransfer) actionLabel = `${CONNECTOR_LABELS[nextTransfer.connector]} 앞에 왔어요`;
   if (step.kind === 'arrive') actionLabel = '안내 끝내기';
-  let instructionText = step.detail;
-  if (step.landmark) {
-    instructionText = `‘${step.landmark}’ 간판을 비춰주세요 · ${nextTransfer
-      ? `바로 옆이 ${CONNECTOR_LABELS[nextTransfer.connector]}` : step.text}`;
-  }
+  const directionTarget = step.text.endsWith(' 방향으로 이동')
+    ? step.text.slice(0, -' 방향으로 이동'.length) : null;
+  const arrivalTarget = nextTransfer
+    ? CONNECTOR_LABELS[nextTransfer.connector] : directionTarget ?? '다음 지점';
+  const instructionText = step.kind === 'walk'
+    ? `${step.detail} ${arrivalTarget} 앞에 도착하면 아래 버튼을 눌러 주세요.`
+    : step.detail;
   if (step.kind === 'floor') {
     return <FloorChangeView vm={vm} narrationEnabled={narrationEnabled}
       mapActions={mapActions} floorAction={floorAction} selectedFloor={selectedFloor} />;
@@ -234,27 +233,14 @@ export default function GuideScreen() {
         recenterPlacement="none"
         overlay={
           <>
-            {step.kind === 'arrive' ? (
-              <div role="status" className="pointer-events-none absolute top-2 right-3 left-3 z-10 flex items-center gap-3 rounded-lg border border-[#dce9e1] bg-white px-3 py-2 shadow-float">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#24a77b] text-white">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-[2.5]">
-                    <path d="m5 12 4 4L19 6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <span className="flex min-w-0 flex-col">
-                  <span className="text-[13px] font-bold text-ink">{`${destinationLabel}에 도착했어요`}</span>
-                  <span className="text-[11px] text-ink-sub">목적지에 도착했습니다</span>
-                </span>
-              </div>
-            ) : (
-              <StepBar
-                text={step.text}
-                sub={step.sub}
-                variant="floating"
-                className={cn('pointer-events-none absolute top-5 right-16 left-5 z-10',
-                  vm.journey.mode === 'accessible' ? 'bg-route-accessible/90' : 'bg-brand/90')}
-              />
-            )}
+            <StepBar
+              text={step.kind === 'arrive' ? `${destinationLabel}에 도착했어요` : step.text}
+              sub={step.kind === 'arrive' ? '목적지에 도착했습니다' : step.sub}
+              variant={step.kind === 'arrive' ? 'arrival' : 'floating'}
+              accessible={vm.journey.mode === 'accessible'}
+              className={cn('pointer-events-none absolute top-5 right-5 left-5 z-10',
+                step.kind !== 'arrive' && (vm.journey.mode === 'accessible' ? 'bg-route-accessible/90' : 'bg-brand/90'))}
+            />
             {step.kind !== 'arrive' && mapActions}
           </>
         }
@@ -308,11 +294,6 @@ export default function GuideScreen() {
           ) : (
             <Link href={vm.backHref} className="rounded-full bg-[#f7f8fa] px-3 py-2 text-[13px] font-bold text-ink">
               ‹ 이전 단계
-            </Link>
-          )}
-          {step.kind === 'arrive' && (
-            <Link href={vm.searchHref} className="py-2 text-[13px] font-medium text-brand-press">
-              다른 곳 길찾기
             </Link>
           )}
         </div>

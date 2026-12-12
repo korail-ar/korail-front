@@ -21,7 +21,7 @@ vi.mock('@/view-models/useGuideViewModel', () => ({ default: () => ({
 }) }));
 
 describe('GuideScreen final step', () => {
-  it('shows the arrival notice and search link without narration or map actions', () => {
+  it('shows the arrival notice without narration or map actions', () => {
     const speak = vi.fn();
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
       getVoices: () => [{ lang: 'ko-KR', name: 'Korean', localService: true }],
@@ -30,7 +30,7 @@ describe('GuideScreen final step', () => {
 
     render(<GuideScreen />);
     expect(screen.getAllByText('매표소에 도착했어요').length).toBeGreaterThan(0);
-    expect(screen.getByRole('link', { name: '다른 곳 길찾기' })).toHaveAttribute('href', '/');
+    expect(screen.queryByRole('link', { name: '다른 곳 길찾기' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: '안내 끝내기' })).toHaveAttribute('href', '/');
     expect(screen.queryByRole('button', { name: '소리 끄기' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: '현위치 다시 찾기' })).not.toBeInTheDocument();
