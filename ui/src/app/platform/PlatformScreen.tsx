@@ -56,7 +56,7 @@ export default function PlatformScreen() {
         <section aria-labelledby="platform-heading" className="mt-4 rounded-[16px] bg-[#f3f6fc] px-3 py-4">
           <h1 id="platform-heading" className="text-[16px] font-bold">승강장에 적힌 타는 곳 번호</h1>
           <p className="mt-1 text-[12px] leading-5 text-ink-sub">
-            전광판이나 승차권에 표시된 번호를 선택해 주세요.
+            호차 번호와는 달라요
           </p>
           <div role="group" aria-label="타는 곳 번호" className="mt-3 grid grid-cols-6 gap-1.5">
             {PLATFORMS.map((item) => (
@@ -72,7 +72,7 @@ export default function PlatformScreen() {
           </div>
           {vm.outOfService.length > 0 && (
             <p className="mt-3 text-[11px] text-ink-mute">
-              {`${vm.outOfService.join('·')}번은 현재 운행하지 않아 선택할 수 없어요.`}
+              {`${vm.outOfService.join('·')}번은 현재 운행하지 않아요.`}
             </p>
           )}
         </section>

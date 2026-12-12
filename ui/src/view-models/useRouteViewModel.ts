@@ -18,6 +18,7 @@ export default function useRouteViewModel() {
     mapLayers: getJourneyMapLayers(journey),
     backHref: href(platformNumber ? '/platform' : '/search', {}, JOURNEY_KEYS),
     previewRoute: () => router.push(href('/route/preview', {}, JOURNEY_KEYS)),
+    start3DGuide: () => router.push(href('/guide/3d', {}, JOURNEY_KEYS)),
     startGuide: async () => {
       await requestWalkingPermission();
       router.push(href('/guide', { step: 0 }, JOURNEY_KEYS));
