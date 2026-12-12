@@ -1,18 +1,21 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import AppBar from '@/components/AppBar/AppBar';
-import IconButton from '@/components/IconButton/IconButton';
+import GuideMapActions from '@/components/GuideMapActions/GuideMapActions';
+import FloorDropdown from '@/components/MapControl/FloorDropdown';
 import StationMap from '@/components/StationMap/StationMap';
 import { buttonClassNames } from '@/components/Button/Button';
 import RouteError from '@/components/RouteError/RouteError';
 import ScreenBody from '@/components/ScreenBody/ScreenBody';
 import StepBar from '@/components/StepBar/StepBar';
+import StepNarration from '@/components/StepNarration/StepNarration';
 import Tag from '@/components/Tag/Tag';
 import cn from '@/lib/cn';
-import { FLOOR_LABELS } from '@/lib/station/data';
+import { FLOOR_LABELS, MAP_FLOORS, type MapFloor } from '@/lib/station/data';
 import withJosa from '@/lib/station/josa';
 import useWalking from '@/lib/station/useWalking';
 import useGuideViewModel from '@/view-models/useGuideViewModel';
@@ -20,47 +23,13 @@ import useGuideViewModel from '@/view-models/useGuideViewModel';
 const CONNECTOR_LABELS = { stairs: '계단', escalator: '에스컬레이터',
   elevator: '승강기', ramp: '경사로' } as const;
 
-function StepNarration({ text, enabled }: { text: string; enabled: boolean }) {
-  useEffect(() => {
-    if (!enabled || !('speechSynthesis' in window)) return undefined;
-    const speech = window.speechSynthesis;
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ko-KR';
-    utterance.rate = 0.88;
-    utterance.pitch = 1.05;
-    let started = false;
-    const speak = () => {
-      if (started) return;
-      started = true;
-      const voices = speech
-        .getVoices()
-        .filter((voice) => voice.lang.toLowerCase().startsWith('ko'));
-      utterance.voice =
-        voices.find((voice) => /natural|neural|premium|enhanced/i.test(voice.name)) ??
-        voices.find((voice) => !voice.localService) ??
-        voices[0] ??
-        null;
-      speech.cancel();
-      speech.speak(utterance);
-    };
-    if (speech.getVoices().length > 0) speak();
-    else speech.addEventListener('voiceschanged', speak);
-    const fallback = window.setTimeout(speak, 1200);
-    return () => {
-      window.clearTimeout(fallback);
-      speech.removeEventListener('voiceschanged', speak);
-      speech.cancel();
-    };
-  }, [text, enabled]);
-
-  return null;
-}
-
 /** W09 · 경로 중간의 층 이동(계단·에스컬레이터·엘리베이터) */
-function TransferView({ vm, narrationEnabled, narrationAction }: {
+function TransferView({ vm, narrationEnabled, mapActions, floorAction, selectedFloor }: {
   vm: ReturnType<typeof useGuideViewModel>;
   narrationEnabled: boolean;
-  narrationAction: ReactNode;
+  mapActions: ReactNode;
+  floorAction: ReactNode;
+  selectedFloor: MapFloor;
 }) {
   const { destinationLabel } = vm.journey;
   const { step } = vm;
@@ -76,19 +45,21 @@ function TransferView({ vm, narrationEnabled, narrationAction }: {
       <AppBar
         title={`${destinationLabel}까지`}
         backHref={vm.backHref}
-        action={narrationAction}
+        action={floorAction}
       />
       <StationMap
         fill
         accessibleRoute={vm.journey.mode === 'accessible'}
         routeByFloor={vm.mapLayers.routeByFloor}
-        floor={step.floor}
+        floor={selectedFloor}
+        showFloorControl={false}
         start={vm.mapLayers.start}
         floorPoint={{ point: step.points[0], label: `${connector} ${direction} ${transfer.to}`, floor: step.floor }}
         focus={vm.focus}
         floorControlVariant="dropdown"
         showZoomControl={false}
         recenterPlacement="none"
+        overlay={mapActions}
       />
       <ScreenBody variant="panel">
         <Tag label={step.sub} variant="info" className="mt-5 self-start bg-transparent" />
@@ -111,26 +82,30 @@ function TransferView({ vm, narrationEnabled, narrationAction }: {
 }
 
 /** W09 · 층 이동이 필요할 때(승강장 경로의 마지막 단계) */
-function FloorChangeView({ vm, narrationEnabled, narrationAction }: {
+function FloorChangeView({ vm, narrationEnabled, mapActions, floorAction, selectedFloor }: {
   vm: ReturnType<typeof useGuideViewModel>;
   narrationEnabled: boolean;
-  narrationAction: ReactNode;
+  mapActions: ReactNode;
+  floorAction: ReactNode;
+  selectedFloor: MapFloor;
 }) {
   const { destination, destinationLabel } = vm.journey;
   const { step } = vm;
   if (step?.transfer) return <TransferView vm={vm} narrationEnabled={narrationEnabled}
-    narrationAction={narrationAction} />;
+    mapActions={mapActions} floorAction={floorAction} selectedFloor={selectedFloor} />;
   const connector = destination?.name ?? '승강장 연결통로';
 
   return (
     <>
       <AppBar title="층 이동이 필요해요" backHref={vm.floorBackHref}
-        action={narrationAction} />
+        action={floorAction}
+        />
       <StationMap
         fill
         accessibleRoute={vm.journey.mode === 'accessible'}
         routeByFloor={vm.mapLayers.routeByFloor}
-        floor={step?.floor}
+        floor={selectedFloor}
+        showFloorControl={false}
         start={vm.mapLayers.start}
         floorPoint={
           vm.mapLayers.destination && { point: vm.mapLayers.destination.point, label: connector }
@@ -139,6 +114,7 @@ function FloorChangeView({ vm, narrationEnabled, narrationAction }: {
         floorControlVariant="dropdown"
         showZoomControl={false}
         recenterPlacement="none"
+        overlay={mapActions}
       />
       <ScreenBody variant="panel">
         <Tag
@@ -170,28 +146,54 @@ function FloorChangeView({ vm, narrationEnabled, narrationAction }: {
 
 /** W07 · 지도 길안내 */
 export default function GuideScreen() {
+  const router = useRouter();
   const vm = useGuideViewModel();
+  const autoAdvancedStep = useRef<string | null>(null);
   const [narrationEnabled, setNarrationEnabled] = useState(true);
+  const [floorSelection, setFloorSelection] = useState<{ stepIndex: number; floor: MapFloor } | null>(null);
   const { destinationLabel, stepIndex, steps } = vm.journey;
+  const stepKind = vm.step?.kind;
+  const selectedFloor = floorSelection?.stepIndex === stepIndex
+    ? floorSelection.floor : vm.step?.floor ?? '3F';
   const walking = useWalking(vm.step, `${vm.journey.start?.id ?? ''}|${destinationLabel}|${vm.journey.mode}|${stepIndex}`);
+
+  useEffect(() => {
+    if (stepKind !== 'walk' || stepIndex >= steps.length - 1
+      || walking.status !== 'walking' || walking.total < 3
+      || walking.meters < Math.max(2, walking.total - 2)) return undefined;
+
+    const stepKey = `${vm.journey.start?.id ?? ''}|${destinationLabel}|${stepIndex}`;
+    if (autoAdvancedStep.current === stepKey) return undefined;
+    const timer = window.setTimeout(() => {
+      if (autoAdvancedStep.current === stepKey) return;
+      autoAdvancedStep.current = stepKey;
+      router.replace(vm.next.href);
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [router, stepKind, vm.next.href, vm.journey.start?.id, destinationLabel,
+    stepIndex, steps.length, walking.status, walking.total, walking.meters]);
 
   if (!vm.canGuide || !vm.step) {
     return <RouteError journey={vm.journey} returnPath="/route" />;
   }
 
-  const narrationAction = (
-    <IconButton
-      icon={narrationEnabled ? 'megaphone' : 'megaphone-off'}
-      label={narrationEnabled ? '음성 안내 끄기' : '음성 안내 켜기'}
-      aria-pressed={narrationEnabled}
-      onClick={() => setNarrationEnabled((enabled) => !enabled)}
-    />
+  const mapActions = (
+    <GuideMapActions enabled={narrationEnabled}
+      onToggle={() => setNarrationEnabled((enabled) => !enabled)}
+      cameraHref={vm.lostHref} />
+  );
+  const floorAction = (
+    <FloorDropdown floors={MAP_FLOORS} value={selectedFloor}
+      onChange={(floor) => setFloorSelection({ stepIndex, floor: floor as MapFloor })}
+      accessible={vm.journey.mode === 'accessible'}
+      showBackdrop
+      className="relative z-50 w-11" />
   );
   const { step } = vm;
   const nextTransfer = steps[stepIndex + 1]?.transfer;
   let actionLabel = '다음 지점에 왔어요';
   if (nextTransfer) actionLabel = `${CONNECTOR_LABELS[nextTransfer.connector]} 앞에 왔어요`;
-  if (step.kind === 'arrive') actionLabel = '도착했어요';
+  if (step.kind === 'arrive') actionLabel = '안내 끝내기';
   let instructionText = step.detail;
   if (step.landmark) {
     instructionText = `‘${step.landmark}’ 간판을 비춰주세요 · ${nextTransfer
@@ -199,7 +201,7 @@ export default function GuideScreen() {
   }
   if (step.kind === 'floor') {
     return <FloorChangeView vm={vm} narrationEnabled={narrationEnabled}
-      narrationAction={narrationAction} />;
+      mapActions={mapActions} floorAction={floorAction} selectedFloor={selectedFloor} />;
   }
 
   let walkingMessage = '센서 데이터를 확인하는 중이에요.';
@@ -214,13 +216,14 @@ export default function GuideScreen() {
       <AppBar
         title={`${destinationLabel}까지`}
         backHref={vm.backHref}
-        action={narrationAction}
+        action={floorAction}
       />
       <StationMap
         fill
         accessibleRoute={vm.journey.mode === 'accessible'}
         {...vm.mapLayers}
-        floor={step.floor}
+        floor={selectedFloor}
+        showFloorControl={false}
         stepPoint={vm.stepPoint}
         currentPoint={walking.point ? { point: walking.point, floor: step.floor } : undefined}
         walked={walking.walked}
@@ -230,13 +233,30 @@ export default function GuideScreen() {
         showZoomControl={false}
         recenterPlacement="none"
         overlay={
-          <StepBar
-            text={step.text}
-            sub={step.sub}
-            variant="floating"
-            className={cn('pointer-events-none absolute top-5 right-16 left-5 z-10',
-              vm.journey.mode === 'accessible' ? 'bg-route-accessible/90' : 'bg-brand/90')}
-          />
+          <>
+            {step.kind === 'arrive' ? (
+              <div role="status" className="pointer-events-none absolute top-2 right-3 left-3 z-10 flex items-center gap-3 rounded-lg border border-[#dce9e1] bg-white px-3 py-2 shadow-float">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#24a77b] text-white">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-[2.5]">
+                    <path d="m5 12 4 4L19 6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-[13px] font-bold text-ink">{`${destinationLabel}에 도착했어요`}</span>
+                  <span className="text-[11px] text-ink-sub">목적지에 도착했습니다</span>
+                </span>
+              </div>
+            ) : (
+              <StepBar
+                text={step.text}
+                sub={step.sub}
+                variant="floating"
+                className={cn('pointer-events-none absolute top-5 right-16 left-5 z-10',
+                  vm.journey.mode === 'accessible' ? 'bg-route-accessible/90' : 'bg-brand/90')}
+              />
+            )}
+            {step.kind !== 'arrive' && mapActions}
+          </>
         }
       />
       <ScreenBody variant="panel"
@@ -275,7 +295,7 @@ export default function GuideScreen() {
             반대 방향으로 걷는 것 같아요. 동광장·서광장 표지판과 이동 방향을 확인해 주세요.
           </p>
         )}
-        <StepNarration text={step.detail} enabled={narrationEnabled} />
+        <StepNarration text={step.detail} enabled={narrationEnabled && step.kind !== 'arrive'} />
         <Link href={vm.next.href} className={cn(buttonClassNames('primary', true),
           vm.journey.mode === 'accessible' && 'bg-route-accessible hover:bg-[#397e5c]')}>
           {actionLabel}
@@ -290,9 +310,11 @@ export default function GuideScreen() {
               ‹ 이전 단계
             </Link>
           )}
-          <Link href={vm.lostHref} className="py-2 text-[14px] font-medium text-brand-press">
-            길을 잃었어요
-          </Link>
+          {step.kind === 'arrive' && (
+            <Link href={vm.searchHref} className="py-2 text-[13px] font-medium text-brand-press">
+              다른 곳 길찾기
+            </Link>
+          )}
         </div>
       </ScreenBody>
     </>

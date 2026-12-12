@@ -1,50 +1,39 @@
+import type { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import GuideScreen from './GuideScreen';
 
-vi.mock('@/components/StationMap/StationMap', () => ({ default: () => <div>지도</div> }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ replace: vi.fn() }) }));
+vi.mock('@/components/StationMap/StationMap', () => ({
+  default: ({ overlay }: { overlay?: ReactNode }) => <div>{overlay}</div>,
+}));
 vi.mock('@/view-models/useGuideViewModel', () => ({ default: () => ({
   canGuide: true,
-  journey: { destinationLabel: '목적지', stepIndex: 0, steps: [{}], mode: 'normal', start: { id: 'test-start' },
+  journey: { destinationLabel: '매표소', stepIndex: 0, steps: [{}], mode: 'normal', start: { id: 'test-start' },
     href: (path: string) => path },
-  step: { kind: 'arrive', floor: '3F', text: '도착', detail: '목적지에 도착했어요.', points: [] },
+  step: { kind: 'arrive', floor: '3F', text: '도착', detail: '매표소에 도착했어요.', points: [] },
   mapLayers: {},
   backHref: '/route',
   lostHref: '/camera',
-  next: { href: '/arrive', label: '도착' },
+  next: { href: '/', label: '안내 끝내기' },
+  searchHref: '/',
 }) }));
 
-describe('GuideScreen narration', () => {
-  it('상단 확성기 버튼으로 현재 음성을 끄고 다시 켠다', async () => {
+describe('GuideScreen final step', () => {
+  it('shows the arrival notice and search link without narration or map actions', () => {
     const speak = vi.fn();
-    const cancel = vi.fn();
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
       getVoices: () => [{ lang: 'ko-KR', name: 'Korean', localService: true }],
-      speak, cancel, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+      speak, cancel: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(),
     } });
-    Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable: true,
-      value: class {
-        voice = null;
-
-        lang = '';
-
-        rate = 1;
-
-        pitch = 1;
-      } });
 
     render(<GuideScreen />);
-    expect(screen.getByText('1 / 1 단계 · 3층 · 일반 경로')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '길을 잃었어요' })).toHaveAttribute('href', '/camera');
-    expect(speak).toHaveBeenCalledTimes(1);
-
-    await userEvent.click(screen.getByRole('button', { name: '음성 안내 끄기' }));
-    expect(cancel).toHaveBeenCalledTimes(2);
-    expect(speak).toHaveBeenCalledTimes(1);
-
-    await userEvent.click(screen.getByRole('button', { name: '음성 안내 켜기' }));
-    expect(speak).toHaveBeenCalledTimes(2);
+    expect(screen.getAllByText('매표소에 도착했어요').length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: '다른 곳 길찾기' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: '안내 끝내기' })).toHaveAttribute('href', '/');
+    expect(screen.queryByRole('button', { name: '소리 끄기' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '현위치 다시 찾기' })).not.toBeInTheDocument();
+    expect(speak).not.toHaveBeenCalled();
   });
 });

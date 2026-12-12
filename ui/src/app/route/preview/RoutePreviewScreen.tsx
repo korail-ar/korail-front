@@ -91,14 +91,6 @@ export default function RoutePreviewScreen() {
         >
           안내 시작
         </Button>
-        <p className="text-center text-[11px] text-ink-mute">
-          안내 중에도 경로 종류를 바꿀 수 있어요
-        </p>
-        {destination.isApproximate && (
-          <p className="text-note text-ink-sub">
-            시설 입구 정보가 없어 가장 가까운 통로까지 안내해요.
-          </p>
-        )}
       </ScreenBody>
     </>
   );

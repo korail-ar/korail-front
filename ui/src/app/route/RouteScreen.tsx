@@ -7,6 +7,7 @@ import Button from '@/components/Button/Button';
 import Icon from '@/components/Icon/Icon';
 import RouteError from '@/components/RouteError/RouteError';
 import { FLOOR_LABELS } from '@/lib/station/data';
+import hasTicketOffice3DGuide from '@/lib/station/threeDRoute';
 import useRouteViewModel from '@/view-models/useRouteViewModel';
 
 type GuideType = '3d' | '2d';
@@ -14,7 +15,9 @@ type GuideType = '3d' | '2d';
 /** 도착지 선택 뒤 안내 방식을 고르는 화면. */
 export default function RouteScreen() {
   const vm = useRouteViewModel();
-  const [guideType, setGuideType] = useState<GuideType>('2d');
+  const threeDAvailable = hasTicketOffice3DGuide(vm.journey);
+  const [guideType, setGuideType] = useState<GuideType>(threeDAvailable ? '3d' : '2d');
+  const selectedGuideType = threeDAvailable ? guideType : '2d';
   const { destination, destinationLabel, start, route, href } = vm.journey;
 
   if (!destination) return <RouteError journey={vm.journey} returnPath="/route" />;
@@ -68,10 +71,10 @@ export default function RouteScreen() {
       <h2 className="mt-3 text-[15px] font-bold">어떻게 안내받을까요?</h2>
       <div role="radiogroup" aria-label="길안내 방식" className="mt-3 flex flex-col gap-2">
         {options.map((option) => {
-          const selected = guideType === option.id;
+          const selected = selectedGuideType === option.id;
           let optionStyle = 'border-[#e7eaf0] bg-surface';
           if (selected) optionStyle = 'border-brand bg-[#f3f6ff]';
-          if (option.id === '3d') {
+          if (option.id === '3d' && !threeDAvailable) {
             optionStyle =
               'cursor-not-allowed border-[#e7eaf0] bg-[#f2f3f5] text-ink-mute opacity-65';
           }
@@ -81,7 +84,7 @@ export default function RouteScreen() {
               type="button"
               role="radio"
               aria-checked={selected}
-              disabled={option.id === '3d'}
+              disabled={option.id === '3d' && !threeDAvailable}
               onClick={() => setGuideType(option.id)}
               className={`flex min-h-24 w-full items-center gap-3 rounded-[12px] border-2 p-2.5 text-left ${optionStyle}`}
             >
@@ -103,7 +106,7 @@ export default function RouteScreen() {
               <span className="min-w-0 flex-1">
                 <span className="block text-[14px] font-bold">
                   {option.title}
-                  {option.id === '3d' && (
+                  {option.id === '3d' && !threeDAvailable && (
                     <span className="ml-2 text-[11px] font-medium">준비 중</span>
                   )}
                 </span>
@@ -127,7 +130,8 @@ export default function RouteScreen() {
         })}
       </div>
       <div className="mt-auto pt-6">
-        <Button fullWidth disabled={!vm.canGuide} onClick={vm.previewRoute}>
+        <Button fullWidth disabled={!vm.canGuide}
+          onClick={selectedGuideType === '3d' ? vm.start3DGuide : vm.previewRoute}>
           다음
         </Button>
       </div>

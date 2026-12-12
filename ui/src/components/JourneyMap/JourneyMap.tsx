@@ -14,7 +14,7 @@ interface JourneyMapProps extends StationMapProps {
 
 /** Show the selected route on the same 3D scene used on the home screen. */
 export default function JourneyMap({ navigation, mode = 'normal', ...mapProps }: JourneyMapProps) {
-  const { overlay, fill, className, start, destination } = mapProps;
+  const { overlay, fill, className, start, destination, showFloorControl = true } = mapProps;
   const frame = useRef<HTMLIFrameElement>(null);
   const [floor, setFloor] = useState('all');
   const changeFloor = (value: string) => {
@@ -38,8 +38,10 @@ export default function JourneyMap({ navigation, mode = 'normal', ...mapProps }:
         onLoad={sendRoute}
         className="absolute inset-0 size-full border-0"
       />
-      <FloorDropdown floors={['all', ...MAP_FLOORS]} value={floor} onChange={changeFloor}
-        intro accessible={mode === 'accessible'} className="absolute top-2 right-3 z-20" />
+      {showFloorControl && (
+        <FloorDropdown floors={['all', ...MAP_FLOORS]} value={floor} onChange={changeFloor}
+          intro accessible={mode === 'accessible'} className="absolute top-2 right-3 z-20" />
+      )}
       {overlay}
     </div>
   );

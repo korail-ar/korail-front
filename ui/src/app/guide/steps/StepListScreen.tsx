@@ -65,9 +65,9 @@ export default function StepListScreen() {
           ))}
         </ol>
         {/* 전체 단계를 본 뒤에는 바로 도착을 확인한다(Figma W08 · 2026-11-25). */}
-        <Link href={vm.arriveHref} className={cn(buttonClassNames('primary', true), 'mt-6',
+        <Link href={vm.lastGuideHref} className={cn(buttonClassNames('primary', true), 'mt-6',
           vm.journey.mode === 'accessible' && 'bg-route-accessible hover:bg-[#397e5c]')}>
-          {`${destinationLabel} 도착 확인`}
+          {`${destinationLabel} 마지막 안내 보기`}
         </Link>
       </ScreenBody>
     </>
