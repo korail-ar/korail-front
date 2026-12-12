@@ -16,6 +16,7 @@ import hasTicketOffice3DGuide from '@/lib/station/threeDRoute';
 import useJourney from '@/lib/station/useJourney';
 
 const VIDEO_SRC = '/route-ticketing-platform-11-12.mp4';
+const VIDEO_PLAYBACK_RATE = 1.2;
 const STAGES = [
   { at: 0, end: 30, title: '매표소 앞에서 출발해요',
     detail: '맞이방 쪽 통로를 따라 직진해 주세요.',
@@ -63,6 +64,7 @@ export default function ThreeDGuideScreen() {
   const play = () => {
     const video = videoRef.current;
     if (!video) return;
+    video.playbackRate = VIDEO_PLAYBACK_RATE;
     setStarted(true);
     setPlaybackError(false);
     if (stageDoneRef.current) {
@@ -78,6 +80,7 @@ export default function ThreeDGuideScreen() {
     const video = videoRef.current;
     if (!next || !video) return;
     video.pause();
+    video.playbackRate = VIDEO_PLAYBACK_RATE;
     activeStageRef.current = index;
     stageDoneRef.current = false;
     setStageIndex(index);
@@ -127,6 +130,10 @@ export default function ThreeDGuideScreen() {
           showFloorControl={false} className="absolute inset-0 size-full" />}
         <video ref={videoRef} src={VIDEO_SRC} playsInline muted preload="metadata"
           aria-label="매표소에서 11·12번 타는 곳까지의 3D 경로 영상"
+          onLoadedMetadata={(event) => {
+            const video = event.currentTarget;
+            video.playbackRate = VIDEO_PLAYBACK_RATE;
+          }}
           onTimeUpdate={(event) => updateTime(event.currentTarget.currentTime)}
           onEnded={() => {
             stageDoneRef.current = true;
@@ -134,22 +141,12 @@ export default function ThreeDGuideScreen() {
           }}
           className={started ? 'h-full w-full object-cover' : 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0'} />
         {started && (
-          arrived ? (
-            <div role="status" className="pointer-events-none absolute top-2 right-3 left-3 z-10 flex items-center gap-3 rounded-lg border border-[#dce9e1] bg-white px-3 py-2 shadow-float">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#24a77b] text-white">
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-[2.5]">
-                  <path d="m5 12 4 4L19 6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              <span className="flex min-w-0 flex-col">
-                <span className="text-[13px] font-bold text-ink">11·12번 타는 곳에 도착했어요</span>
-                <span className="text-[11px] text-ink-sub">목적지에 도착했습니다</span>
-              </span>
-            </div>
-          ) : (
-            <StepBar text={stage.title} sub={stage.detail} variant="floating"
-              className="pointer-events-none absolute top-5 right-16 left-5 z-10 bg-brand/90" />
-          )
+          <StepBar
+            text={arrived ? '11·12번 타는 곳에 도착했어요' : stage.title}
+            sub={arrived ? '목적지에 도착했습니다' : stage.detail}
+            variant={arrived ? 'arrival' : 'floating'}
+            className={`pointer-events-none absolute top-5 right-5 left-5 z-10${arrived ? '' : ' bg-brand/90'}`}
+          />
         )}
         {started && !arrived && (
           <GuideMapActions enabled={narrationEnabled}
