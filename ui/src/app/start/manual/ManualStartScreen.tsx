@@ -120,8 +120,8 @@ export default function ManualStartScreen() {
         </div>
         {category === 2 ? (
           <section aria-labelledby="manual-platform-heading" className="mt-4 rounded-[16px] bg-[#f3f6fc] px-3 py-4">
-            <h2 id="manual-platform-heading" className="text-[16px] font-bold">현재 계신 타는 곳 번호</h2>
-            <p className="mt-1 text-[12px] leading-5 text-ink-sub">번호를 선택하면 그 위치에서 출발해요.</p>
+            <h2 id="manual-platform-heading" className="text-[16px] font-bold">승강장에 적힌 타는 곳 번호</h2>
+            <p className="mt-1 text-[12px] leading-5 text-ink-sub">호차 번호와는 달라요</p>
             <div role="group" aria-label="타는 곳 번호" className="mt-3 grid grid-cols-6 gap-1.5">
               {PLATFORMS.map((item) => (
                 <button key={item.number} type="button"
