@@ -69,9 +69,6 @@ export default function RoutePreviewScreen() {
                   {`${segment.toFloor.replace('F', '층')})`}
                 </span>
               ))}
-            <span className="rounded-md bg-surface-sunken px-2 py-1 text-[11px] font-bold text-ink-sub">
-              {vm.journey.mode === 'accessible' ? '계단 없는 길' : '가장 짧은 길'}
-            </span>
           </div>
         </div>
         {accessibilityNotes(vm.journey).map((note) => (

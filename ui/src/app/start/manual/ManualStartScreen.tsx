@@ -44,7 +44,8 @@ export default function ManualStartScreen() {
         ])
       : href('/search');
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<number | null>(null);
+  const [category, setCategory] = useState<number | null>(() =>
+    PLATFORMS.some((platform) => params.get('start') === `facility:${platform.placeId}`) ? 2 : null);
   const places = STATION.places.filter((place) => Boolean(place.routeNodeId));
   let results = places.slice(0, 8);
   if (category !== null) results = places.filter(CATEGORIES[category].matches).slice(0, 15);
@@ -107,7 +108,7 @@ export default function ManualStartScreen() {
               key={item.label}
               type="button"
               onClick={() => {
-                setCategory(category === index ? null : index);
+                setCategory(index);
                 setQuery('');
               }}
               aria-pressed={category === index}
@@ -120,8 +121,8 @@ export default function ManualStartScreen() {
         </div>
         {category === 2 ? (
           <section aria-labelledby="manual-platform-heading" className="mt-4 rounded-[16px] bg-[#f3f6fc] px-3 py-4">
-            <h2 id="manual-platform-heading" className="text-[16px] font-bold">현재 계신 타는 곳 번호</h2>
-            <p className="mt-1 text-[12px] leading-5 text-ink-sub">번호를 선택하면 그 위치에서 출발해요.</p>
+            <h2 id="manual-platform-heading" className="text-[16px] font-bold">승강장에 적힌 타는 곳 번호</h2>
+            <p className="mt-1 text-[12px] leading-5 text-ink-sub">호차 번호와는 달라요</p>
             <div role="group" aria-label="타는 곳 번호" className="mt-3 grid grid-cols-6 gap-1.5">
               {PLATFORMS.map((item) => (
                 <button key={item.number} type="button"
@@ -133,6 +134,11 @@ export default function ManualStartScreen() {
                 </button>
               ))}
             </div>
+            {PLATFORMS.some((item) => !item.isInService) && (
+              <p className="mt-3 text-[11px] text-ink-mute">
+                {`${PLATFORMS.filter((item) => !item.isInService).map((item) => item.number).join('·')}번은 현재 운행하지 않아요.`}
+              </p>
+            )}
           </section>
         ) : <>
         <p className="mt-4 rounded-[12px] bg-[#f2f4f8] px-4 py-3 text-[13px] leading-5 text-ink-sub">
