@@ -44,7 +44,8 @@ export default function ManualStartScreen() {
         ])
       : href('/search');
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<number | null>(null);
+  const [category, setCategory] = useState<number | null>(() =>
+    PLATFORMS.some((platform) => params.get('start') === `facility:${platform.placeId}`) ? 2 : null);
   const places = STATION.places.filter((place) => Boolean(place.routeNodeId));
   let results = places.slice(0, 8);
   if (category !== null) results = places.filter(CATEGORIES[category].matches).slice(0, 15);
@@ -107,7 +108,7 @@ export default function ManualStartScreen() {
               key={item.label}
               type="button"
               onClick={() => {
-                setCategory(category === index ? null : index);
+                setCategory(index);
                 setQuery('');
               }}
               aria-pressed={category === index}
@@ -133,6 +134,11 @@ export default function ManualStartScreen() {
                 </button>
               ))}
             </div>
+            {PLATFORMS.some((item) => !item.isInService) && (
+              <p className="mt-3 text-[11px] text-ink-mute">
+                {`${PLATFORMS.filter((item) => !item.isInService).map((item) => item.number).join('·')}번은 현재 운행하지 않아요.`}
+              </p>
+            )}
           </section>
         ) : <>
         <p className="mt-4 rounded-[12px] bg-[#f2f4f8] px-4 py-3 text-[13px] leading-5 text-ink-sub">
