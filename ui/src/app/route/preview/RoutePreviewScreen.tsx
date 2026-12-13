@@ -1,12 +1,15 @@
 'use client';
 
+import { useState } from 'react';
+
 import AppBar from '@/components/AppBar/AppBar';
 import Button from '@/components/Button/Button';
 import JourneyMap from '@/components/JourneyMap/JourneyMap';
+import FloorDropdown from '@/components/MapControl/FloorDropdown';
 import OptionGroup from '@/components/JourneyOptions/JourneyOptions';
 import RouteError from '@/components/RouteError/RouteError';
 import ScreenBody from '@/components/ScreenBody/ScreenBody';
-import { FLOOR_LABELS, JOURNEY_KEYS } from '@/lib/station/data';
+import { FLOOR_LABELS, JOURNEY_KEYS, MAP_FLOORS } from '@/lib/station/data';
 import { accessibilityNotes, modeOptions } from '@/lib/station/journeyOptions';
 import useRouteViewModel from '@/view-models/useRouteViewModel';
 
@@ -20,6 +23,7 @@ const CONNECTOR_NAMES = {
 /** W06 · 경로 미리보기 */
 export default function RoutePreviewScreen() {
   const vm = useRouteViewModel();
+  const [selectedFloor, setSelectedFloor] = useState('all');
   const { destination, steps, destinationLabel, start, route } = vm.journey;
 
   if (!vm.canGuide || !destination) {
@@ -31,9 +35,13 @@ export default function RoutePreviewScreen() {
       <AppBar
         title={`${destinationLabel}까지 · 경로 확인`}
         backHref={vm.journey.href('/route', {}, JOURNEY_KEYS)}
-        className="bg-surface"
+        action={<FloorDropdown floors={['all', ...MAP_FLOORS]} value={selectedFloor}
+          onChange={setSelectedFloor} accessible={vm.journey.mode === 'accessible'}
+          showBackdrop className="relative z-50 w-11" />}
+        className="relative bg-surface"
       />
-      <JourneyMap fill {...vm.mapLayers} navigation={route?.navigation} mode={vm.journey.mode} />
+      <JourneyMap fill {...vm.mapLayers} navigation={route?.navigation} mode={vm.journey.mode}
+        showFloorControl={false} selectedFloor={selectedFloor} />
       <ScreenBody
         variant="panel"
         className="relative z-10 -mt-5 shrink-0 gap-3.5 rounded-t-[20px] bg-surface pt-3 shadow-[0_-4px_16px_rgba(26,38,77,0.12)]"
