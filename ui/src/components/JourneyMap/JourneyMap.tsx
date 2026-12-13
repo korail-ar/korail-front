@@ -61,4 +61,3 @@ export default function JourneyMap({ navigation, mode = 'normal', selectedFloor,
     </div>
   );
 }
-
