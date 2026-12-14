@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import AppBar from '@/components/AppBar/AppBar';
 import GuideMapActions from '@/components/GuideMapActions/GuideMapActions';
 import FloorDropdown from '@/components/MapControl/FloorDropdown';
+import PlatformSafetyNotice from '@/components/PlatformSafetyNotice/PlatformSafetyNotice';
 import StationMap from '@/components/StationMap/StationMap';
 import { buttonClassNames } from '@/components/Button/Button';
 import RouteError from '@/components/RouteError/RouteError';
@@ -242,6 +243,7 @@ export default function GuideScreen() {
                 step.kind !== 'arrive' && (vm.journey.mode === 'accessible' ? 'bg-route-accessible/90' : 'bg-brand/90'))}
             />
             {step.kind !== 'arrive' && mapActions}
+            {step.kind === 'arrive' && vm.journey.platformNumber !== undefined && <PlatformSafetyNotice />}
           </>
         }
       />

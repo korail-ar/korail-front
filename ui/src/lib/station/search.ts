@@ -1,4 +1,4 @@
-import { STATION } from './data';
+import { PLATFORMS, STATION } from './data';
 import type { StationPlace } from './types';
 
 const CHOSEONG = [
@@ -47,6 +47,12 @@ function toChoseong(text: string): string {
 }
 
 const isChoseongOnly = (text: string) => /^[ㄱ-ㅎ]+$/.test(text);
+
+/** 번호 검색은 홈 이름 검색과 별개로 실제 타는 곳 번호에 연결한다. */
+export function searchPlatforms(rawQuery: string) {
+  const match = /^(\d{1,2})(?:번)?(?:타는곳|승강장)?$/.exec(rawQuery.replace(/\s/g, ''));
+  return match ? PLATFORMS.filter((item) => item.isInService && item.number === Number(match[1])) : [];
+}
 
 // 점수가 높을수록 위에 보인다.
 const SCORES = {

@@ -53,13 +53,13 @@ describe('buildSteps', () => {
     expect(steps[0].detail).toContain(DEFAULT_START.name);
   });
 
-  it('타는 곳 경로는 승강장으로 내려가는 층 이동으로 끝난다', () => {
+  it('타는 곳 경로도 도착 안내로 끝난다', () => {
     const steps = buildSteps(route!, {
       startName: DEFAULT_START.name,
       destination: ticketOffice,
       platformNumber: 5,
     });
-    expect(steps.at(-1)).toMatchObject({ kind: 'floor', text: '5번 승강장으로 내려가기' });
+    expect(steps.at(-1)).toMatchObject({ kind: 'arrive', text: '5번 승강장 표지판 확인' });
   });
 });
 

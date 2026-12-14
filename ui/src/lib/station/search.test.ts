@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { STATION } from './data';
-import { normalize, searchPlaces } from './search';
+import { normalize, searchPlaces, searchPlatforms } from './search';
 
 const names = (query: string) => searchPlaces(query).map((place) => place.name);
 
@@ -57,5 +57,14 @@ describe('searchPlaces', () => {
     });
     expect(searchPlaces('4층 틈새라면').map((place) => place.name)).toContain('틈새라면');
     expect(searchPlaces('2F 성심당').map((place) => place.name)).toContain('성심당 대전역점');
+  });
+});
+
+describe('searchPlatforms', () => {
+  it('타는 곳 번호를 정확한 승강장 연결통로에 연결하고 미운행 번호는 제외한다', () => {
+    expect(searchPlatforms('11번 타는 곳')).toMatchObject([{ number: 11, placeId: 8 }]);
+    expect(searchPlatforms('10')).toMatchObject([{ number: 10, placeId: 18 }]);
+    expect(searchPlatforms('1')).toEqual([]);
+    expect(searchPlatforms('11-12')).toEqual([]);
   });
 });

@@ -7,7 +7,7 @@ import { useState } from 'react';
 import Icon from '@/components/Icon/Icon';
 import ResultItem from '@/components/ResultItem/ResultItem';
 import { CATEGORY_INFO, FLOOR_LABELS, PLATFORMS, STATION } from '@/lib/station/data';
-import { searchPlaces } from '@/lib/station/search';
+import { searchPlaces, searchPlatforms } from '@/lib/station/search';
 import useJourney from '@/lib/station/useJourney';
 import useStartViewModel from '@/view-models/useStartViewModel';
 
@@ -50,6 +50,7 @@ export default function ManualStartScreen() {
   let results = places.slice(0, 8);
   if (category !== null) results = places.filter(CATEGORIES[category].matches).slice(0, 15);
   if (query.trim()) results = searchPlaces(query, places).slice(0, 15);
+  const platforms = query.trim() ? searchPlatforms(query) : [];
 
   const chooseStart = (id: number) => {
     if (recovering) startVm.selectStart(`facility:${id}`);
@@ -151,6 +152,16 @@ export default function ManualStartScreen() {
           {query || category !== null ? '검색 결과' : '주변에 보이는 곳'}
         </h2>
         <ul className="mt-2" aria-label="출발지 목록">
+          {platforms.map((platform) => (
+            <li key={`platform-${platform.number}`}>
+              <ResultItem
+                icon="train"
+                name={`${platform.number}번 타는 곳`}
+                meta="3층 · 출발 위치"
+                onClick={() => chooseStart(platform.placeId)}
+              />
+            </li>
+          ))}
           {results.map((place) => (
             <li key={place.id}>
               <ResultItem
@@ -161,7 +172,7 @@ export default function ManualStartScreen() {
               />
             </li>
           ))}
-          {results.length === 0 && (
+          {results.length === 0 && platforms.length === 0 && (
             <li className="py-5 text-[14px] text-ink-sub">일치하는 장소가 없어요.</li>
           )}
         </ul>

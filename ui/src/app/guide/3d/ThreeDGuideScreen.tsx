@@ -7,6 +7,7 @@ import AppBar from '@/components/AppBar/AppBar';
 import Button from '@/components/Button/Button';
 import GuideMapActions from '@/components/GuideMapActions/GuideMapActions';
 import JourneyMap from '@/components/JourneyMap/JourneyMap';
+import PlatformSafetyNotice from '@/components/PlatformSafetyNotice/PlatformSafetyNotice';
 import ScreenBody from '@/components/ScreenBody/ScreenBody';
 import StepBar from '@/components/StepBar/StepBar';
 import StepNarration from '@/components/StepNarration/StepNarration';
@@ -152,6 +153,7 @@ export default function ThreeDGuideScreen() {
           <GuideMapActions enabled={narrationEnabled}
             onToggle={() => setNarrationEnabled((enabled) => !enabled)} />
         )}
+        {arrived && journey.platformNumber !== undefined && <PlatformSafetyNotice />}
       </div>
       {!started ? (
         <ScreenBody variant="panel" className="relative z-10 shrink-0 gap-3 rounded-t-[22px] bg-surface pt-4 pb-5 shadow-[0_-4px_20px_rgba(0,0,0,0.12)]">
