@@ -131,7 +131,7 @@ function planItems(route: Route): PlannedItem[] {
 interface BuildStepsOptions {
   startName: string;
   destination: StationPlace;
-  /** 타는 곳 번호. 있으면 마지막 단계가 승강장으로 내려가는 층 이동이 된다. */
+  /** 타는 곳 번호. 마지막 도착 안내에 표시한다. */
   platformNumber?: number;
 }
 
@@ -202,30 +202,16 @@ export function buildSteps(
   });
 
   const destinationPoint = route.points[route.points.length - 1];
-  if (platformNumber !== undefined) {
-    return [
-      ...steps,
-      {
-        kind: 'floor',
-        floor: route.floor,
-        icon: 'stairs',
-        text: `${platformNumber}번 승강장으로 내려가기`,
-        sub: '계단·에스컬레이터 또는 승강기',
-        detail: `${destination.name}에서 ${platformNumber}번 승강장으로 내려가세요.`,
-        points: [destinationPoint],
-      },
-    ];
-  }
-
+  const destinationName = platformNumber === undefined ? destination.name : `${platformNumber}번 승강장`;
   return [
     ...steps,
     {
       kind: 'arrive',
       floor: route.floor,
       icon: 'pin',
-      text: `${destination.name} 표지판 확인`,
+      text: `${destinationName} 표지판 확인`,
       sub: '현장 표지판으로 도착을 확인해 주세요',
-      detail: `${withJosa(destination.name, '이')} 보이면 안내를 마칩니다.`,
+      detail: `${withJosa(destinationName, '이')} 보이면 안내를 마칩니다.`,
       points: [destinationPoint],
     },
   ];

@@ -98,6 +98,16 @@ export default function SearchScreen() {
           <p className="mt-1 text-[12px] text-ink-mute">대전역 이용객이 자주 가는 곳</p>
         )}
         <ul className="mt-2" aria-label="도착지 목록">
+          {vm.platforms.map((platform) => (
+            <li key={`platform-${platform.number}`}>
+              <ResultItem
+                icon="train"
+                name={`${platform.number}번 타는 곳`}
+                meta="3층 · 승강장 연결통로"
+                onClick={() => vm.selectPlatform(platform.number, platform.placeId)}
+              />
+            </li>
+          ))}
           {results.map((place) => (
             <li key={place.id}>
               <ResultItem
@@ -108,7 +118,7 @@ export default function SearchScreen() {
               />
             </li>
           ))}
-          {results.length === 0 && (
+          {results.length === 0 && vm.platforms.length === 0 && (
             <li className="py-5 text-[14px] text-ink-sub">일치하는 장소가 없어요.</li>
           )}
         </ul>

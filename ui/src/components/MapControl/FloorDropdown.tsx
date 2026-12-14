@@ -59,23 +59,22 @@ export default function FloorDropdown({ floors, value, onChange, intro = false, 
             strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
-      <div className={cn('floor-menu-panel', showBackdrop &&
-        'absolute top-full right-0 w-full rounded-b-[10px] bg-surface shadow-float')}
-        data-open={open} aria-hidden={!open}>
+      {open && <div className={cn(showBackdrop &&
+        'absolute top-full right-0 w-full rounded-b-[10px] bg-surface shadow-float')}>
         <div role="group" aria-label="층 선택" className="flex flex-col pt-1">
           {floors.map((floor) => (
-            <button key={floor} type="button" tabIndex={open ? 0 : -1} aria-pressed={floor === value}
+            <button key={floor} type="button" aria-pressed={floor === value}
               onClick={() => { stopIntro(); onChange(floor); setOpen(false); }}
               className={cn('flex min-h-6 w-full items-center justify-center rounded-[7px] text-[10px] font-bold text-ink aria-pressed:text-on-color',
                 accessible ? 'aria-pressed:bg-route-accessible' : 'aria-pressed:bg-brand')}>
               {label(floor)}
             </button>
           ))}
-          <button type="button" tabIndex={open ? 0 : -1} aria-label="층 목록 접기"
+          <button type="button" aria-label="층 목록 접기"
             onClick={() => { stopIntro(); setOpen(false); }}
             className="flex h-4 w-full items-center justify-center text-[12px] text-ink-sub">⌃</button>
         </div>
-      </div>
+      </div>}
     </div>
     </>
   );

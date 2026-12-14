@@ -11,7 +11,7 @@ import {
   type QuickFilterId,
 } from '@/lib/station/data';
 import { findRoute } from '@/lib/station/route';
-import { searchPlaces } from '@/lib/station/search';
+import { searchPlaces, searchPlatforms } from '@/lib/station/search';
 import type { StationPlace } from '@/lib/station/types';
 import useJourney from '@/lib/station/useJourney';
 
@@ -40,6 +40,7 @@ export default function useSearchViewModel() {
   };
 
   const filter = QUICK_FILTERS.find((item) => item.id === category);
+  const platforms = filter ? [] : searchPlatforms(query);
   let results: StationPlace[] = [];
   if (filter) {
     results = STATION.places.filter(filter.matches);
@@ -59,11 +60,14 @@ export default function useSearchViewModel() {
     category,
     filter,
     results,
+    platforms,
     hasSearched: Boolean(filter) || query.trim() !== '',
     changeQuery,
     toggleCategory,
     describe,
     selectPlace: (place: StationPlace) => router.push(href('/route', { to: place.id })),
+    selectPlatform: (number: number, placeId: number) =>
+      router.push(href('/route', { to: placeId, platform: number })),
     startHref: href('/start/manual', { q: query, category, next: '/search' }),
     homeHref: href('/'),
     platformHref: href('/platform'),
